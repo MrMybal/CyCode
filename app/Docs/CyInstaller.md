@@ -52,7 +52,9 @@ The final `type: result` and exit code are interpreted: 100 available, 102 ready
 Cached/offline and errors remain distinct from up to date.
 
 **Open CyInstaller** passes the actual Manager PID, `--wait-pid` and `--relaunch`
-to the installed matching UI. Opening it or **Later** keeps Manager running.
+to the installed matching UI. The worker prepares a validated argv handoff;
+the native Manager launches it outside its short-lived worker job. Opening it or
+**Later** keeps Manager running.
 Acceptance asks normal closure. Save/checkpoint and close Core/MCP clients first:
 strategy `ask`, never forced termination. A refusing client produces a failure.
 CyInstaller applies and relaunches with `--cy-updated-from`; initialization confirms

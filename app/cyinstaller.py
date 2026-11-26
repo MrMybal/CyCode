@@ -108,39 +108,48 @@ class Installer:
                        'notes': '\n\n'.join(str(c.get('notes', '')) for c in result.get('changelog', []))}
         return {**result, 'managed': True, 'release': release}
 
-    def lifecycle(self, operation, *, owner_pid=None, language='en'):
+    def lifecycle(self, operation, *, owner_pid=None, language='en', defer_launch=False):
         if operation not in ('startup', 'confirm'): raise ValueError('Invalid lifecycle operation')
         with management_lock(self.state / 'cyinstaller'):
             metadata = self.registered()
             if metadata is None: return self.setup_required()
             result = self.run([operation, '--app', APP_ID, '--scope', metadata['scope']], codes=(0, 103))
             if result['code'] == 103:
-                self.launch(['startup'], metadata, owner_pid=owner_pid, language=language)
+                if defer_launch:
+                    result['handoff'] = self.window_request(['startup'], metadata, owner_pid=owner_pid, language=language)
+                else:
+                    self.launch(['startup'], metadata, owner_pid=owner_pid, language=language)
                 result['closeRequested'] = True
             return {**result, 'managed': True}
 
-    def launch(self, command, metadata, *, owner_pid, language):
+    def window_request(self, command, metadata, *, owner_pid, language):
         if type(owner_pid) is not int or owner_pid <= 0 or language not in ('en', 'fr'):
             raise ValueError('Expected the actual calling application PID and a supported language')
+        return {'status': 'handoff_prepared', 'managed': True, 'cwd': str(self.engine),
+                'argv': [str(self.ui), *command, '--app', APP_ID, '--scope', metadata['scope'],
+                         '--lang', language, '--wait-pid', str(owner_pid), '--relaunch']}
+
+    def launch(self, command, metadata, *, owner_pid, language):
+        request = self.window_request(command, metadata, owner_pid=owner_pid, language=language)
         flags = 0
         if os.name == 'nt':
             flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_BREAKAWAY_FROM_JOB
-        args = [str(self.ui), *command, '--app', APP_ID, '--scope', metadata['scope'],
-                '--lang', language, '--wait-pid', str(owner_pid), '--relaunch']
         try:
-            child = subprocess.Popen(args, cwd=self.engine, stdin=subprocess.DEVNULL,
+            child = subprocess.Popen(request['argv'], cwd=self.engine, stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True,
                 creationflags=flags, start_new_session=os.name != 'nt')
         except OSError as error:
-            # Never silently replace a failed engine launch by the retired updater.
             raise InstallerError('Cannot open CyInstaller: ' + str(error)) from error
         return {'status': 'window_opened', 'pid': child.pid, 'managed': True,
                 'message': 'CyInstaller is open. Later keeps this application running.'}
 
-    def show_update(self, *, owner_pid, language='en'):
+    def show_update(self, *, owner_pid, language='en', defer_launch=False):
         with management_lock(self.state / 'cyinstaller'):
             metadata = self.registered()
             if metadata is None: raise InstallerError(self.setup_required()['message'])
+            if defer_launch:
+                # Manager launches outside runProcess's short-lived kill-on-close job.
+                return self.window_request(['update', 'ui'], metadata, owner_pid=owner_pid, language=language)
             return self.launch(['update', 'ui'], metadata, owner_pid=owner_pid, language=language)
 
 

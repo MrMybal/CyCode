@@ -96,12 +96,12 @@ class Backend:
                 cancelled=cancelled, progress=progress)
         if action in ('updates.startup', 'updates.confirm'):
             return self.installer.lifecycle(action.split('.')[1], owner_pid=request.get('ownerPid'),
-                language=request.get('language', 'en'))
+                language=request.get('language', 'en'), defer_launch=True)
         if action == 'updates.check':
             return self.installer.check(automatic=request.get('automatic') is True,
                 cancelled=cancelled, progress=progress)
         if action == 'updates.install':
-            return self.installer.show_update(owner_pid=request.get('ownerPid'), language=request.get('language', 'en'))
+            return self.installer.show_update(owner_pid=request.get('ownerPid'), language=request.get('language', 'en'), defer_launch=True)
         raise ValueError('Unknown Manager action')
 
 

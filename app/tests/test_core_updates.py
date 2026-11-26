@@ -57,6 +57,19 @@ class Adapter(unittest.TestCase):
         for pid in [None,0,-1,True]:
             with self.assertRaises(ValueError): self.service.launch(['update','ui'],{'scope':'user'},owner_pid=pid,language='en')
 
+    def test_worker_returns_an_argv_handoff_without_spawning_a_child_in_its_job(self):
+        with patch.object(self.service,'registered',return_value={'scope':'user'}), patch('cyinstaller.subprocess.Popen') as process:
+            result=self.service.show_update(owner_pid=123,language='fr',defer_launch=True)
+            self.assertEqual(result['status'],'handoff_prepared')
+            self.assertEqual(result['argv'][0],str(self.service.ui))
+            self.assertNotIn('closeRequested',result)
+            process.assert_not_called()
+        with patch.object(self.service,'registered',return_value={'scope':'user'}), patch.object(self.service,'run',return_value={'code':103}), patch('cyinstaller.subprocess.Popen') as process:
+            result=self.service.lifecycle('startup',owner_pid=123,defer_launch=True)
+            self.assertTrue(result['closeRequested'])
+            self.assertEqual(result['handoff']['argv'][1],'startup')
+            process.assert_not_called()
+
     def test_foreign_install_metadata_and_missing_global_receipt_are_refused(self):
         self.service.engine.mkdir()
         for path in [self.service.cli,self.service.ui,self.service.engine/'cyinstaller.json']: path.write_bytes(b'contract data')

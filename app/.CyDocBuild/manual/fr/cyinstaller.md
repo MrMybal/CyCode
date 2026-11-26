@@ -65,7 +65,9 @@ final `type: result` et le code sont interprétés : 100 disponible, 102 prêt. 
 hors ligne et erreurs restent distincts d’un état à jour.
 
 **Ouvrir CyInstaller** transmet le vrai PID du Manager, `--wait-pid` et `--relaunch`
-à sa fenêtre installée. L’ouverture ou **Plus tard** laisse Manager ouvert.
+à sa fenêtre installée. Le worker prépare les arguments vérifiés et le Manager
+natif effectue le lancement hors du job temporaire du worker. L’ouverture ou
+**Plus tard** laisse Manager ouvert.
 L’acceptation demande sa fermeture normale. Sauvegarder/checkpointer et fermer les
 clients Core/MCP actifs : stratégie `ask`, jamais de terminaison forcée. Un client
 qui reste actif produit une erreur. CyInstaller applique et relance avec

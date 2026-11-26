@@ -74,7 +74,7 @@ class ReviewedActions(unittest.TestCase):
             self.assertFalse(check.call_args.kwargs['automatic'])
         with patch.object(self.backend.installer, 'show_update', return_value={'status':'window_opened'}) as show:
             self.backend.call({'action':'updates.install','ownerPid':123,'language':'fr'})
-            show.assert_called_once_with(owner_pid=123,language='fr')
+            show.assert_called_once_with(owner_pid=123,language='fr',defer_launch=True)
 
 
 if __name__ == '__main__': unittest.main()

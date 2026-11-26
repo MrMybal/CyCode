@@ -88,6 +88,43 @@ std::string chooseFolder(HWND owner) {
     }
     return result;
 }
+// The worker has an owned kill-on-close job. A long-lived installer must be
+// launched here, by the actual GUI owner, after the worker has returned.
+void launchInstaller(const Json& request) {
+    const auto arguments = request.at("argv").get<std::vector<std::string>>();
+    if (arguments.empty() || arguments.size() > 32) throw std::runtime_error("Invalid installer handoff");
+    const auto executable = cycode::utf8Path(arguments.front());
+    const auto cwd = cycode::utf8Path(request.at("cwd").get<std::string>());
+    if (!executable.is_absolute() || executable.filename() != L"cyinstall-ui.exe" || executable.parent_path() != cwd)
+        throw std::runtime_error("Invalid installed CyInstaller path");
+    std::wstring command;
+    for (const auto& value : arguments) {
+        if (!command.empty()) command += L' ';
+        command += L'"';
+        std::size_t slashes = 0;
+        for (const wchar_t c : cycode::utf8Path(value).wstring()) {
+            if (c == L'\\') { ++slashes; continue; }
+            command.append(c == L'"' ? slashes * 2 + 1 : slashes, L'\\');
+            slashes = 0; command += c;
+        }
+        command.append(slashes * 2, L'\\'); command += L'"';
+    }
+    STARTUPINFOW startup{sizeof(startup)};
+    PROCESS_INFORMATION process{};
+    const auto original = command;
+    DWORD flags = DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_BREAKAWAY_FROM_JOB;
+    bool launched = CreateProcessW(executable.c_str(), command.data(), nullptr, nullptr, FALSE,
+        flags, nullptr, cwd.c_str(), &startup, &process) != FALSE;
+    if (!launched && GetLastError() == ERROR_ACCESS_DENIED) {
+        // An enclosing desktop job may disallow breakaway. This is the GUI owner,
+        // never the worker job which is destroyed as soon as a request finishes.
+        command = original;
+        launched = CreateProcessW(executable.c_str(), command.data(), nullptr, nullptr, FALSE,
+            flags & ~CREATE_BREAKAWAY_FROM_JOB, nullptr, cwd.c_str(), &startup, &process) != FALSE;
+    }
+    if (!launched) throw std::runtime_error("Cannot open CyInstaller (Windows error " + std::to_string(GetLastError()) + ")");
+    CloseHandle(process.hThread); CloseHandle(process.hProcess);
+}
 struct Reply { std::string action; Json value; std::string error; };
 struct Progress { std::mutex mutex; Json value = Json::object(); };
 struct Manager {
@@ -177,12 +214,17 @@ struct Manager {
         status = "Ready";
         if (reply.action == "updates.startup") {
             updateState = reply.value;
-            if (reply.value.value("closeRequested", false)) { closing = true; return; }
-            start({{"action", "snapshot"}});
+            if (reply.value.value("closeRequested", false)) {
+                try { launchInstaller(reply.value.at("handoff")); closing = true; return; }
+                catch (const std::exception& exception) { error = exception.what(); startupCheck = false; }
+            }
+            const auto handoffError = error;
+            start({{"action", "snapshot"}}); error = handoffError;
         } else if (reply.action == "updates.confirm") {
             start({{"action", "updates.check"}, {"automatic", true}});
         } else if (reply.action == "updates.install") {
-            status = "CyInstaller is open. Later keeps this application running.";
+            try { launchInstaller(reply.value); status = "CyInstaller is open. Later keeps this application running."; }
+            catch (const std::exception& exception) { error = exception.what(); }
         } else if (reply.action == "snapshot") {
             snapshot = std::move(reply.value);
             if (!preferencesLoaded) {
