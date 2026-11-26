@@ -9,10 +9,10 @@ import zipfile
 
 from manager_bundle import load_bundle, lock_digest
 from release_package import pe_machine, version_tuple
-from windows_installer import find_iscc, system_runtime
+from windows_installer import system_runtime
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = '0.1.6'
+VERSION = '0.1.7'
 
 
 def sha(data):
@@ -30,7 +30,7 @@ def collect(root, bundle, *, agents_only=False, executable=None, build=None, out
         raise ValueError('The existing production Core is missing. Packaging never rebuilds or substitutes a binary.')
     entries = {}
     names = ['LICENSE', 'COPYRIGHT', 'icons/CyCode.ico', 'icons/CyCode.png',
-             'app/tool.py', 'app/core_host.py', 'app/core_updates.py', 'app/contracts.py', 'app/CyTool.json',
+             'app/tool.py', 'app/core_host.py', 'app/core_updates.py', 'app/cyinstaller.py', 'app/cyinstaller-source.lock.json', 'app/contracts.py', 'app/CyTool.json',
              'app/MCPMethods.json', 'app/requirements.txt', 'app/cymcp-source.lock.json',
              'app/native_sdk.py', 'app/native_client.py', 'app/sdk_cli.py', 'app/scripts/migrate_legacy_jobs.py',
              'app/agent_config.py', 'app/agent_host.py', 'app/core_agents.py',
@@ -39,7 +39,7 @@ def collect(root, bundle, *, agents_only=False, executable=None, build=None, out
              'apps/CyCodeManager/cyui-source.lock.json',
              'app/THIRD_PARTY_NOTICES.md', 'app/manager-runtime.lock.json',
              'app/scripts/install_core_agents.py', 'apps/CyCodeUpdater/main.py', 'app/Docs/Agents.md',
-             'app/Docs/CoreInstallation.md', 'app/Docs/NativeAutomation.md', 'app/Docs/CoreManager.md', 'app/Docs/WindowsSecurity.md',
+             'app/Docs/CoreInstallation.md', 'app/Docs/CyInstaller.md', 'app/Docs/NativeAutomation.md', 'app/Docs/CoreManager.md', 'app/Docs/WindowsSecurity.md',
              'app/Docs/LargeProjects.md', 'app/Docs/AnalysisProgress.md',
              'app/Docs/CoreExtraction.md', 'app/Docs/AdvancedDebugging.md', 'app/Docs/CoreQuality.md',
              'app/Docs/Benchmarks/core-capacity-20261111.json',
@@ -52,9 +52,11 @@ def collect(root, bundle, *, agents_only=False, executable=None, build=None, out
     for source in sorted(skills.rglob('*')):
         if source.is_file():
             entries['app/skills/cycode-core/' + source.relative_to(skills).as_posix()] = read_file(source)
-    for name in ('CyMCPSDK.txt', 'curl.txt', 'cpp-httplib.txt', 'PicoSHA2.txt', 'Monocypher.txt', 'nlohmann-json.txt',
+    for name in ('CyInstaller.txt', 'CyMCPSDK.txt', 'curl.txt', 'cpp-httplib.txt', 'PicoSHA2.txt', 'Monocypher.txt', 'nlohmann-json.txt',
                  'PCRE2.txt', 'utf8proc.txt', 'libvterm.txt', 'TinyXML2.txt'):
         entries['app/licenses/' + name] = read_file(root / 'app/licenses' / name)
+    for notice in sorted((root / 'app/licenses/cyinstaller').glob('*.txt')):
+        entries['app/licenses/cyinstaller/' + notice.name] = read_file(notice)
     lock = json.loads(entries['app/manager-runtime.lock.json'])
     entries.update(load_bundle(bundle, lock))
     if not agents_only:
@@ -132,19 +134,30 @@ def write_archive(path, entries, version):
             archive.writestr(info, data)
 
 
-def installer(entries, version, output, iscc=None):
+def installer(entries, version, output, engine=None, key=None, previous=None):
     if json.loads(entries['core-distribution.json'])['state'] != 'complete':
         raise ValueError('An agents-only archive cannot be labelled as a functional installer')
-    compiler = find_iscc(iscc)
+    if engine is None or key is None:
+        raise ValueError('--installer requires --cyinstaller and --signing-key outside the checkout')
+    engine, key = engine.resolve(strict=True), key.resolve(strict=True)
+    if (key.is_relative_to(ROOT) or key.is_relative_to(output.resolve())
+            or any((folder / '.git').exists() for folder in key.parents)):
+        raise ValueError('Keep the private signing key outside the repository and release output')
+    if not engine.with_name('cyinstall-ui.exe').is_file():
+        raise ValueError('Build the matching CyInstaller UI next to its CLI')
     with tempfile.TemporaryDirectory(prefix='core-setup-', dir=output) as temporary:
         stage = Path(temporary) / 'files'
         for name, data in entries.items():
             target = stage / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
-        subprocess.run([str(compiler), '/DAppVersion=' + version, '/DSourceDir=' + str(stage),
-                        '/DOutputDir=' + str(output), str(ROOT / 'app/packaging/windows-core.iss')], check=True)
-    return output / ('CyCodeCore-' + version + '-windows-x64-setup.exe')
+        destination = output / ('cyinstaller-' + version)
+        command = [str(engine), '--json', 'release', '--manifest', str(ROOT / '.cyinstaller/cyinstaller.json'),
+            '--changelog', str(ROOT / '.cyinstaller/CHANGELOG.md'), '--app-dir', str(stage), '--version', version,
+            '--out', str(destination), '--key', str(key)]
+        if previous: command += ['--previous', str(previous)]
+        subprocess.run(command, check=True)
+    return destination
 
 
 def main():
@@ -157,7 +170,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--agents-only', action='store_true', help='Explicitly omit the native Core; not an active installation')
     parser.add_argument('--installer', action='store_true')
-    parser.add_argument('--iscc', type=Path)
+    parser.add_argument('--cyinstaller', type=Path, help='Production CyInstaller CLI with its matching UI')
+    parser.add_argument('--signing-key', type=Path, help='Private publisher.key outside the checkout')
+    parser.add_argument('--previous', type=Path, help='Previous signed CyInstaller update.json')
     parser.add_argument('--tools-root', type=Path, help='Existing verified ripgrep installation; never downloaded by this command')
     parser.add_argument('--documentation', type=Path, help='Verified complete local CyDoc export')
     parser.add_argument('--manager-executable', type=Path, help='Built production CyUI Manager')
@@ -165,6 +180,8 @@ def main():
     args = parser.parse_args()
     if args.agents_only and args.installer:
         parser.error('--installer requires the real native Core')
+    if args.installer and (args.cyinstaller is None or args.signing_key is None):
+        parser.error('--installer requires --cyinstaller and --signing-key')
     git = ['git', '-c', 'safe.directory=' + ROOT.as_posix(), '-C', str(ROOT)]
     head = subprocess.check_output([*git, 'rev-parse', 'HEAD'], text=True).strip()
     dirty = subprocess.check_output([*git, 'status', '--porcelain', '--untracked-files=normal'], text=True)
@@ -184,7 +201,8 @@ def main():
     write_archive(archive, entries, args.version)
     results = [archive]
     if args.installer:
-        results.append(installer(entries, args.version, args.output, args.iscc))
+        destination = installer(entries, args.version, args.output, args.cyinstaller, args.signing_key, args.previous)
+        print('Complete signed release: ' + str(destination))
     checks = args.output / 'SHA256SUMS.txt'
     if checks.exists():
         raise ValueError('Existing checksum file preserved')

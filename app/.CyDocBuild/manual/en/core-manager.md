@@ -1,11 +1,11 @@
 ---
 id: core-manager
 title: Core manager, agents and updates
-description: Install skills, manage client connections and update without replacing running engines.
+description: Install skills, manage client connections and update with signed CyInstaller releases.
 section: API and extensions
 parent: core-installation
 order: 263
-revision: 5
+revision: 6
 ---
 
 
@@ -99,46 +99,10 @@ Manager receipts, backups and SDK job roots live in the user's local application
 data under `CyCodeCore/manager`, separated by installation. Backups can contain
 private client settings. They are not part of the source or release package.
 
-## Updates without replacing a running engine {#updates}
+## CyInstaller updates {#updates}
 
-The **Updates** view checks GitHub once at startup and on manual request. A
-separate, initially unchecked Setup option enables a daily Windows sign-in check.
-There is no permanent polling service. Private releases require existing GitHub
-authentication; failures are displayed as failures, never as an up-to-date result.
-
-After explicit confirmation the manager downloads Setup, verifies size/SHA-256,
-then opens the normal visible installer. Setup puts every payload in a fresh
-`versions/<version>-<generation>/` directory. It does not delete, terminate or
-overwrite the older Core, MCP host, Python runtime or manager. Even reinstalling
-the same distribution uses a fresh generation. Legacy version-directory install
-locations are normalised back to their installation root.
-
-```mermaid
-flowchart LR
-    A[Verify GitHub download] --> B[Install fresh generation]
-    B --> C[Verify complete file inventory]
-    C --> D[Atomically select current.json]
-    D --> E[Refresh owned client configurations]
-    E --> F[Reload clients when ready]
-    O[Older running sessions remain intact] --- B
-```
-
-Only after all payload files pass their manifest checks does Setup atomically
-publish `current.json`. A failed activation preserves the previous selection.
-The manager waits for Setup and verifies the selected version before reporting
-installation success. **Update owned MCP connections after installation** is a
-separate visible option. Connection conflicts are reported separately from a
-successfully installed Core; private skills are preserved. The manager then
-reopens its selected version. Save/checkpoint unsaved agent edits before reloading
-clients: old sessions keep their old buffers until explicitly closed.
-
-Old generations are retained, including their recovery data. There is no automatic
-recursive cleanup or forced process termination. Uninstalling still requires
-closing clients using that installation. Personal client settings and backups are
-retained. The portable package can launch the manager with `CyCodeManager.cmd`.
-
-The engine contract 0.2.3 is unchanged; the catalogue now has 257 native operations (five project-index operations). These management
-features do not implement another editor, semantic engine or SDK scheduler.
+See the [installation, migration and update guide](cyinstaller.md#updates).
+The generation updater is historical (0.1.6).
 
 ## Verification and limits {#validation}
 

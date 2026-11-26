@@ -4,6 +4,9 @@
 
 ## Distribution {#distribution}
 
+Current source: [CyInstaller 0.1.7 installation and migration](CyInstaller.md).
+The 0.1.6 procedures below document the previous public release.
+
 CyCodeCore 0.1.6 is a headless native service with **CyMCPSDK 0.7.2**.
 Its distribution version is independent of the historical engine contract 0.2.3
 reported by `cycode_cli --version`. Core and MCP run without an IDE window,

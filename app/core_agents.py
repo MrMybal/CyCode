@@ -13,7 +13,7 @@ import tomllib
 import uuid
 
 from agent_config import Document
-from core_installation import current_payload, installation_root, verify_payload, management_lock
+from core_installation import current_payload, installation_root, verify_payload, management_lock, manifest
 from scripts import install_core_agents as shared
 
 
@@ -291,6 +291,56 @@ class Manager:
                 plan.summary.extend(one.summary)
             except (ValueError, OSError) as error:
                 plan.skipped.append(str(error))
+        return plan
+
+    def prepare_migration(self, legacy_root):
+        """Reviewed, non-destructive bridge from an Inno/portable installation.
+
+        Only unchanged owned client entries are rebound. Private jobs/backups stay
+        at their original paths, and existing destination preferences/entries win.
+        """
+        old = Manager(legacy_root, root=legacy_root, user_home=self.user, appdata=self.appdata)
+        if old.root == self.root:
+            raise ValueError('Choose a different previous installation')
+        verify_payload(self.home)
+        manifest(old.home)
+        plan = Plan()
+        owned = {r['id'] for r in self.receipts()}
+        for record in old.receipts():
+            if record['id'] in owned:
+                plan.skipped.append('Existing destination connection kept: ' + record['id'])
+                continue
+            try:
+                one = Plan()
+                self._connection(one, {**record, 'root': str(self.root)})
+                for path, (after, before) in one.writes.items(): plan.put(path, after, before)
+                plan.summary.extend(one.summary)
+            except (ValueError, OSError) as error:
+                plan.skipped.append(str(error))
+        previous = self.state / 'preferences.json'
+        source = old.state / 'preferences.json'
+        if source.is_file():
+            value = json.loads(shared.bounded(source))
+            allowed = {'language': ('en', 'fr'), 'theme': ('navy', 'mid-grey', 'light-grey', 'amber-night', 'violet')}
+            migrated = {k: value[k] for k, choices in allowed.items() if value.get(k) in choices}
+            if type(value.get('compact')) is bool: migrated['compact'] = value['compact']
+            before = shared.bounded(previous) if previous.exists() else None
+            migrated.update(json.loads(before) if before else {})
+            plan.put(previous, (json.dumps(migrated, indent=2) + '\n').encode(), before)
+        settings = old.root / 'data/settings'
+        if settings.is_dir():
+            files = sorted(settings.rglob('*.json'))
+            if len(files) > 128: raise ValueError('Too many legacy settings files; review manually')
+            for source in files:
+                source = shared.ordinary(source)
+                destination = shared.ordinary(self.root / 'data/settings' / source.relative_to(settings))
+                if destination.exists():
+                    plan.skipped.append('Existing destination setting kept: ' + str(destination))
+                    continue
+                data = shared.bounded(source)
+                json.loads(data)  # Copy data, never execute a legacy hook/script.
+                plan.put(destination, data, None)
+        plan.skipped.append('Previous installation, private jobs, dependencies and backups are retained; no uninstall is run.')
         return plan
 
     def prepare_remove(self, identity):

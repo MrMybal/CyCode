@@ -168,3 +168,8 @@ under tools/python and covers Python/PSF and bundled component notices. No syste
 Python, site-packages, SDK wheels or Python MCP implementation is redistributed.
 The dev-only external MCP client is listed separately in requirements-dev.txt.
 Historical releases before this migration used a different Python SDK runtime.
+
+## CyInstaller
+
+Installation/update engine, MIT; see [CyInstaller.txt](licenses/CyInstaller.txt).
+The engine distribution retains its own dependency notices.

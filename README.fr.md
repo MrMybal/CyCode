@@ -32,6 +32,9 @@ registre CLI/MCP natif CyMCPSDK.
 
 
 
+
+Les sources actuelles adoptent **CyInstaller** pour l’installation, les mises à jour signées et le retour arrière. Première migration dans un dossier vide : [guide](app/Docs/CyInstaller.md). Le téléchargement public 0.1.6 reste l’ancienne distribution Inno jusqu’à publication.
+
 ## Un Core, des applications distinctes
 
 | Projet | Rôle |

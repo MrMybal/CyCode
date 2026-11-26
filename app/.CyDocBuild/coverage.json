@@ -118,14 +118,14 @@
       "kind": "developer-reference",
       "target": "core-installation#distribution",
       "legacyId": "reference-app-docs-coreinstallation",
-      "sourceSha256": "bff1f5376c5f2d4ffbd2053c7814b76da7adf3f563c63471d952225e27b55473"
+      "sourceSha256": "664bec2d105b216a3e0642114656824fe5dd5cf82ebf9a20bd8bfee62c47dd87"
     },
     {
       "source": "Docs/CoreManager.md",
       "kind": "user-workflow",
       "target": "core-manager#agents",
       "legacyId": "reference-app-docs-coremanager",
-      "sourceSha256": "f73172df6fd80cecb2bf05988dc5e636bcebc151233e5c5441c935a727d42ce3"
+      "sourceSha256": "d6371a101f2956a5b3475416d21ec13396224816ad3bc8901e84a02962b8a9e3"
     },
     {
       "source": "Docs/CoreQuality.md",
@@ -693,6 +693,13 @@
       "target": "native-automation#connect",
       "legacyId": "reference-app-docs-nativeautomation",
       "sourceSha256": "0d603341f29a51789eafd6c244de3167ef007bcf68993b08a7739f405ef3ca5c"
+    },
+    {
+      "source": "Docs/CyInstaller.md",
+      "kind": "user-workflow",
+      "target": "cyinstaller#contract",
+      "legacyId": "reference-app-docs-cyinstaller",
+      "sourceSha256": "8d8a1d8d3286b62479767eda77d2ec7611d97e13167f3725fb68557ef2c349dd"
     }
   ]
 }

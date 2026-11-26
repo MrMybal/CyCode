@@ -92,17 +92,17 @@ struct Reply { std::string action; Json value; std::string error; };
 struct Progress { std::mutex mutex; Json value = Json::object(); };
 struct Manager {
     fs::path home, root, state, cache, temporary, cancellation;
-    Json snapshot = Json::object(), preview = Json::object(), release = nullptr;
+    Json snapshot = Json::object(), preview = Json::object(), release = nullptr, updateState = Json::object();
     std::future<Reply> worker;
     std::shared_ptr<Progress> progress = std::make_shared<Progress>();
-    std::array<char, 32768> project{};
+    std::array<char, 32768> project{}, legacyRoot{};
     std::array<bool, 16> clients{};
     int page = 0, scope = 0, access = 0, accessProfile = 0, profile = 0, connection = -1, theme = 0;
-    bool skill = true, mcp = true, refreshConnections = true, acceptLicense = false, compact = false;
+    bool skill = true, mcp = true, acceptLicense = false, compact = false;
     bool accessProfileSelected = false, accessSelected = false;
     bool closing = false, startupCheck = true;
     bool explicitLanguage = false, explicitPage = false, preferencesLoaded = false, preferencesDirty = false;
-    std::string status = "Ready", error, activeAction;
+    std::string status = "Ready", error, activeAction, updatedFrom;
 
     Manager() {
         clients[0] = true;
@@ -117,6 +117,10 @@ struct Manager {
     void cancel() { std::ofstream(cancellation) << "cancel\n"; status = "Stopping download. Complete or cancel any visible installer."; }
     void start(Json request) {
         if (busy()) return;
+        if (request.value("action", "").rfind("updates.", 0) == 0) {
+            request["ownerPid"] = GetCurrentProcessId();
+            request["language"] = cyui::locale();
+        }
         fs::remove(cancellation);
         error.clear(); status = "Working";
         { std::lock_guard lock(progress->mutex); progress->value = Json::object(); }
@@ -165,9 +169,21 @@ struct Manager {
         if (!busy() || worker.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready) return;
         auto reply = worker.get();
         if (closing) return;
-        if (!reply.error.empty()) { error = reply.error; status = "Ready"; return; }
+        if (!reply.error.empty()) {
+            error = reply.error; status = "Ready";
+            if (reply.action == "updates.startup") { startupCheck = false; start({{"action", "snapshot"}}); error = reply.error; }
+            return;
+        }
         status = "Ready";
-        if (reply.action == "snapshot") {
+        if (reply.action == "updates.startup") {
+            updateState = reply.value;
+            if (reply.value.value("closeRequested", false)) { closing = true; return; }
+            start({{"action", "snapshot"}});
+        } else if (reply.action == "updates.confirm") {
+            start({{"action", "updates.check"}, {"automatic", true}});
+        } else if (reply.action == "updates.install") {
+            status = "CyInstaller is open. Later keeps this application running.";
+        } else if (reply.action == "snapshot") {
             snapshot = std::move(reply.value);
             if (!preferencesLoaded) {
                 preferencesLoaded = true;
@@ -180,14 +196,16 @@ struct Manager {
                 if (!explicitPage) for (const auto& tool : snapshot.value("dependencies", Json::array()))
                     if (tool.value("id", "") == "clangd" && tool.value("state", "") == "missing") page = 1;
             }
-            if (startupCheck) { startupCheck = false; start({{"action", "updates.check"}}); }
+            if (startupCheck) { startupCheck = false; start({{"action", "updates.confirm"}}); }
         } else if (reply.action == "preferences.save") {
             // This is UI state only; no connection refresh or notification.
-        } else if (reply.action == "updates.check") release = reply.value.value("release", Json(nullptr));
-        else if (reply.action == "agents.prepare" || reply.action == "agents.refresh" || reply.action == "agents.remove") preview = reply.value;
+        } else if (reply.action == "updates.check") {
+            updateState = reply.value;
+            release = reply.value.value("release", Json(nullptr));
+        }
+        else if (reply.action == "migration.prepare" || reply.action == "agents.prepare" || reply.action == "agents.refresh" || reply.action == "agents.remove") preview = reply.value;
         else {
             preview = Json::object();
-            if (reply.action == "updates.install" && reply.value.contains("home")) home = cycode::utf8Path(reply.value.at("home").get<std::string>());
             cyui::notify(tr(reply.action == "dependencies.install" ? "Reload MCP clients after selecting a new dependency." : "Changes applied. Reload the affected clients.").c_str(), cyui::Tone::success);
             start({{"action", "snapshot"}});
         }
@@ -236,6 +254,16 @@ struct Manager {
                 start(std::move(request));
             }
         } cyui::endCard();
+        cyui::sectionTitle(tr("Previous installation").c_str());
+        ImGui::TextWrapped("%s", tr("Import owned connections and preferences after review. The previous installation is kept.").c_str());
+        ImGui::SetNextItemWidth(-cyui::dp(105.f));
+        if (ImGui::InputText("##legacy-root", legacyRoot.data(), legacyRoot.size())) preview = Json::object();
+        ImGui::SameLine();
+        if (cyui::button(trLabel("Browse###legacy").c_str())) {
+            const auto path = chooseFolder(window);
+            if (!path.empty()) { strcpy_s(legacyRoot.data(), legacyRoot.size(), path.c_str()); preview = Json::object(); }
+        }
+        if (cyui::button(trLabel("Review migration").c_str())) start({{"action", "migration.prepare"}, {"legacyRoot", legacyRoot.data()}});
         if (preview.contains("plan")) {
             if (cyui::beginCard("preview")) {
                 for (const auto& file : preview.value("files", Json::array())) ImGui::TextWrapped("%s", file.get<std::string>().c_str());
@@ -299,25 +327,24 @@ struct Manager {
     }
     void updates() {
         cyui::heading(tr("Updates").c_str(), 1);
-        cyui::textDim("%s", tr("Existing versions and running sessions are preserved.").c_str());
+        ImGui::TextWrapped("%s", tr("CyInstaller verifies signed releases and manages installation and rollback. Close active Core/MCP clients before applying an update.").c_str());
+        if (!updatedFrom.empty()) ImGui::Text("%s %s", tr("Updated from").c_str(), updatedFrom.c_str());
         ImGui::BeginDisabled(busy());
         if (cyui::button(trLabel("Check for updates").c_str())) start({{"action", "updates.check"}});
+        if (updateState.value("managed", false)) {
+            ImGui::SameLine();
+            if (cyui::primaryButton(trLabel("Open CyInstaller").c_str())) start({{"action", "updates.install"}});
+        }
+        if (updateState.value("status", "") == "setup_required") {
+            cyui::callout(cyui::Tone::warning, tr("This copy needs the new offline Setup in an empty folder. Existing installations and data are kept.").c_str());
+            if (cyui::button(trLabel("Download Setup").c_str())) openLink("https://github.com/MrMybal/CyCode/releases");
+        }
         if (release.is_object()) {
             cyui::heading(release.value("version", "").c_str());
             ImGui::TextWrapped("%s", release.value("notes", "").c_str());
-            ImGui::Checkbox(trLabel("Update managed connections after installation").c_str(), &refreshConnections);
-            if (cyui::primaryButton(trLabel("Download and install").c_str())) ImGui::OpenPopup("confirm-update");
-            ImGui::SameLine(); if (cyui::button(trLabel("Release notes").c_str())) openLink(release.at("page"));
-        } else cyui::textDim("%s", tr("No update offered").c_str());
-        if (ImGui::BeginPopupModal("confirm-update", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-            cyui::heading(tr("Confirm update").c_str());
-            ImGui::TextUnformatted(release.value("version", "").c_str());
-            ImGui::TextWrapped("%s", tr("Existing versions and running sessions are preserved.").c_str());
-            if (cyui::primaryButton(trLabel("Install").c_str())) { start({{"action", "updates.install"}, {"version", release.at("version")},
-                {"accepted", true}, {"refresh", refreshConnections}, {"language", cyui::locale()}}); ImGui::CloseCurrentPopup(); }
-            ImGui::SameLine(); if (cyui::button(trLabel("Cancel").c_str())) ImGui::CloseCurrentPopup();
-            ImGui::EndPopup();
-        }
+            if (cyui::button(trLabel("Release notes").c_str())) openLink(release.at("page"));
+        } else if (!updateState.empty() && updateState.value("status", "") != "setup_required")
+            ImGui::TextWrapped("%s", updateState.value("message", "").c_str());
         ImGui::EndDisabled();
     }
     void draw(HWND window) {
@@ -381,6 +408,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
             else if (key == L"--cache") manager.cache = cycode::utf8Path(value);
             else if (key == L"--language") { language = value; manager.explicitLanguage = true; }
             else if (key == L"--page") { manager.page = value == "dependencies" ? 1 : value == "updates" ? 2 : 0; manager.explicitPage = true; }
+            else if (key == L"--cy-updated-from") { manager.updatedFrom = value; manager.page = 2; manager.explicitPage = true; }
             else throw std::runtime_error("Unknown Manager option");
         }
         LocalFree(argv);
@@ -410,7 +438,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
         cyui::apply(config); cyui::loadFonts(); registerManagerLocale(); cyui::setLocale(language.c_str());
         ImGui_ImplWin32_Init(window); ImGui_ImplDX11_Init(device, context);
         ShowWindow(window, SW_SHOWDEFAULT); UpdateWindow(window);
-        manager.start({{"action", "snapshot"}});
+        manager.start({{"action", "updates.startup"}});
         bool done = false; float appliedDpi = dpi;
         while (!done) {
             MSG message;

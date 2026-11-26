@@ -66,14 +66,15 @@ class ReviewedActions(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Review the source'):
             self.backend.call({'action': 'dependencies.install'})
 
-    def test_update_rechecks_the_offer_and_keeps_the_selected_cache(self):
-        with patch.object(backend.updates, 'check', return_value={'release': {'version': '0.1.5'}}) as check, \
-             patch.object(backend.updates, 'install_update', return_value={'status': 'installed'}) as install:
-            with self.assertRaises(ValueError):
-                self.backend.call({'action': 'updates.install', 'version': '0.1.4', 'accepted': True})
-            self.backend.call({'action': 'updates.install', 'version': '0.1.5', 'accepted': True})
-            self.assertEqual(check.call_args.kwargs['cache'], self.backend.cache)
-            self.assertEqual(install.call_args.kwargs['cache'], self.backend.cache)
+    def test_all_update_entry_points_use_one_service(self):
+        with patch.object(self.backend.installer, 'check', return_value={'status':'up_to_date'}) as check:
+            self.backend.call({'action':'updates.check','automatic':True})
+            self.assertTrue(check.call_args.kwargs['automatic'])
+            self.backend.call({'action':'updates.check'})
+            self.assertFalse(check.call_args.kwargs['automatic'])
+        with patch.object(self.backend.installer, 'show_update', return_value={'status':'window_opened'}) as show:
+            self.backend.call({'action':'updates.install','ownerPid':123,'language':'fr'})
+            show.assert_called_once_with(owner_pid=123,language='fr')
 
 
 if __name__ == '__main__': unittest.main()

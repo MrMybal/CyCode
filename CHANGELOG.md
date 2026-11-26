@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Core package 0.1.7 adopts CyInstaller. Independent distribution history:
+  [.cyinstaller/CHANGELOG.md](.cyinstaller/CHANGELOG.md).
+
 ## 0.2.2 — 2026-11-06
 
 - Update the bundled CyDoc reader with complete English/French task guides,

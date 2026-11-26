@@ -31,6 +31,9 @@ persistent command-line service or the native CyMCPSDK registry/CLI/MCP bridge.
 
 
 
+
+Current sources adopt **CyInstaller** for signed installation/update/rollback. First migration uses a new empty folder: [migration guide](app/Docs/CyInstaller.md). The published 0.1.6 download remains the historical Inno release until a new publication.
+
 ## One Core, separate applications
 
 | Project | Role |

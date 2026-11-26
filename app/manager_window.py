@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import time
+import sys
 import core_agents as agents
 import core_dependencies as dependencies
 import core_updates as updates
@@ -19,6 +19,7 @@ def run(home, argv=None):
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--language', choices=('en', 'fr'))
     parser.add_argument('--page', choices=('agents', 'dependencies', 'updates'))
+    parser.add_argument('--cy-updated-from')
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--check', action='store_true')
     modes.add_argument('--list', action='store_true')
@@ -28,10 +29,10 @@ def run(home, argv=None):
     manager = agents.Manager(args.home, root=args.installation_root, state=args.state)
     from manager_backend import Backend
     language = args.language or Backend(manager).preferences().get('language', 'en')
-    cache = args.cache or updates.cache_directory() / agents.shared.digest(str(manager.root).encode())[:20]
     if args.check:
-        print(json.dumps(updates.check(manager.home, cache=cache, force=True), ensure_ascii=False))
-        return 0
+        result = updates.check(manager.home, root=manager.root, state=manager.state, force=True)
+        print(json.dumps(result, ensure_ascii=False))
+        return result.get('code', 0)
     if args.list:
         print(json.dumps({'clients': {key: c.name for key, c in agents.CLIENTS.items()},
                           'connections': manager.receipts()}, ensure_ascii=False, indent=2))
@@ -43,25 +44,23 @@ def run(home, argv=None):
         raise RuntimeError('The CyUI Manager desktop host currently requires Windows')
     if args.background:
         try:
-            found = updates.check(manager.home, cache=cache)
-            if found['status'] != 'available': return 0
-            previous = updates.read_state(cache / 'offered')
-            if previous.get('version') == found['release']['version'] and 0 <= time.time() - previous.get('at', 0) < updates.CHECK_INTERVAL_SECONDS:
-                return 0
-            updates.atomic_json(cache / 'offered/state.json', {'version': found['release']['version'], 'at': time.time()})
+            found = updates.check(manager.home, root=manager.root, state=manager.state)
+            if not found.get('release'): return 0
             message = ('CyCodeCore {version} est disponible. Ouvrir le gestionnaire ?' if language == 'fr'
                        else 'CyCodeCore {version} is available. Open the manager?').format(version=found['release']['version'])
             if ctypes.windll.user32.MessageBoxW(None, message, 'CyCodeCore Manager', 0x24) != 6: return 0
             args.page = 'updates'
-        except Exception:
-            return 0
+        except Exception as error:
+            if sys.stderr: print('CyInstaller check failed: ' + str(error), file=sys.stderr)
+            return 1
     executable = manager.home / 'CyCodeManager.exe'
     if not executable.is_file():
         raise ValueError('CyCodeManager.exe is missing. Build/install the CyUI Manager; no legacy UI is substituted.')
-    command = [str(executable), '--home', str(manager.home), '--cache', str(cache)]
+    command = [str(executable), '--home', str(manager.home)]
     if args.language: command += ['--language', args.language]
     if args.page: command += ['--page', args.page]
     if args.installation_root: command += ['--installation-root', str(manager.root)]
     if args.state: command += ['--state', str(args.state)]
+    if args.cy_updated_from: command += ['--cy-updated-from', args.cy_updated_from]
     subprocess.Popen(command, close_fds=True, creationflags=subprocess.CREATE_NO_WINDOW)
     return 0

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "app": {
+    "id": "mrmybal.cycodecore",
+    "name": "CyCodeCore",
+    "publisher": "CyberAlien",
+    "description": {
+      "en": "Native code intelligence for applications and AI agents",
+      "fr": "Moteur natif d’intelligence du code pour les applications et agents IA"
+    },
+    "icon": "assets/CyCode.ico",
+    "license": "assets/LICENSE.txt"
+  },
+  "source": {
+    "github": "MrMybal/CyCode"
+  },
+  "platforms": {
+    "windows": {
+      "archs": [
+        "x64"
+      ],
+      "main_executable": "CyCodeManager.exe"
+    }
+  },
+  "install": {
+    "scopes": [
+      "user"
+    ],
+    "default_scope": "user",
+    "default_dir": {
+      "user": "{programs}/CyCodeCore-CyInstaller"
+    },
+    "allow_custom_dir": true,
+    "launch_after_install": true
+  },
+  "paths": {
+    "config": "{localappdata}/CyCodeCore/manager",
+    "data": "{localappdata}/CyCodeCore",
+    "cache": "{localappdata}/CyCodeCore/updates",
+    "logs": "{localappdata}/CyCodeCore/logs",
+    "extra": [
+      {
+        "path": "{install_dir}/data",
+        "category": "data"
+      },
+      {
+        "path": "{install_dir}/dependencies",
+        "category": "data"
+      }
+    ]
+  },
+  "files": {
+    "mutable": []
+  },
+  "options": [
+    {
+      "id": "manager_shortcut",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Manager shortcut in the Start menu",
+        "fr": "Raccourci du Manager dans le menu Démarrer"
+      }
+    },
+    {
+      "id": "desktop_shortcut",
+      "type": "bool",
+      "default": false,
+      "label": {
+        "en": "Desktop shortcut",
+        "fr": "Raccourci sur le bureau"
+      }
+    },
+    {
+      "id": "start_with_windows",
+      "type": "bool",
+      "default": false,
+      "label": {
+        "en": "Check for updates at Windows sign-in",
+        "fr": "Vérifier les mises à jour à l’ouverture de session Windows"
+      }
+    }
+  ],
+  "integration": {
+    "shortcuts": [
+      {
+        "location": "start_menu",
+        "name": "CyCodeCore Manager",
+        "target": "{install_dir}/CyCodeManager.exe",
+        "option": "manager_shortcut"
+      },
+      {
+        "location": "desktop",
+        "name": "CyCodeCore Manager",
+        "target": "{install_dir}/CyCodeManager.exe",
+        "option": "desktop_shortcut"
+      },
+      {
+        "location": "startup",
+        "name": "CyCodeCore-CyInstaller",
+        "target": "{install_dir}/tools/python/pythonw.exe",
+        "args": "-B \"{install_dir}/apps/CyCodeManager/main.py\" --background",
+        "option": "start_with_windows"
+      }
+    ]
+  },
+  "processes": {
+    "close_strategy": "ask",
+    "graceful_timeout_s": 15
+  },
+  "update": {
+    "channels": [
+      "stable",
+      "beta"
+    ],
+    "default_channel": "stable",
+    "check_interval_hours": 24,
+    "auto_download": false,
+    "confirm_startup": true,
+    "confirm_attempts": 3
+  },
+  "signing": {
+    "publisher_key": "ed25519:tkxw1q85JL8mdoA0IOX/buA20OBFzEGPTKpG69TzWCc="
+  }
+}

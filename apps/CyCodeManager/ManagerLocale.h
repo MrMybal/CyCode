@@ -2,6 +2,12 @@
 #include <cyui/Core.h>
 inline void registerManagerLocale() {
     cyui::registerTranslations("fr", {
+        {"Previous installation", "Installation précédente"}, {"Review migration", "Vérifier la migration"},
+        {"Import owned connections and preferences after review. The previous installation is kept.", "Importer les connexions gérées et préférences après vérification. L’installation précédente est conservée."},
+        {"CyInstaller verifies signed releases and manages installation and rollback. Close active Core/MCP clients before applying an update.", "CyInstaller vérifie les versions signées et gère l’installation et le retour arrière. Fermez les clients Core/MCP actifs avant d’appliquer une mise à jour."},
+        {"CyInstaller is open. Later keeps this application running.", "CyInstaller est ouvert. Plus tard laisse cette application ouverte."},
+        {"This copy needs the new offline Setup in an empty folder. Existing installations and data are kept.", "Cette copie nécessite le nouveau Setup hors ligne dans un dossier vide. Les installations et données existantes sont conservées."},
+        {"Open CyInstaller", "Ouvrir CyInstaller"}, {"Download Setup", "Télécharger le Setup"}, {"Updated from", "Mise à jour depuis"},
         {"Agents and skills", "Agents et skills"}, {"Dependencies", "Dépendances"}, {"Updates", "Mises à jour"},
         {"Local preview", "Aperçu local"},
         {"Project", "Projet"}, {"Scope", "Portée"}, {"This project", "Ce projet"}, {"My user account", "Mon compte utilisateur"},

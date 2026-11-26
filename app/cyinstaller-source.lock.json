@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/MrMybal/CyInstaller.git",
+  "revision": "a74e1b751e895cb60b6755e21f2bd387b040e91e",
+  "version": "0.1.0",
+  "targets": [
+    "cyinstall",
+    "cyinstall-ui"
+  ],
+  "buildTests": false
+}

@@ -1,11 +1,11 @@
 ---
 id: core-manager
 title: Gestionnaire, agents et mises à jour
-description: Installer le skill, gérer les connexions et mettre à jour sans remplacer le moteur actif.
+description: Installer le skill, gérer les connexions et mettre à jour avec des paquets CyInstaller signés.
 section: API et extensions
 parent: core-installation
 order: 263
-sourceRevision: 5
+sourceRevision: 6
 ---
 
 
@@ -100,45 +100,10 @@ Reçus, sauvegardes et jobs sont privés dans les données locales utilisateur s
 `CyCodeCore/manager`, séparés par installation. Les sauvegardes peuvent contenir
 des paramètres privés : elles ne font pas partie du dépôt ni des paquets.
 
-## Mises à jour sans remplacement du moteur actif {#updates}
+## Mises à jour CyInstaller {#updates}
 
-La vue Mises à jour vérifie GitHub à l’ouverture et sur demande. L’option de
-vérification quotidienne à l’ouverture de Windows reste décochée dans Setup.
-Il n’existe pas de service permanent. L’accès aux releases privées utilise
-l’authentification GitHub disponible ; les échecs ne sont pas affichés « à jour ».
-
-Après confirmation, le gestionnaire télécharge et vérifie le Setup, puis ouvre
-l’assistant normal. Celui-ci copie tout dans un nouveau dossier
-`versions/<version>-<génération>`. Il ne supprime ni n’écrase l’ancien moteur,
-Python/MCP ou gestionnaire et n’arrête aucun processus. Une réinstallation de la
-même version crée aussi un nouveau dossier. Une ancienne destination de version
-est normalisée vers la racine d’installation.
-
-```mermaid
-flowchart LR
-    A[Vérifier le téléchargement] --> B[Installer une génération neuve]
-    B --> C[Vérifier tous les fichiers]
-    C --> D[Sélectionner current.json]
-    D --> E[Actualiser les connexions gérées]
-    E --> F[Recharger les clients quand ils sont prêts]
-    O[Anciennes sessions conservées] --- B
-```
-
-La sélection `current.json` n’est publiée qu’après contrôle des fichiers. Une
-activation échouée conserve la sélection précédente. Le gestionnaire attend le
-Setup et vérifie la version réellement sélectionnée avant d’annoncer un succès.
-L’actualisation des connexions gérées est une option visible distincte. Les
-conflits sont séparés du succès d’installation ; les skills personnels restent
-intacts. Le gestionnaire rouvre ensuite sa nouvelle version.
-
-Enregistrer ou créer un checkpoint avant de recharger les clients : les anciennes
-sessions gardent leurs buffers jusqu’à fermeture explicite. Les anciennes
-générations et récupérations restent disponibles ; aucun nettoyage récursif ou
-arrêt forcé n’est effectué. La désinstallation nécessite encore de fermer les
-clients concernés. Le ZIP possède le lanceur `CyCodeManager.cmd`.
-
-Le catalogue compte désormais 257 opérations (cinq pour l’index du projet) ; le contrat moteur reste à 0.2.3. Le gestionnaire
-ne crée pas de nouvel éditeur, moteur sémantique ou ordonnanceur SDK.
+Voir le [guide d’installation, migration et mise à jour](cyinstaller.md#updates).
+L’ancien updater par générations est historique (0.1.6).
 
 ## Vérification et limites {#validation}
 

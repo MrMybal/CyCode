@@ -10,7 +10,7 @@ import time
 import uuid
 import core_agents as agents
 import core_dependencies as dependencies
-import core_updates as updates
+from cyinstaller import Installer
 from core_installation import manifest
 from scripts.install_core_agents import ordinary, bounded, atomic
 
@@ -25,7 +25,8 @@ def plan_digest(plan):
 class Backend:
     def __init__(self, manager, cache=None):
         self.manager = manager
-        self.cache = cache or updates.cache_directory() / agents.shared.digest(str(manager.root).encode())[:20]
+        self.cache = cache  # Compatibility flag: CyInstaller owns the download cache.
+        self.installer = Installer(manager.home, root=manager.root, state=manager.state)
 
     def preferences(self):
         path = ordinary(self.manager.state / 'preferences.json')
@@ -38,6 +39,8 @@ class Backend:
                 scope=request.get('scope', 'project'), access=request.get('access'),
                 skill=request.get('skill', True), mcp=request.get('mcp', True),
                 mcp_profile=request.get('mcpProfile', 'compact'), access_profile=request.get('accessProfile'))
+        if action == 'migration.prepare':
+            return self.manager.prepare_migration(Path(request['legacyRoot']))
         if action == 'agents.refresh':
             return self.manager.prepare_refresh()
         if action == 'agents.remove':
@@ -66,7 +69,7 @@ class Backend:
                 value.update(preferences)
                 atomic(path, json.dumps(value).encode(), previous)
             return preferences
-        if action in ('agents.prepare', 'agents.refresh', 'agents.remove'):
+        if action in ('agents.prepare', 'agents.refresh', 'agents.remove', 'migration.prepare'):
             plan = self.prepare(request)
             token = uuid.uuid4().hex
             path = manager.state / 'plans' / (token + '.json')
@@ -91,15 +94,14 @@ class Backend:
         if action == 'dependencies.install':
             return dependencies.install(manager.home, root=manager.root, accepted=request.get('accepted') is True,
                 cancelled=cancelled, progress=progress)
+        if action in ('updates.startup', 'updates.confirm'):
+            return self.installer.lifecycle(action.split('.')[1], owner_pid=request.get('ownerPid'),
+                language=request.get('language', 'en'))
         if action == 'updates.check':
-            return updates.check(manager.home, cache=self.cache, force=True)
+            return self.installer.check(automatic=request.get('automatic') is True,
+                cancelled=cancelled, progress=progress)
         if action == 'updates.install':
-            # Recheck the actual offered release; do not accept arbitrary download URLs.
-            offer = updates.check(manager.home, cache=self.cache, force=True)['release']
-            if not offer or offer['version'] != request.get('version') or request.get('accepted') is not True:
-                raise ValueError('Release changed or installation was not confirmed')
-            return updates.install_update(manager.home, offer, cache=self.cache, language=request.get('language', 'en'),
-                refresh=request.get('refresh', True), cancelled=cancelled, progress=progress, manager_state=manager.state)
+            return self.installer.show_update(owner_pid=request.get('ownerPid'), language=request.get('language', 'en'))
         raise ValueError('Unknown Manager action')
 
 
