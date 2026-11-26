@@ -123,6 +123,8 @@ payload directory for scripted Codex registration.
 
 ## Source, build and integration
 
+Current sources integrate **CyMCPSDK 0.7.5** and public local MCP discovery; build with a TLS-enabled libcurl development installation. The published 0.1.6 package predates this source update. See [native automation](app/Docs/NativeAutomation.md).
+
 <details>
 <summary>Build the native Core without graphical dependencies</summary>
 

@@ -52,7 +52,7 @@ def collect(root, bundle, *, agents_only=False, executable=None, build=None, out
     for source in sorted(skills.rglob('*')):
         if source.is_file():
             entries['app/skills/cycode-core/' + source.relative_to(skills).as_posix()] = read_file(source)
-    for name in ('CyMCPSDK.txt', 'cpp-httplib.txt', 'PicoSHA2.txt', 'Monocypher.txt', 'nlohmann-json.txt',
+    for name in ('CyMCPSDK.txt', 'curl.txt', 'cpp-httplib.txt', 'PicoSHA2.txt', 'Monocypher.txt', 'nlohmann-json.txt',
                  'PCRE2.txt', 'utf8proc.txt', 'libvterm.txt', 'TinyXML2.txt'):
         entries['app/licenses/' + name] = read_file(root / 'app/licenses' / name)
     lock = json.loads(entries['app/manager-runtime.lock.json'])

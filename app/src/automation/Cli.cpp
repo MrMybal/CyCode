@@ -6,6 +6,7 @@
 #include <cymcp/process.hpp>
 #include <algorithm>
 #include <csignal>
+#include <cmath>
 #include <cstdlib>
 #include <iostream>
 #include <sstream>
@@ -113,6 +114,7 @@ void printHelp() {
         "  cycode_cli --sdk [--workspace PROJECT] [--data-dir PRIVATE_STATE] COMMAND\n"
         "  Commands: describe, list-operations, describe-operation ID, invoke ID [JSON],\n"
         "            can-run ID [JSON], estimate ID [JSON], mcp, stdio, serve, create-client\n"
+        "            probe-local-mcp URL (one loopback endpoint; no port scan)\n"
         "  Inputs: --params JSON | --params-file FILE; --timeout SECONDS\n"
         "  Local access: --local-access-profile free|local-controlled|token-only|protected (default free)\n"
         "  Controlled permissions: --permissions CSV; --access read|edit\n"
@@ -198,6 +200,21 @@ int runCli(const std::vector<std::string>& arguments) {
         if (command.empty()) {
             if (positionals.empty()) { printHelp(); return 2; }
             command = positionals.front(); positionals.erase(positionals.begin());
+        }
+        if (!std::isfinite(timeout) || timeout < 0 || timeout > 86400)
+            throw cymcp::Error("InvalidArguments", "Timeout must be between zero and 86400 seconds");
+        if (command == "probe-local-mcp") {
+            if (positionals.size() != 1)
+                throw cymcp::Error("InvalidArguments", "Choose exactly one loopback MCP URL");
+            const auto budget = timeout ? std::chrono::milliseconds(static_cast<long long>(timeout * 1000))
+                                        : std::chrono::milliseconds(800);
+            const auto found = cymcp::probe_local_mcp(positionals.front(), {}, budget);
+            std::string status = "unverified";
+            if (found.status == cymcp::LocalMcpStatus::active) status = "active";
+            else if (found.status == cymcp::LocalMcpStatus::authentication_required) status = "authentication_required";
+            std::cout << Json({{"status", status}, {"name", found.name}, {"version", found.version},
+                {"protocol", found.protocol}, {"advertised", found.advertised}, {"summary", found.summary}}).dump(2) << '\n';
+            return 0;
         }
         if (access != "read" && access != "edit") throw cymcp::Error("InvalidArguments", "Choose read or edit access");
         if (access == "edit") for (const auto* permission : {"workspace.write", "vcs.write", "process.execute", "plugins.execute"}) options.permissions.insert(permission);
@@ -400,9 +417,20 @@ int runCli(const std::vector<std::string>& arguments) {
                 };
             };
             auto server = [&](const std::string& credential, const std::string& role) {
+                cymcp::LocalMcpEndpoint discovery;
+                discovery.name = "CyCodeCore";
+                // Match McpServer's serverInfo; the engine's contract version is separate.
+                discovery.version = cymcp::version;
+                discovery.requires_token = [required = settings.require_token] { return required; };
+                discovery.handler = [mcp, role](const Json& input, const cymcp::CallContext& incoming) {
+                    auto actor = incoming; actor.principal = role;
+                    return mcp->handle(input, actor);
+                };
                 if (settings.require_token)
-                    return std::make_unique<cymcp::LocalHttpServer>(credential, endpoint(role));
-                return std::make_unique<cymcp::LocalHttpServer>(cymcp::LocalHttpServer::UnauthenticatedLoopback{}, endpoint(role));
+                    return std::make_unique<cymcp::LocalHttpServer>(credential, endpoint(role), options.workers,
+                        cymcp::provider_message_limit, std::move(discovery));
+                return std::make_unique<cymcp::LocalHttpServer>(cymcp::LocalHttpServer::UnauthenticatedLoopback{},
+                    endpoint(role), options.workers, cymcp::provider_message_limit, std::move(discovery));
             };
             auto reader = server(readToken, "service-read"), editor = server(editToken, "service-edit");
             const auto readPort = reader->start(port), editPort = editor->start(0);

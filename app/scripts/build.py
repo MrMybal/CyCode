@@ -58,6 +58,7 @@ def build_commands(args, cmake, ninja, editor):
                  '-DCYCODE_BUILD_GUI=OFF',
                  '-DCYCODE_BUILD_AUTOMATION=ON',
                  *(['-DCYCODE_CYMCP_SOURCE=' + str(args.cymcp_source)] if getattr(args, 'cymcp_source', None) else []),
+                 *(['-DCURL_ROOT=' + str(args.curl_root)] if getattr(args, 'curl_root', None) else []),
                  f'-DBUILD_TESTING={"ON" if args.build_tests else "OFF"}']
     compile_command = [cmake, '--build', str(build), '--config', args.configuration,
                        '--parallel', '4']
@@ -86,6 +87,7 @@ def main():
     mode.add_argument('--reader-only', action='store_true', help='Deprecated: CyCodeReader now has its own repository/build')
     parser.add_argument('--configuration', default='Release')
     parser.add_argument('--cymcp-source', type=Path, help='Clean CyMCPSDK source at app/cymcp-source.lock.json; local sources preferred')
+    parser.add_argument('--curl-root', type=Path, help='libcurl development installation with a TLS backend (or use CURL_ROOT/CMAKE_PREFIX_PATH)')
     parser.add_argument('--cyui', type=Path, help='Clean checkout at app/cyui-source.lock.json (default: pinned cache)')
     parser.add_argument('--editor-root', type=Path, help='Deprecated and ignored: Core does not depend on Reader')
     parser.add_argument('--distribution', action='store_true', help='Build packaged GUI/CLI without downloading optional language/debug toolchains')

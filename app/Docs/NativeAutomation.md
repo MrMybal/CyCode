@@ -1,7 +1,7 @@
 # Native automation with CyMCPSDK
 
-Current sources use **CyMCPSDK 0.7.2**, revision
-`e562c731a146d599e3404718ea8414bb5b96b66d` (see `app/cymcp-source.lock.json`).
+Current sources use **CyMCPSDK 0.7.5**, revision
+`35d2d4fd85982d3d0ba278594e85fa37f325b4f2` (see `app/cymcp-source.lock.json`).
 Standalone distribution 0.1.6 includes the four local access profiles and defaults to Free. Version 0.1.5 introduced the native integration. The package version is independent of the historical engine contract version 0.2.3.
 Core remains headless. There is no chat, Conversation, AI provider or ChatUI.
 
@@ -9,13 +9,18 @@ Core remains headless. There is no chat, Conversation, AI provider or ChatUI.
 
 ```text
 python app/scripts/fetch_dependencies.py --core-only
-python app/scripts/build.py --core-only --no-install --cymcp-source <clean-CyMCPSDK-checkout>
+python app/scripts/build.py --core-only --no-install --cymcp-source <clean-CyMCPSDK-checkout> --curl-root <libcurl-prefix>
 ```
 
 The build reads the exact clean SDK source pin and compiles Core, Platform, Http
 and MCP only. AI, Local, ChatUI, ChatApp, examples and SDK/native tests are disabled.
 `prepare_cymcp.py` prefers the supplied/sibling local checkout; Git is a fallback
 only when local sources are absent. It never resets a local checkout.
+SDK HTTP(S) now requires TLS-enabled libcurl development files. Use
+`--curl-root`, `CURL_ROOT` or `CMAKE_PREFIX_PATH`; an ordinary system installation
+needs no extra option. The validated Windows build uses static libcurl 8.23.0
+with Schannel. The standalone packager includes its curl licence, but does not
+automatically collect external DLLs from a shared/custom libcurl build.
 Embedders can keep `CYCODE_BUILD_AUTOMATION=OFF`: `CyCode::Core` has no SDK or UI
 dependency. Opt into `CyCode::Automation` to use the same registry as the CLI/MCP.
 One Engine owns documents, index, services, validation, transactions and Undo/Redo.
@@ -104,6 +109,39 @@ remain enabled. Protected roles use separate ports and tokens; Free permits all
 registered operations on either port and its descriptor contains empty tokens.
 A shared role credential shares job/resource ownership: issue separate services/
 credentials when independent actors need isolation. Never publish descriptors.
+
+## Local public discovery {#public-discovery}
+
+While `serve` is running, its existing loopback listeners publish
+`GET /.well-known/cymcp` using the SDK's `LocalMcpEndpoint`. The only fields are
+`protocol: "mcp"`, `path: "/mcp"`, `name: "CyCodeCore"`, `version` and
+`requiresToken`. The version matches the actual MCP serverInfo (SDK 0.7.5);
+the native engine contract version remains separate. The announcement is readable
+without a token even in Protected mode, and contains no tool catalogue, arguments,
+workspace path or credential. SDK Host/Origin checks and no-store caching apply.
+
+The dedicated MCP handler and profile callback govern `/mcp`. The ordinary `/v1`
+handler retains its existing role and authentication behavior: Free is permissive,
+Local controlled checks host rights without a token, and token profiles still
+authenticate. No additional SDK operation gate is introduced for Free. Stdio
+connections do not create an HTTP listener or publish an announcement.
+
+```text
+cycode_cli --sdk probe-local-mcp http://127.0.0.1:PORT/mcp --timeout 3
+```
+
+This calls official `probe_local_mcp` for one URL, returning `active`,
+`authentication_required` or `unverified` plus verified identity metadata.
+It does not enumerate ports, load tools, invoke business operations or start
+the native index. The default total probe budget is 800 ms. CyMCPHub owns port
+enumeration and presentation; protected identity is obtained from the public
+announcement, not from an arbitrary 401 response.
+
+An embedding host can use `Host::mcpServer("CyCodeIDE")` to publish its own name
+in MCP discovery. Existing calls keep the default `CyCodeCore` name. No UI, chat
+or provider implementation is added to Core. The published 0.1.6 package predates
+this source update and its discovery announcement; compile the current sources
+to use it until a new distribution is published.
 
 ## Durable jobs and compatibility
 

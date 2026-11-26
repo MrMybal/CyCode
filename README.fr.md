@@ -131,6 +131,8 @@ les permissions, les jobs et le service partagé de l’IDE. Le script historiqu
 
 ## Sources, compilation et intégration
 
+Les sources intègrent **CyMCPSDK 0.7.5** et la découverte MCP locale publique ; le build demande les fichiers de développement libcurl avec TLS. Le paquet publié 0.1.6 précède cette évolution. Voir [l’automatisation native](app/Docs/NativeAutomation.md).
+
 <details>
 <summary>Compiler le Core natif sans dépendances graphiques</summary>
 

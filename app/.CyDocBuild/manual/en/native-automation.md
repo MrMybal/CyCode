@@ -5,13 +5,13 @@ description: CyMCPSDK, indexed search, durable jobs and private resources.
 section: API and extensions
 parent: core-agents
 order: 264
-revision: 3
+revision: 4
 ---
 
 ## Native connection {#connect}
 
-Current sources use **CyMCPSDK 0.7.2**, revision
-`e562c731a146d599e3404718ea8414bb5b96b66d`. Core, Platform, Http and MCP are compiled;
+Current sources use **CyMCPSDK 0.7.5**, revision
+`35d2d4fd85982d3d0ba278594e85fa37f325b4f2`. Core, Platform, Http and MCP are compiled;
 AI, Local and ChatUI are off. Core remains headless, with no chat or Python MCP server.
 Standalone distribution 0.1.6 includes all four access profiles and defaults to Free.
 
@@ -57,6 +57,27 @@ Current sources select **Free** when no access choice exists. HTTP clients conne
 | Protected | Required | Host permissions |
 
 Choose `--local-access-profile free|local-controlled|token-only|protected` or `CYCODE_MCP_ACCESS_PROFILE`. Servers bind to `127.0.0.1`. Existing explicit profiles and legacy read/edit permissions are preserved; unset configurations migrate to Free. The selected server profile is saved in its private `local-access.json` and restored at restart. Explicit CLI/environment settings take precedence. Token requirements apply to HTTP; stdio already uses the host local identity. Setup and the portable ZIP for 0.1.6 include this update; 0.1.5 introduced the initial native integration.
+
+## Local public discovery {#public-discovery}
+
+The HTTP service publishes `/.well-known/cymcp` on its existing loopback ports.
+It contains only the MCP protocol, `/mcp` path, application name, server version
+and `requiresToken` for the active profile. This announcement needs no token,
+including in Protected mode, and exposes no tools, workspace path or credentials.
+Host/Origin checks remain active. The MCP handler is separate; `/v1` retains its
+existing profile rights. Stdio does not open an HTTP listener.
+
+`cycode_cli --sdk probe-local-mcp http://127.0.0.1:PORT/mcp --timeout 3` uses the
+official SDK probe, with a bounded total timeout, without listing tools or calling
+business operations. Core does not scan ports: CyMCPHub owns enumeration. Hosts
+can select their application name with `Host::mcpServer("CyCodeIDE")`; the default
+is `CyCodeCore`. The announced version matches MCP serverInfo (SDK 0.7.5).
+
+Build with the clean SDK pin and TLS-enabled libcurl development files. Pass
+`--curl-root <prefix>` to the build script or set `CURL_ROOT`/`CMAKE_PREFIX_PATH`
+for a custom installation. Windows validation uses static libcurl 8.23.0/Schannel;
+custom shared builds need their own runtime libraries and notices. Published
+Core 0.1.6 predates this source/discovery update.
 
 ## Results and optimizations {#results}
 

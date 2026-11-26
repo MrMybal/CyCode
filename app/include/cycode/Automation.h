@@ -40,7 +40,7 @@ class Host {
     Json legacy(const std::string&, const Json&, const cymcp::CallContext& = {});
     void addPrincipal(std::string, std::set<std::string>);
     void bindStdioPrincipal(std::string);
-    std::unique_ptr<cymcp::McpServer> mcpServer() const;
+    std::unique_ptr<cymcp::McpServer> mcpServer(const std::string& serverName = "CyCodeCore") const;
     void serveStdio();
     void stop();
 };

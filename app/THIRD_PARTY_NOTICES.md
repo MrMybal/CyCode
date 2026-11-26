@@ -38,7 +38,8 @@ a bundled compiler toolchain nor an implicit global LLVM installation.
 | Eclipse JDT LS | EPL-2.0 and included component terms | https://github.com/eclipse-jdtls/eclipse.jdt.ls |
 | SDL3 | zlib | https://github.com/libsdl-org/SDL |
 | nlohmann/json | MIT | https://github.com/nlohmann/json |
-| CyMCPSDK 0.7.2 | MIT | https://github.com/MrMybal/CyMCPSDK ; revision in cymcp-source.lock.json |
+| CyMCPSDK 0.7.5 | MIT | https://github.com/MrMybal/CyMCPSDK ; revision in cymcp-source.lock.json |
+| libcurl | curl license | https://curl.se/ ; native SDK HTTP(S) dependency; app/licenses/curl.txt |
 | cpp-httplib (CyMCPSDK HTTP) | MIT | app/licenses/cpp-httplib.txt |
 | PicoSHA2 (CyMCPSDK hashing) | MIT | app/licenses/PicoSHA2.txt |
 | MCP Python SDK (development client only, not distributed) | MIT | https://github.com/modelcontextprotocol/python-sdk |
@@ -150,10 +151,16 @@ does not redistribute Microsoft's Windows Segoe fonts. CyUI itself is unchanged.
 
 ## Native automation and Manager runtime
 
-CyMCPSDK 0.7.2 is compiled from the exact clean source revision recorded in
+CyMCPSDK 0.7.5 is compiled from the exact clean source revision recorded in
 app/cymcp-source.lock.json. Only Core, Platform, Http and MCP are linked. MIT
 notices for the SDK, cpp-httplib, PicoSHA2 and nlohmann JSON accompany the package.
 No CyMCPSDK AI, Local, ChatUI, ChatApp or graphical/provider components are included.
+
+The SDK HTTP(S) client now requires a TLS-enabled host libcurl installation.
+The locally validated Windows configuration uses static libcurl 8.23.0 with
+Schannel and the system certificate store. Its curl licence is redistributed.
+Other libcurl builds may require additional runtime libraries and TLS notices;
+the standalone packager does not collect arbitrary external DLLs automatically.
 
 CPython 3.13.17 is pinned from python.org in app/manager-runtime.lock.json for
 Manager and compatibility scripts only. Its original LICENSE.txt is redistributed

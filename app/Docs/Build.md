@@ -2,6 +2,13 @@
 
 > Current source integration: [native CyMCPSDK CLI/MCP](NativeAutomation.md). The default is the five-tool compact gateway; Core has no chat or Python MCP runtime. Release-specific procedures below are retained for compatibility/history.
 
+Current source automation requires CyMCPSDK 0.7.5 at the exact lock revision and
+TLS-enabled libcurl development files. `build.py --curl-root <prefix>` forwards
+an optional custom libcurl location to CMake; `CURL_ROOT`/`CMAKE_PREFIX_PATH` and
+ordinary system package discovery remain available. No machine path is committed.
+Windows local validation uses static libcurl/Schannel. Custom shared builds must
+ship their runtime libraries and notices. See [native automation](NativeAutomation.md).
+
 RelatedFiles.cpp joins cycode_core; its fixture joins the existing opt-in core test
 target. NavigationUI reuses existing Core/Commands. No executable target, external
 dependency or CyUI module is added; ordinary builds keep BUILD_TESTING=OFF.

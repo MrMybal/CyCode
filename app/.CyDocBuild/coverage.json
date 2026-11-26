@@ -41,7 +41,7 @@
       "kind": "user-workflow",
       "target": "build#configure",
       "legacyId": "reference-app-docs-build",
-      "sourceSha256": "941931cf2df6a97dae1e4a9dbc95a856be5ce7d9a0ddce3fdab024876f1056bc"
+      "sourceSha256": "03b792c2bbc3ccc4829b5c743676119720c71bad8444ec8a0ba4285c4bc18029"
     },
     {
       "source": "Docs/BuildCancellation.md",
@@ -657,7 +657,7 @@
       "kind": "developer-reference",
       "target": "limits#limits",
       "legacyId": "reference-app-docs-validation",
-      "sourceSha256": "3953e6b1a1a44dff539913979d8e92d09888f0609669bb7bda5aa95ed7f1b29d"
+      "sourceSha256": "cb20931e16cf5c2c5001670b369960cbb2f851c47fa489d91816f35175cd5d9d"
     },
     {
       "source": "Docs/VersionControl.md",
@@ -692,7 +692,7 @@
       "kind": "developer-reference",
       "target": "native-automation#connect",
       "legacyId": "reference-app-docs-nativeautomation",
-      "sourceSha256": "c87715cc8b5eb004ccfd4ad9db5a69bd10a1937cf22daa85ce1b28b25ba3986f"
+      "sourceSha256": "0d603341f29a51789eafd6c244de3167ef007bcf68993b08a7739f405ef3ca5c"
     }
   ]
 }

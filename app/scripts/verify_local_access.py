@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--executable', type=Path, required=True)
     parser.add_argument('--fixture', type=Path, required=True)
+    parser.add_argument('--hub-executable', type=Path, help='Optional existing production CyMCPHubMcp, run headlessly with isolated settings')
     args = parser.parse_args()
     exe = args.executable.resolve(strict=True)
     root = args.fixture.absolute()
@@ -27,6 +28,8 @@ def main():
     env.update(CYCODE_CORE_HOME=str(root / 'home'), CYCODE_INDEX_DIR=str(root / 'index'), CYCODE_INDEX_AT_START='0')
     checks = []
     processes, logs = [], []
+    lock = json.loads((Path(__file__).resolve().parents[1] / 'cymcp-source.lock.json').read_text('utf-8'))
+    hub_result = {'available': False}
 
     def start(name, profile=None, state=None):
         descriptor = root / (name + '.json')
@@ -42,7 +45,11 @@ def main():
         while not descriptor.is_file():
             assert process.poll() is None and time.monotonic() < deadline, name + ' not ready'
             time.sleep(.05)
-        return process, json.loads(descriptor.read_text('utf-8'))
+        settings = json.loads(descriptor.read_text('utf-8'))
+        native_before = set((state or root / (name + '-state')).glob('native-*.json'))
+        verify_discovery(settings)
+        assert native_before == set((state or root / (name + '-state')).glob('native-*.json'))
+        return process, settings
 
     def stop(process):
         process.terminate()
@@ -70,13 +77,78 @@ def main():
         assert result.returncode == expected, (argv, result.stderr[:1500])
         return json.loads(result.stdout if expected == 0 else result.stderr)
 
+    def verify_discovery(d):
+        url = d['readUrl'].removesuffix('/v1') + '/.well-known/cymcp'
+        expected = {'protocol': 'mcp', 'path': '/mcp', 'name': 'CyCodeCore',
+                    'version': lock['version'], 'requiresToken': d['requireToken']}
+        for headers in ({}, {'Authorization': 'Bearer invalid'}):
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=5) as response:
+                body = response.read(4096)
+                assert response.status == 200 and response.headers['Cache-Control'] == 'no-store'
+            assert len(body) < 1024 and json.loads(body) == expected
+            assert all(not d[key] or d[key].encode() not in body for key in ('readToken', 'editToken'))
+        for headers in ({'Origin': 'https://invalid.example'}, {'Host': 'invalid.example'}):
+            try:
+                urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=5)
+                raise AssertionError('Advertisement accepted an invalid host/origin')
+            except urllib.error.HTTPError as error:
+                assert error.code == 403
+        found = cli('--sdk', '--timeout', '3', 'probe-local-mcp', d['mcpReadUrl'])
+        assert found['name'] == 'CyCodeCore' and found['version'] == lock['version'], found
+        assert found['status'] == ('authentication_required' if d['requireToken'] else 'active'), found
+        if d['requireToken']:
+            assert found['advertised'] is True
+        label = 'public-advertisement-and-sdk-probe-' + d['localAccessProfile']
+        if label not in checks:
+            checks.append(label)
+
+    async def controlled_mcp(d, credential=None, role='read', writable=False):
+        from mcp import ClientSession
+        from mcp.client.streamable_http import streamablehttp_client
+        headers = {'Authorization': 'Bearer ' + credential} if credential else None
+        async with streamablehttp_client(d['mcp' + role.title() + 'Url'], headers=headers) as (read, write, _):
+            async with ClientSession(read, write) as session:
+                initialized = await session.initialize()
+                assert initialized.serverInfo.name == 'CyCodeCore' and initialized.serverInfo.version == lock['version']
+                reply = await session.call_tool('cy_tools_call', {'name': 'documents_read', 'arguments': {'path': 'example.txt'}})
+                assert not reply.isError
+                document = json.loads(reply.content[0].text)
+                reply = await session.call_tool('cy_tools_call', {'name': 'documents_replace', 'arguments':
+                    {'path': 'example.txt', 'expectedRevision': document['revision'], 'text': 'profile MCP edit\n'}})
+                assert bool(reply.isError) != writable, reply
+
+    def verify_hub(free, protected):
+        if not args.hub_executable:
+            return {'available': False}
+        hub = args.hub_executable.resolve(strict=True)
+        isolated = root / 'hub-user'
+        isolated.mkdir()
+        hub_env = {**env, 'USERPROFILE': str(isolated), 'HOME': str(isolated),
+            'APPDATA': str(isolated / 'roaming'), 'LOCALAPPDATA': str(isolated / 'local'),
+            'CODEX_HOME': str(isolated / '.codex'), 'CYMCP_HUB_DATA': str(root / 'hub-state'),
+            'CYMCP_HUB_WORKSPACE': str(isolated), 'CYMCP_HUB_CONFIG': ''}
+        result = subprocess.run([str(hub), '--workspace', str(isolated), '--list'], env=hub_env,
+            capture_output=True, text=True, encoding='utf-8', timeout=45,
+            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        # Full inventory is private fixture evidence, never copied to app documentation.
+        (root / 'hub-inventory.json').write_text(result.stdout, encoding='utf-8')
+        if result.returncode:
+            return {'available': True, 'exitCode': result.returncode, 'detected': False}
+        rows = json.loads(result.stdout)['servers']
+        matched = {}
+        for label, d in [('free', free), ('protected', protected)]:
+            candidates = [row for row in rows if row.get('connection', {}).get('url') == d['mcpReadUrl']]
+            matched[label] = [{key: row.get(key) for key in ('name', 'serverName', 'serverVersion', 'status')} for row in candidates]
+        return {'available': True, 'exitCode': 0, 'matches': matched}
+
     async def real_mcp(d):
         from mcp import ClientSession
         from mcp.client.streamable_http import streamablehttp_client
         # Same URL-only transport used by chat clients; no headers or token.
         async with streamablehttp_client(d['mcpReadUrl']) as (read, write, _):
             async with ClientSession(read, write) as session:
-                await session.initialize()
+                initialized = await session.initialize()
+                assert initialized.serverInfo.name == 'CyCodeCore' and initialized.serverInfo.version == lock['version']
                 assert len((await session.list_tools()).tools) == 5
 
                 async def call(name, arguments, error=False):
@@ -98,7 +170,6 @@ def main():
         assert d['localAccessProfile'] == 'free' and not d['requireToken'] and not d['controlOperations']
         assert d['readToken'] == d['editToken'] == '' and d['url'].startswith('http://127.0.0.1:')
         manifest = request(d, 'DescribeTool', {})[1]['result']
-        lock = json.loads((Path(__file__).resolve().parents[1] / 'cymcp-source.lock.json').read_text('utf-8'))
         assert manifest['sdk']['revision'] == lock['revision']
         assert manifest['sdk']['version'] == lock['version']
         assert len(manifest['operations']) == 257
@@ -126,6 +197,9 @@ def main():
         denied_cli = cli('--sdk', '--connect', p['url'], '--data-dir', str(root / 'protected-proxy'),
                          'invoke', 'documents_read', '--params', '{"path":"example.txt"}', expected=1)
         assert denied_cli['error']['code'] == 'AuthenticationRequired'
+        asyncio.run(controlled_mcp(p, p['readToken']))
+        asyncio.run(controlled_mcp(p, p['editToken'], role='edit', writable=True))
+        hub_result = verify_hub(d, p)
         checks.append('protected-token-required-and-controlled-roles-preserved')
         stop(protected)
         resumed, saved = start('protected-resumed', state=root / 'protected-state')
@@ -137,6 +211,7 @@ def main():
         live = domain(c, 'documents_read', {'path': 'example.txt'})[1]['result']
         assert domain(c, 'documents_replace', {'path': 'example.txt', 'text': 'denied',
                        'expectedRevision': live['revision']})[1]['error']['code'] == 'AccessDenied'
+        asyncio.run(controlled_mcp(c))
         stop(controlled)
         checks.append('local-controlled-url-only-reads-and-refuses-ungranted-writes')
         token_only, t = start('token-only', 'token-only')
@@ -145,6 +220,7 @@ def main():
         live = domain(t, 'documents_read', {'path': 'example.txt'}, credential=t['readToken'])[1]['result']
         assert 'result' in domain(t, 'documents_replace', {'path': 'example.txt', 'text': 'token write\n',
                                  'expectedRevision': live['revision']}, credential=t['readToken'])[1]
+        asyncio.run(controlled_mcp(t, t['readToken'], writable=True))
         stop(token_only)
         checks.append('token-only-requires-token-and-permits-mutations-with-read-token')
         # A persisted file without a selected profile migrates to Free.
@@ -155,8 +231,13 @@ def main():
         assert u['localAccessProfile'] == 'free' and not u['requireToken']
         stop(unset)
         checks.append('unset-settings-migrate-to-free')
+        invalid = cli('--sdk', 'probe-local-mcp', d['mcpReadUrl'], '--timeout', 'nan', expected=1)
+        assert invalid['error']['code'] == 'InvalidArguments'
+        assert cli('--sdk', 'probe-local-mcp', 'https://invalid.example/mcp')['status'] == 'unverified'
+        checks.append('single-endpoint-probe-validation-no-external-scan')
         result = {'sdkRevision': manifest['sdk']['revision'], 'platform': os.name, 'checks': checks,
-                  'actionsUsed': False, 'fixtureExecutablesBuilt': False, 'nativeChatInCore': False}
+                  'actionsUsed': False, 'fixtureExecutablesBuilt': False, 'nativeChatInCore': False,
+                  'hub': hub_result}
         (root / 'report.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
         print(json.dumps(result, indent=2))
     finally:

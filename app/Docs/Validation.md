@@ -1,5 +1,28 @@
 # Validation — 2026-11-08
 
+## 2026-11-26 — CyMCPSDK 0.7.5 and local discovery
+
+Windows x64 production Core/CLI compiles from local CyMCPSDK sources at
+`35d2d4fd85982d3d0ba278594e85fa37f325b4f2`, with static libcurl 8.23.0/Schannel
+and BUILD_TESTING=OFF. The existing native Engine and 257 canonical operations
+remain the owners of document state, validation and transactions.
+
+The profile runner passes 14 checks, including public five-field announcements,
+invalid Host/Origin refusal, official `probe_local_mcp` for all four profiles,
+Free URL-only edits/saves, protected token/role enforcement, saved-profile restart
+and no index activation during discovery. The native CLI/stdio runner passes 17
+checks and HTTP/legacy compatibility passes five. A real 1,088-byte public HTTPS
+download verifies libcurl TLS, size/SHA-256 and cache reuse. Data/configuration and
+build-reporting suites pass 58 cases. No native fixture executable is compiled.
+
+The available CyMCPHub 0.3.3 production CLI was run with isolated settings and
+normal port discovery: it identifies Free CyCodeCore as verified (server 0.7.5),
+but does not show its protected endpoint. The new SDK probe identifies that same
+protected server through the public advertisement without a token; this older
+Hub client needs its own discovery update. Hub GUI, actual provider conversations,
+Linux/macOS, installation and distribution are outside this local validation.
+Core has no embedded chat/provider UI and adds no port scanner.
+
 ## 2026-11-20 — local MCP access profiles
 
 Windows x64 production Core/CLI and CyUI Manager compile against local CyMCPSDK

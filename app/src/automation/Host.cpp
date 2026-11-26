@@ -325,13 +325,13 @@ void Host::addPrincipal(std::string name, std::set<std::string> permissions) {
     impl_->principals[std::move(name)] = std::move(permissions);
 }
 void Host::bindStdioPrincipal(std::string principal) { impl_->stdioPrincipal = std::move(principal); }
-std::unique_ptr<cymcp::McpServer> Host::mcpServer() const {
+std::unique_ptr<cymcp::McpServer> Host::mcpServer(const std::string& serverName) const {
     const auto tools = impl_->gateway ? impl_->gateway->tools() :
         impl_->options.profile == "direct-full" ? impl_->canonical : impl_->legacyView;
     cymcp::McpServerOptions options;
     options.resources = impl_->resourceView; options.cache_ttl = impl_->options.cacheTtl;
     options.changes = impl_->changes; options.performance = impl_->performance;
-    return std::make_unique<cymcp::McpServer>(*tools, "CyCodeCore", options);
+    return std::make_unique<cymcp::McpServer>(*tools, serverName, options);
 }
 void Host::serveStdio() {
     auto server = mcpServer();
