@@ -34,6 +34,8 @@ persistent command-line service or the native CyMCPSDK registry/CLI/MCP bridge.
 
 Current sources adopt **CyInstaller** for signed installation/update/rollback. First migration uses a new empty folder: [migration guide](app/Docs/CyInstaller.md). The published 0.1.6 download remains the historical Inno release until a new publication.
 
+Linux x64 source delivery is available for local validation with a native Core/MCP, offline `.run` installer and portable ZIP. See [Linux installation](app/Docs/CyInstaller.md#linux). The graphical Manager remains Windows-only; no new public release has been published.
+
 ## One Core, separate applications
 
 | Project | Role |

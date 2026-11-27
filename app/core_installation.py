@@ -144,8 +144,15 @@ def verify_payload(home, expected_version=None):
                 sha.update(chunk)
         if sha.hexdigest() != expected:
             raise ValueError('Core file verification failed: ' + name)
-    if not {'cycode_cli.exe', 'tools/python/python.exe', 'tools/python/pythonw.exe', 'app/tool.py',
-            'app/core_host.py', 'app/skills/cycode-core/skill.md'} <= seen:
+    required = {'app/tool.py', 'app/core_host.py', 'app/skills/cycode-core/skill.md'}
+    target = data.get('platform', 'windows-x64')
+    if target == 'linux-x64':
+        required.update(('cycode_cli', 'CyCodeCore'.casefold(), 'app/core_entry.py', 'tools/rg'))
+    elif target == 'windows-x64':
+        required.update(('cycode_cli.exe', 'tools/python/python.exe', 'tools/python/pythonw.exe'))
+    else:
+        raise ValueError('Unsupported Core inventory platform')
+    if not required <= seen:
         raise ValueError('Incomplete Core inventory')
     return data, digest
 

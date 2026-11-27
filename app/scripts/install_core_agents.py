@@ -110,12 +110,12 @@ def validate_home(home, enabled):
                  'app/MCPMethods.json', 'app/skills/cycode-core/SKILL.md'):
         bounded(home / name, 4 * MAX_CONFIG)
     if enabled:
-        binary = ordinary(home / 'cycode_cli.exe')
+        binary = ordinary(home / ('cycode_cli.exe' if os.name == 'nt' else 'cycode_cli'))
         if not binary.is_file():
             raise ValueError('Native Core is absent: cannot enable an agents-only installation')
         # Check an issued package inventory, not merely an arbitrary file name.
         manifest = json.loads(bounded(home / 'core-distribution.json'))
-        row = next((r for r in manifest.get('files', []) if r.get('path') == 'cycode_cli.exe'), None)
+        row = next((r for r in manifest.get('files', []) if r.get('path') == binary.name), None)
         if (manifest.get('state') != 'complete' or not row or binary.stat().st_size != row['size'] or
                 digest(binary.read_bytes()) != row['sha256']):
             raise ValueError('Native Core does not match a complete installation manifest')
@@ -160,7 +160,9 @@ def configure(home, workspace, interpreter, skill_home, access=None, enabled=Fal
     if not workspace.is_dir():
         raise ValueError('Workspace must be an existing project directory')
     validate_home(home, enabled)
-    interpreter = ordinary(interpreter).resolve(strict=True)
+    # This compatibility argument is read-only; Linux venv/system Python paths
+    # are commonly symlinks. Write destinations still pass ordinary().
+    interpreter = Path(interpreter).resolve(strict=True)
     if not interpreter.is_file():
         raise ValueError('Missing private interpreter')
     config = ordinary(config_path or workspace / '.codex/config.toml')
@@ -199,7 +201,7 @@ def configure(home, workspace, interpreter, skill_home, access=None, enabled=Fal
         atomic(config, updated, before)
     receipt = {'format': 'cycode-agent-connection/1', 'workspace': str(workspace),
                'home': str(home), 'config': str(config), 'skill': skill,
-               'enabled': enabled, 'access': access, 'accessProfile': selected_profile, 'nativePresent': (home / 'cycode_cli.exe').is_file(),
+               'enabled': enabled, 'access': access, 'accessProfile': selected_profile, 'nativePresent': (home / ('cycode_cli.exe' if os.name == 'nt' else 'cycode_cli')).is_file(),
                'managedBlockSha256': digest(block.encode('utf-8')), 'executed': False}
     old = bounded(receipt_file) if receipt_file.exists() else None
     payload = (json.dumps(receipt, indent=2) + '\n').encode('utf-8')
@@ -236,9 +238,10 @@ def main(argv=None):
         parsed = tomllib.loads(bounded(config).decode('utf-8-sig')) if config.exists() else {}
         server = parsed.get('mcp_servers', {}).get(SERVER)
         print(json.dumps({'registered': server is not None, 'enabled': bool(server and server.get('enabled', True)),
-                         'nativePresent': (args.home / 'cycode_cli.exe').is_file(), 'executed': False}))
+                         'nativePresent': (args.home / ('cycode_cli.exe' if os.name == 'nt' else 'cycode_cli')).is_file(), 'executed': False}))
         return 0
-    result = configure(args.home, args.workspace, args.python or args.home / 'tools/python/python.exe',
+    interpreter = args.python or (args.home / 'tools/python/python.exe' if os.name == 'nt' else Path(sys.executable))
+    result = configure(args.home, args.workspace, interpreter,
                        args.skill_home, args.access, args.enable, state_dir=args.state_dir, config_path=args.config,
                        access_profile=args.local_access_profile)
     print(json.dumps(result, indent=2))

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.8] - 2026-11-27
+<!-- cyinstaller: severity=recommended -->
+
+- Add native Linux x64 packaging and the CyInstaller lifecycle launcher.
+- Keep native CLI/MCP independent of Python and graphical libraries.
+- Validate Ubuntu 24.04 x64 in isolated VirtualBox environments.
+
 ## [0.1.7] - 2026-11-26
 <!-- cyinstaller: severity=recommended -->
 

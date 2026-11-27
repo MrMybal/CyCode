@@ -20,6 +20,12 @@
         "x64"
       ],
       "main_executable": "CyCodeManager.exe"
+    },
+    "linux": {
+      "archs": [
+        "x64"
+      ],
+      "main_executable": "CyCodeCore"
     }
   },
   "install": {
@@ -54,12 +60,40 @@
   },
   "options": [
     {
+      "id": "host_os",
+      "type": "choice",
+      "default": "{os}",
+      "modifiable": false,
+      "label": {
+        "en": "Detected platform",
+        "fr": "Plateforme détectée"
+      },
+      "choices": [
+        {
+          "value": "win",
+          "label": "Windows"
+        },
+        {
+          "value": "linux",
+          "label": "Linux"
+        }
+      ],
+      "when": {
+        "option": "host_os",
+        "equals": "__internal__"
+      }
+    },
+    {
       "id": "manager_shortcut",
       "type": "bool",
       "default": true,
       "label": {
         "en": "Manager shortcut in the Start menu",
         "fr": "Raccourci du Manager dans le menu Démarrer"
+      },
+      "when": {
+        "option": "host_os",
+        "equals": "win"
       }
     },
     {
@@ -69,6 +103,10 @@
       "label": {
         "en": "Desktop shortcut",
         "fr": "Raccourci sur le bureau"
+      },
+      "when": {
+        "option": "host_os",
+        "equals": "win"
       }
     },
     {
@@ -78,6 +116,23 @@
       "label": {
         "en": "Check for updates at Windows sign-in",
         "fr": "Vérifier les mises à jour à l’ouverture de session Windows"
+      },
+      "when": {
+        "option": "host_os",
+        "equals": "win"
+      }
+    },
+    {
+      "id": "install_clangd",
+      "type": "bool",
+      "default": false,
+      "label": {
+        "en": "Install system clangd for C/C++ semantic analysis",
+        "fr": "Installer clangd système pour l’analyse sémantique C/C++"
+      },
+      "when": {
+        "option": "host_os",
+        "equals": "linux"
       }
     }
   ],
@@ -87,20 +142,32 @@
         "location": "start_menu",
         "name": "CyCodeCore Manager",
         "target": "{install_dir}/CyCodeManager.exe",
-        "option": "manager_shortcut"
+        "option": "manager_shortcut",
+        "when": {
+          "option": "host_os",
+          "equals": "win"
+        }
       },
       {
         "location": "desktop",
         "name": "CyCodeCore Manager",
         "target": "{install_dir}/CyCodeManager.exe",
-        "option": "desktop_shortcut"
+        "option": "desktop_shortcut",
+        "when": {
+          "option": "host_os",
+          "equals": "win"
+        }
       },
       {
         "location": "startup",
         "name": "CyCodeCore-CyInstaller",
         "target": "{install_dir}/tools/python/pythonw.exe",
         "args": "-B \"{install_dir}/apps/CyCodeManager/main.py\" --background",
-        "option": "start_with_windows"
+        "option": "start_with_windows",
+        "when": {
+          "option": "host_os",
+          "equals": "win"
+        }
       }
     ]
   },
@@ -121,5 +188,119 @@
   },
   "signing": {
     "publisher_key": "ed25519:tkxw1q85JL8mdoA0IOX/buA20OBFzEGPTKpG69TzWCc="
-  }
+  },
+  "prerequisites": [
+    {
+      "id": "python",
+      "min_version": "3.11",
+      "required": true,
+      "when": {
+        "option": "host_os",
+        "equals": "linux"
+      },
+      "reason": {
+        "en": "Installation lifecycle and agent configuration helpers; CLI/MCP remains native.",
+        "fr": "Gestion de l’installation et configuration des agents ; CLI/MCP reste natif."
+      }
+    },
+    {
+      "id": "cycode-libcurl",
+      "required": true,
+      "when": {
+        "option": "host_os",
+        "equals": "linux"
+      },
+      "definition": {
+        "name": "libcurl runtime",
+        "detect": [
+          {
+            "type": "command",
+            "command": "ldconfig",
+            "args": [
+              "-p"
+            ],
+            "version_regex": "libcurl\\.so\\.(\\d+)"
+          }
+        ],
+        "source": {
+          "type": "system_package",
+          "packages": {
+            "apt": "libcurl4t64",
+            "dnf": "libcurl",
+            "zypper": "libcurl4",
+            "pacman": "curl"
+          }
+        }
+      }
+    },
+    {
+      "id": "cycode-libstdcxx",
+      "required": true,
+      "when": {
+        "option": "host_os",
+        "equals": "linux"
+      },
+      "definition": {
+        "name": "C++ runtime",
+        "detect": [
+          {
+            "type": "command",
+            "command": "ldconfig",
+            "args": [
+              "-p"
+            ],
+            "version_regex": "libstdc\\+\\+\\.so\\.(\\d+)"
+          }
+        ],
+        "source": {
+          "type": "system_package",
+          "packages": {
+            "apt": "libstdc++6",
+            "dnf": "libstdc++",
+            "zypper": "libstdc++6",
+            "pacman": "gcc-libs"
+          }
+        }
+      }
+    },
+    {
+      "id": "cycode-clangd",
+      "min_version": "18",
+      "required": true,
+      "when": {
+        "all": [
+          {
+            "option": "host_os",
+            "equals": "linux"
+          },
+          {
+            "option": "install_clangd",
+            "equals": true
+          }
+        ]
+      },
+      "definition": {
+        "name": "clangd",
+        "detect": [
+          {
+            "type": "command",
+            "command": "clangd",
+            "args": [
+              "--version"
+            ],
+            "version_regex": "clangd version (\\d+\\.\\d+\\.\\d+)"
+          }
+        ],
+        "source": {
+          "type": "system_package",
+          "packages": {
+            "apt": "clangd",
+            "dnf": "clang-tools-extra",
+            "zypper": "clang-tools",
+            "pacman": "clang"
+          }
+        }
+      }
+    }
+  ]
 }

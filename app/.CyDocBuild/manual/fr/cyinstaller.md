@@ -4,7 +4,7 @@ title: Installation et mises à jour CyInstaller
 section: API and extensions
 parent: core-installation
 order: 264
-sourceRevision: 1
+sourceRevision: 2
 ---
 
 ## Contrat {#contract}
@@ -148,3 +148,79 @@ Cette commande installe/met à jour volontairement les binaires de production en
 sandbox. Elle est explicite, hors vérification courante des sources. La copie
 reste disponible pour une éventuelle validation visuelle ; la désinstaller avec
 son propre moteur après usage.
+
+## Distribution Linux x64 {#linux}
+
+Le paquet source **0.1.8** ajoute une distribution Linux x64. Le Core et le serveur
+CyMCPSDK sont natifs, sans hôte Python. Le lanceur de cycle de vie `CyCodeCore`,
+l’enregistrement des agents et la migration SQLite historique nécessitent Python
+système **3.11 ou supérieur**. Le Manager CyUI reste réservé à Windows. Linux
+dispose de l’installateur graphique CyInstaller `.run` et de commandes terminal ;
+cela ne constitue pas un portage du Manager.
+
+Sur Ubuntu 24.04 x64, les prérequis sont `python3`, `libcurl4t64` et `libstdc++6`.
+L’installateur les vérifie. Le choix facultatif **clangd système** utilise le
+gestionnaire de paquets de la distribution et demande explicitement les droits
+nécessaires. clangd sert à l’analyse C++ par compilateur ; les documents et la
+recherche textuelle indexée fonctionnent sans lui. Ce choix est désactivé par
+défaut. On peut aussi utiliser `sudo apt install clangd`.
+
+```sh
+chmod +x CyCodeCore-0.1.8-linux-x64-setup.run
+./CyCodeCore-0.1.8-linux-x64-setup.run
+# Installation utilisateur sans écran, dans un dossier vide :
+./CyCodeCore-0.1.8-linux-x64-setup.run --silent --dir "$HOME/.local/opt/CyCodeCore-CyInstaller"
+"$HOME/.local/opt/CyCodeCore-CyInstaller/CyCodeCore" --version
+```
+
+Le ZIP portable n’est pas géré par CyInstaller : conserver les droits d’exécution
+Unix à l’extraction. Il contient `cycode_cli`, `CyCodeCore`, ripgrep verrouillé,
+licences, helpers et le lecteur EN/FR complet hors ligne. Il ne contient pas le
+Manager ni le runtime Python Windows. `CyCodeCore` vérifie l’inventaire et le
+démarrage natif avant de confirmer une mise à jour. Sans argument, il vérifie les
+mises à jour automatiquement ; `--check-updates` force la vérification et
+`--update` ouvre CyInstaller dans une session graphique. Sans écran, une demande
+de récupération retourne 103 avec les instructions de retour arrière.
+`XDG_CONFIG_HOME` et `XDG_DATA_HOME` sont respectés, avec `~/.config` et
+`~/.local/share` par défaut.
+
+```sh
+cd "$HOME/.local/opt/CyCodeCore-CyInstaller"
+./_cyinstall/cyinstall check
+./_cyinstall/cyinstall update --download-only
+# Fermer les clients Core avant application ou retour arrière :
+./_cyinstall/cyinstall update --apply
+./CyCodeCore --version
+./_cyinstall/cyinstall rollback --yes
+./_cyinstall/cyinstall uninstall --yes
+```
+
+La désinstallation normale conserve les configurations et données. Examiner les
+catégories avant d’utiliser `--clean`. Les agents lancent directement `cycode_cli`.
+Enregistrer avec `python3 -B app/scripts/install_core_agents.py --home . --workspace
+<projet> --skill-home <skills-du-client> --enable`. Les écritures conservent leurs
+contrôles de propriété et de conflit. Les liens symboliques Python système/venv
+sont admis seulement pour l’argument interpréteur de compatibilité en lecture.
+
+Générer le lecteur hors ligne, puis les fichiers Linux depuis un checkout propre
+à une révision exacte sur Linux x64. La clé privée de production reste sur le
+poste de publication, hors VM et hors paquets :
+
+```text
+python3 -B app/scripts/build_documentation.py
+python3 -B app/scripts/package_core_linux.py --revision <SHA-source> --version 0.1.8 --executable <build>/cycode_cli --ripgrep <verifie>/rg --ripgrep-archive <ripgrep-verrouille.tar.gz> --ripgrep-license-dir <licences-verifiees> --documentation app/Documentation --cyinstaller <moteur-Linux>/cyinstall --output <nouvelle-sortie>
+cyinstall release-manifest --manifest .cyinstaller/cyinstaller.json --changelog .cyinstaller/CHANGELOG.md --version 0.1.8 --assets <sortie> --out <sortie>/update.json
+cyinstall sign <sortie>/update.json --key <dossier-prive>/publisher.key
+```
+
+L’auteur de paquets produit les métadonnées non signées sans upload ni compilation
+ou exécution du Core. Terminer la signature et SHA256SUMS avant distribution.
+Une release publique commune doit réunir tous les fichiers Windows/Linux prévus
+avec le même manifeste et la même clé ; ne pas publier une mise à jour incomplète.
+Les releases de validation locales permettent de tester sans GitHub Actions.
+
+Les parcours natifs CLI/MCP et C++ passent dans deux VM isolées Ubuntu **24.04.5
+x86_64**. Les deux images utilisent la même version Ubuntu, pas deux distributions.
+La validation de l’installateur est consignée dans le rapport Linux séparé.
+macOS, ARM64 et les autres distributions ne sont pas testés. Une compilation sur
+Ubuntu 24.04 ne garantit pas les anciennes versions glibc/libstdc++.

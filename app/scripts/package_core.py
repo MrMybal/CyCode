@@ -12,7 +12,7 @@ from release_package import pe_machine, version_tuple
 from windows_installer import system_runtime
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = '0.1.7'
+VERSION = '0.1.8'
 
 
 def sha(data):
@@ -25,12 +25,10 @@ def read_file(path, limit=64 * 1024 * 1024):
     return path.read_bytes()
 
 
-def collect(root, bundle, *, agents_only=False, executable=None, build=None, output=None, tools_root=None, documentation=None, manager_executable=None, cyui_source=None):
-    if not agents_only and (executable is None or not executable.is_file()):
-        raise ValueError('The existing production Core is missing. Packaging never rebuilds or substitutes a binary.')
+def runtime_entries(root):
     entries = {}
     names = ['LICENSE', 'COPYRIGHT', 'icons/CyCode.ico', 'icons/CyCode.png',
-             'app/tool.py', 'app/core_host.py', 'app/core_updates.py', 'app/cyinstaller.py', 'app/cyinstaller-source.lock.json', 'app/contracts.py', 'app/CyTool.json',
+             'app/core_entry.py', 'app/tool.py', 'app/core_host.py', 'app/core_updates.py', 'app/cyinstaller.py', 'app/cyinstaller-source.lock.json', 'app/contracts.py', 'app/CyTool.json',
              'app/MCPMethods.json', 'app/requirements.txt', 'app/cymcp-source.lock.json',
              'app/native_sdk.py', 'app/native_client.py', 'app/sdk_cli.py', 'app/scripts/migrate_legacy_jobs.py',
              'app/agent_config.py', 'app/agent_host.py', 'app/core_agents.py',
@@ -46,8 +44,6 @@ def collect(root, bundle, *, agents_only=False, executable=None, build=None, out
              'app/Docs/Benchmarks/core-delivery-20261111.json', 'app/Docs/Benchmarks/cymcp-migration-20261119.json']
     for name in names:
         entries[name] = read_file(root / name)
-    entries['CyCodeManager.cmd'] = (b'@echo off\r\nstart "" "%~dp0tools\\python\\pythonw.exe" -B '
-                                  b'"%~dp0apps\\CyCodeManager\\main.py"\r\n')
     skills = root / 'app/skills/cycode-core'
     for source in sorted(skills.rglob('*')):
         if source.is_file():
@@ -57,6 +53,15 @@ def collect(root, bundle, *, agents_only=False, executable=None, build=None, out
         entries['app/licenses/' + name] = read_file(root / 'app/licenses' / name)
     for notice in sorted((root / 'app/licenses/cyinstaller').glob('*.txt')):
         entries['app/licenses/cyinstaller/' + notice.name] = read_file(notice)
+    return entries
+
+
+def collect(root, bundle, *, agents_only=False, executable=None, build=None, output=None, tools_root=None, documentation=None, manager_executable=None, cyui_source=None):
+    if not agents_only and (executable is None or not executable.is_file()):
+        raise ValueError('The existing production Core is missing. Packaging never rebuilds or substitutes a binary.')
+    entries = runtime_entries(root)
+    entries['CyCodeManager.cmd'] = (b'@echo off\r\nstart "" "%~dp0tools\\python\\pythonw.exe" -B '
+                                  b'"%~dp0apps\\CyCodeManager\\main.py"\r\n')
     lock = json.loads(entries['app/manager-runtime.lock.json'])
     entries.update(load_bundle(bundle, lock))
     if not agents_only:

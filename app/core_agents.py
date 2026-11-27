@@ -39,7 +39,8 @@ CLIENTS = {
 
 
 def manager_state(root):
-    base = Path(os.environ.get('LOCALAPPDATA', Path.home() / '.local/share'))
+    variable = 'LOCALAPPDATA' if os.name == 'nt' else 'XDG_DATA_HOME'
+    base = Path(os.environ.get(variable, Path.home() / '.local/share'))
     key = shared.digest(os.path.normcase(str(root)).encode('utf-8'))[:20]
     return shared.ordinary(base / 'CyCodeCore/manager' / key)
 
@@ -72,7 +73,9 @@ class Manager:
                      else shared.ordinary(home).resolve(strict=True))
         self.state = shared.ordinary(state or manager_state(self.root))
         self.user = shared.ordinary(user_home or Path.home()).resolve()
-        self.appdata = shared.ordinary(appdata or Path(os.environ.get('APPDATA', self.user / 'AppData/Roaming'))).resolve()
+        config_variable = 'APPDATA' if os.name == 'nt' else 'XDG_CONFIG_HOME'
+        config_default = self.user / ('AppData/Roaming' if os.name == 'nt' else '.config')
+        self.appdata = shared.ordinary(appdata or Path(os.environ.get(config_variable, config_default))).resolve()
 
     def locations(self, client, workspace, scope):
         profile = CLIENTS[client]

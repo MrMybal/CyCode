@@ -4,7 +4,7 @@
 
 ## Distribution {#distribution}
 
-Current source: [CyInstaller 0.1.7 installation and migration](CyInstaller.md).
+Current source: [CyInstaller installation, Linux x64 delivery and migration](CyInstaller.md).
 The 0.1.6 procedures below document the previous public release.
 
 CyCodeCore 0.1.6 is a headless native service with **CyMCPSDK 0.7.2**.

@@ -313,11 +313,7 @@ int runCli(const std::vector<std::string>& arguments) {
         if (std::filesystem::exists(options.state / "state.sqlite3") && !std::filesystem::exists(options.state / "legacy-import.json")) {
             // One-time compatibility conversion only. Normal CLI/MCP never runs Python.
             const auto home = installationRoot();
-#ifdef _WIN32
-            const auto python = home / "tools/python/python.exe";
-#else
-            const auto python = home / "tools/python/bin/python3";
-#endif
+            const auto python = mcpInterpreterPath(home);
             const auto script = home / "app/scripts/migrate_legacy_jobs.py";
             if (std::filesystem::is_regular_file(python) && std::filesystem::is_regular_file(script)) {
                 cymcp::ProcessOptions migration;

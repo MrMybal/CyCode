@@ -4,7 +4,7 @@ title: CyInstaller installation and updates
 section: API and extensions
 parent: core-installation
 order: 264
-revision: 1
+revision: 2
 ---
 
 ## Contract {#contract}
@@ -138,3 +138,77 @@ python -B app/scripts/verify_cyinstaller.py --engine <engine>/cyinstall.exe --pa
 This command deliberately installs/updates the production binaries in a sandbox;
 it is opt-in, not part of the routine source verifier. The fixture remains for
 optional GUI QA; uninstall it through its own installed engine when finished.
+
+## Linux x64 delivery {#linux}
+
+Source package **0.1.8** adds Linux x64 delivery. The native Core and CyMCPSDK
+server use no Python host. The `CyCodeCore` lifecycle launcher, agent registration
+and one-time legacy SQLite migration require system Python **3.11 or newer**.
+The CyUI Manager remains Windows-only. Linux has an offline graphical CyInstaller
+`.run` and terminal controls; this does not port Manager to Linux.
+
+On Ubuntu 24.04 x64, install required `python3`, `libcurl4t64` and `libstdc++6`.
+The installer checks those prerequisites. Its optional **system clangd** choice
+uses the distribution package manager, with an explicit privilege prompt when
+necessary. clangd is needed for compiler-backed C++ services, not native document
+or indexed text operations. No clangd download is disguised as a private install.
+The default choice is off; use `sudo apt install clangd` when desired.
+
+```sh
+chmod +x CyCodeCore-0.1.8-linux-x64-setup.run
+./CyCodeCore-0.1.8-linux-x64-setup.run
+# Headless, per-user installation in a new empty directory:
+./CyCodeCore-0.1.8-linux-x64-setup.run --silent --dir "$HOME/.local/opt/CyCodeCore-CyInstaller"
+"$HOME/.local/opt/CyCodeCore-CyInstaller/CyCodeCore" --version
+```
+
+The portable ZIP is unmanaged: preserve Unix executable modes when extracting.
+It contains `cycode_cli`, `CyCodeCore`, pinned ripgrep, licences, helpers and the
+complete offline EN/FR reader. It contains no Windows Python runtime or Manager.
+`CyCodeCore` verifies its inventory/native initialization before confirming update
+health. With no arguments it checks updates automatically; `--check-updates`
+checks manually and `--update` opens CyInstaller in a graphical session.
+Headless recovery returns code 103 and explains how to roll back instead of
+claiming a window opened. Configurations follow `XDG_CONFIG_HOME`, management data
+`XDG_DATA_HOME`; defaults are `~/.config` and `~/.local/share`.
+
+```sh
+cd "$HOME/.local/opt/CyCodeCore-CyInstaller"
+./_cyinstall/cyinstall check
+./_cyinstall/cyinstall update --download-only
+# Close Core clients before applying or rolling back:
+./_cyinstall/cyinstall update --apply
+./CyCodeCore --version
+./_cyinstall/cyinstall rollback --yes
+./_cyinstall/cyinstall uninstall --yes
+```
+
+Normal uninstall preserves configuration/data. Do not use `--clean` without
+reviewing its deletion categories. Agent clients launch `cycode_cli` directly;
+register with `python3 -B app/scripts/install_core_agents.py --home . --workspace
+<project> --skill-home <client-skills> --enable`. Configuration writes retain their
+ownership/conflict guards. System/venv Python symlinks are allowed only as the
+read-only compatibility interpreter argument.
+
+Generate the offline reader first, then author Linux assets from a clean exact
+source checkout on Linux x64. The production private signing key stays on the
+publisher host, outside the VM and all payloads:
+
+```text
+python3 -B app/scripts/build_documentation.py
+python3 -B app/scripts/package_core_linux.py --revision <source-SHA> --version 0.1.8 --executable <build>/cycode_cli --ripgrep <verified>/rg --ripgrep-archive <pinned-ripgrep.tar.gz> --ripgrep-license-dir <verified-licences> --documentation app/Documentation --cyinstaller <Linux-engine>/cyinstall --output <new-output>
+cyinstall release-manifest --manifest .cyinstaller/cyinstaller.json --changelog .cyinstaller/CHANGELOG.md --version 0.1.8 --assets <output> --out <output>/update.json
+cyinstall sign <output>/update.json --key <private-directory>/publisher.key
+```
+
+Authoring produces unsigned release metadata, never uploads anything and never
+builds/runs Core. Complete signing and SHA256SUMS before distribution. A combined
+public release must include all intended Windows/Linux assets and use the same
+manifest/key; do not publish an incomplete platform update. Local signed-release
+fixtures validate updates without GitHub Actions or a public release.
+
+Native CLI/MCP and compiler acceptance passed in two isolated Ubuntu **24.04.5
+x86_64** VMs. Both images are the same Ubuntu version, not two distributions.
+Installer acceptance is recorded separately in the Linux validation report.
+macOS, ARM64 and other Linux distribution versions remain untested. A build on
+Ubuntu 24.04 does not promise compatibility with older glibc/libstdc++ releases.

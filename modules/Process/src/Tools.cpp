@@ -81,7 +81,15 @@ fs::path mcpInterpreterPath(const fs::path &installation) {
     const auto bundled=installation/"tools/python/bin/python3";
     const auto development=installation/"runtime/python/bin/python";
 #endif
-    return firstExecutable({bundled}).empty() ? development : bundled;
+    const auto available = firstExecutable({bundled, development});
+    if (!available.empty()) return available;
+#ifndef _WIN32
+    // Linux packages use system Python for management/legacy migration only.
+    // The native CLI and MCP server do not load a Python runtime.
+    const auto system = findExecutableOnPath("python3");
+    if (!system.empty()) return system;
+#endif
+    return development;
 }
 bool sameExecutableInvocation(const fs::path &a, const fs::path &b) {
     if (!a.is_absolute() || !b.is_absolute() || a.filename().empty() || b.filename().empty()) return false;

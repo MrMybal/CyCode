@@ -20,15 +20,18 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--executable',type=Path,required=True)
     p.add_argument('--fixture',type=Path,required=True)
-    p.add_argument('--manager-bundle',type=Path,required=True)
+    p.add_argument('--manager-bundle',type=Path,help='Windows requires its verified Python bundle; Linux uses system Python')
     args=p.parse_args();exe=args.executable.resolve(strict=True)
     root=args.fixture.absolute();root.mkdir(parents=True,exist_ok=False)
     work=root/'workspace';work.mkdir();source=work/'main.cpp';source.write_text('int original = 1;\n',encoding='utf-8')
     home=root/'home';home.mkdir()
-    shutil.copytree(args.manager_bundle/'tools',home/'tools')
+    if args.manager_bundle:
+        shutil.copytree(args.manager_bundle/'tools',home/'tools')
+    elif os.name == 'nt':
+        p.error('Windows acceptance requires --manager-bundle')
     (home/'app/scripts').mkdir(parents=True)
     installed=home/exe.name
-    shutil.copyfile(exe,installed)
+    shutil.copy2(exe,installed)
     for name in ('CyTool.json','MCPMethods.json'):
         shutil.copyfile(APP/name,home/'app'/name)
     for name in ('migrate_legacy_jobs.py','install_core_agents.py'):
