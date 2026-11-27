@@ -205,3 +205,29 @@ x86_64** VMs. Both images are the same Ubuntu version, not two distributions.
 Installer acceptance is recorded separately in the Linux validation report.
 macOS, ARM64 and other Linux distribution versions remain untested. A build on
 Ubuntu 24.04 does not promise compatibility with older glibc/libstdc++ releases.
+
+### Linux acceptance, 2026-11-27 {#linux-validation}
+
+Both isolated Ubuntu 24.04.5 x64 VMs pass **17 CLI/MCP checks**, **14 access-profile
+checks**, **5 transport/migration checks**, **8 compiler Apply/Undo workflows**,
+and **56 data tests**. Each also passes **31 installer checks**: real silent `.run`,
+full French graphical wizard, maintenance/update windows, installed native MCP,
+signed update/download, tamper rejection, offline cache/error handling, startup
+confirmation, failed-start rollback, XDG/data/dependency preservation, online
+bootstrap through local signed release fixtures, and normal uninstall.
+The fixture 0.1.9 is metadata-only and must never be published as a product release.
+The original VMs/projects are preserved; validation uses linked private clones.
+
+The detailed source record is `app/Docs/Benchmarks/linux-delivery-20261127.json`.
+UI capture uses the real Linux CyInstaller under Xvfb/X11; physical desktop,
+Wayland, manual keyboard QA and missing-package elevation prompts remain untested.
+clangd 18.1.3 was installed explicitly in the test VMs. Inline variable and swap-if
+were not offered for this fixture; the other eight required compiler actions pass.
+No public GitHub release or GitHub Actions workflow was used.
+
+To repeat this explicitly inside an isolated Linux VM with the signed 0.1.8 files
+and the private metadata-only 0.1.9 fixture available as sibling release folders:
+
+```text
+python3 -B app/scripts/verify_cyinstaller_linux.py --releases <signed-release-folders> --work <new-private-directory> --gui
+```

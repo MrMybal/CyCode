@@ -5,10 +5,10 @@ description: Paquets locaux, skill IA et connexion MCP par projet.
 section: API et extensions
 parent: mcp
 order: 262
-sourceRevision: 12
+sourceRevision: 13
 ---
 
-Sources actuelles : [migration et mises à jour CyInstaller 0.1.7](cyinstaller.md).
+Sources actuelles : [installation Linux x64 et mises à jour CyInstaller](cyinstaller.md#linux).
 Les procédures 0.1.6 décrivent la précédente distribution publique.
 
 

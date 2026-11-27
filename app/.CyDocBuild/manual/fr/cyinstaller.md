@@ -4,7 +4,7 @@ title: Installation et mises à jour CyInstaller
 section: API and extensions
 parent: core-installation
 order: 264
-sourceRevision: 2
+sourceRevision: 3
 ---
 
 ## Contrat {#contract}
@@ -224,3 +224,31 @@ x86_64**. Les deux images utilisent la même version Ubuntu, pas deux distributi
 La validation de l’installateur est consignée dans le rapport Linux séparé.
 macOS, ARM64 et les autres distributions ne sont pas testés. Une compilation sur
 Ubuntu 24.04 ne garantit pas les anciennes versions glibc/libstdc++.
+
+### Validation Linux du 27 novembre 2026 {#linux-validation}
+
+Les deux VM isolées Ubuntu 24.04.5 x64 passent chacune **17 contrôles CLI/MCP**,
+**14 contrôles de profils**, **5 contrôles transport/migration**, **8 transformations
+C++ avec Apply/Undo** et **56 tests de données**. Elles passent aussi chacune
+**31 contrôles d’installation** : vrai `.run` silencieux, assistant graphique
+français complet, fenêtres de maintenance/mise à jour, MCP natif installé,
+téléchargement et mise à jour signés, rejet d’altération, cache/erreurs hors ligne,
+confirmation de démarrage, retour arrière, conservation XDG/données/dépendances,
+bootstrap en ligne sur releases locales signées et désinstallation normale.
+La fixture 0.1.9 modifie seulement les métadonnées ; ne jamais la publier comme
+version du produit. Les VM et projets d’origine sont préservés par des clones liés.
+
+Le relevé détaillé est `app/Docs/Benchmarks/linux-delivery-20261127.json`.
+Les captures utilisent le vrai CyInstaller Linux sous Xvfb/X11 ; le bureau physique,
+Wayland, les interactions clavier manuelles et l’élévation pour des paquets manquants
+restent à tester. clangd 18.1.3 a été installé explicitement dans les VM. Les actions
+inline variable et inversion de branches ne sont pas proposées pour ce cas ; les
+huit autres transformations requises passent. Aucune release publique ni aucun
+workflow GitHub Actions n’est utilisé.
+
+Pour répéter explicitement dans une VM Linux isolée, avec les fichiers signés
+0.1.8 et la fixture privée 0.1.9 dans deux dossiers voisins :
+
+```text
+python3 -B app/scripts/verify_cyinstaller_linux.py --releases <dossiers-releases-signees> --work <nouveau-dossier-prive> --gui
+```

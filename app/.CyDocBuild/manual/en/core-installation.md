@@ -5,10 +5,10 @@ description: Local Core packages, AI skill and project MCP registration.
 section: API and extensions
 parent: mcp
 order: 262
-revision: 12
+revision: 13
 ---
 
-Current source: [CyInstaller 0.1.7 migration and updates](cyinstaller.md).
+Current source: [CyInstaller installation, Linux x64 and updates](cyinstaller.md#linux).
 The 0.1.6 procedures below describe the previous public distribution.
 
 

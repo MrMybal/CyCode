@@ -127,8 +127,8 @@
       "type": "bool",
       "default": false,
       "label": {
-        "en": "Install system clangd for C/C++ semantic analysis",
-        "fr": "Installer clangd système pour l’analyse sémantique C/C++"
+        "en": "Install system clangd",
+        "fr": "Installer clangd système"
       },
       "when": {
         "option": "host_os",

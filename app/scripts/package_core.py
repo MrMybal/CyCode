@@ -41,7 +41,8 @@ def runtime_entries(root):
              'app/Docs/LargeProjects.md', 'app/Docs/AnalysisProgress.md',
              'app/Docs/CoreExtraction.md', 'app/Docs/AdvancedDebugging.md', 'app/Docs/CoreQuality.md',
              'app/Docs/Benchmarks/core-capacity-20261111.json',
-             'app/Docs/Benchmarks/core-delivery-20261111.json', 'app/Docs/Benchmarks/cymcp-migration-20261119.json']
+             'app/Docs/Benchmarks/core-delivery-20261111.json', 'app/Docs/Benchmarks/cymcp-migration-20261119.json',
+             'app/Docs/Benchmarks/linux-delivery-20261127.json']
     for name in names:
         entries[name] = read_file(root / name)
     skills = root / 'app/skills/cycode-core'

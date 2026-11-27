@@ -1,0 +1,562 @@
+{
+  "format": "cycode-linux-validation/1",
+  "date": "2026-11-27",
+  "distribution": "0.1.8",
+  "nativeContract": "0.2.3",
+  "sdkRevision": "35d2d4fd85982d3d0ba278594e85fa37f325b4f2",
+  "installerRevision": "a74e1b751e895cb60b6755e21f2bd387b040e91e",
+  "coreFixesCommit": "8980caf89d20242602ed31661ca4e4844a19141d",
+  "environments": [
+    {
+      "environment": "VirtualBox linked clone A",
+      "os": "Ubuntu 24.04.5 LTS x86_64",
+      "kernel": "6.8.0-151-generic",
+      "gcc": "13.3.0",
+      "cmake": "3.28.3",
+      "python": "3.12.3",
+      "clangd": "18.1.3",
+      "nativeSha256": "20ef2eade12b3443607cc75b49195ad32f1f6673e38cfc937a26bdad741206a4",
+      "productionBuild": true,
+      "nativeTestExecutablesBuilt": false,
+      "cliMcpChecks": [
+        "legacy-version",
+        "legacy-native-dispatch",
+        "cli-operation-description",
+        "cli-indexed-search",
+        "cli-read-only-denied",
+        "cli-invalid-schema",
+        "official-mcp-five-tool-discovery",
+        "mcp-real-index-and-native-engine",
+        "live-instance-utf8-edit-denial-revision-and-no-save",
+        "full-canonical-pattern-enforcement",
+        "native-paged-preview-apply-undo-redo-no-save",
+        "complete-large-result-chunks-disk-spool-and-private-owner",
+        "legacy-op-job-contract-and-live-state",
+        "expired-handle-rejects-without-action-replay",
+        "real-build-job-cancellation-releases-native-worker",
+        "durable-job-identity-restart-and-owner-isolation",
+        "metadata-only-telemetry"
+      ],
+      "accessProfileChecks": [
+        "public-advertisement-and-sdk-probe-free",
+        "free-url-only-official-mcp-read-replace-save-with-real-engine",
+        "free-keeps-schema-revision-and-workspace-validation",
+        "cli-connect-mcp-address-only-read-and-modification",
+        "legacy-native-cli",
+        "public-advertisement-and-sdk-probe-protected",
+        "protected-token-required-and-controlled-roles-preserved",
+        "explicit-saved-profile-preserved-on-restart",
+        "public-advertisement-and-sdk-probe-local-controlled",
+        "local-controlled-url-only-reads-and-refuses-ungranted-writes",
+        "public-advertisement-and-sdk-probe-token-only",
+        "token-only-requires-token-and-permits-mutations-with-read-token",
+        "unset-settings-migrate-to-free",
+        "single-endpoint-probe-validation-no-external-scan"
+      ],
+      "transportChecks": [
+        "separate-http-roles-real-live-state-no-principal-escalation",
+        "official-streamable-http-mcp-and-native-invalidation-before-ttl",
+        "concurrent-proxies-use-one-live-engine-with-independent-local-state",
+        "old-python-command-proxies-to-shared-native-http-service",
+        "native-auto-import-old-credentials-results-interrupted-no-replay"
+      ],
+      "compilerTransformations": [
+        {
+          "id": "InlineVariable",
+          "offered": [],
+          "state": "not-offered"
+        },
+        {
+          "id": "ExpandDeducedType",
+          "offered": [
+            "Replace with deduced type"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Replace with deduced type",
+          "files": 1
+        },
+        {
+          "id": "DefineInline",
+          "offered": [
+            "Move function body to declaration"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Move function body to declaration",
+          "files": 2
+        },
+        {
+          "id": "DefineOutline",
+          "offered": [
+            "Move function body to out-of-line"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Move function body to out-of-line",
+          "files": 2
+        },
+        {
+          "id": "RemoveUsingNamespace",
+          "offered": [
+            "Remove using namespace, re-qualify names instead"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Remove using namespace, re-qualify names instead",
+          "files": 1
+        },
+        {
+          "id": "ScopifyEnum",
+          "offered": [
+            "Convert to scoped enum"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Convert to scoped enum",
+          "files": 1
+        },
+        {
+          "id": "SwapIfBranches",
+          "offered": [],
+          "state": "not-offered"
+        },
+        {
+          "id": "ExtractVariable",
+          "offered": [
+            "Extract subexpression to variable"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Extract subexpression to variable",
+          "files": 1
+        },
+        {
+          "id": "ExtractFunction",
+          "offered": [
+            "Extract to function"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Extract to function",
+          "files": 1
+        },
+        {
+          "id": "ExpandMacro",
+          "offered": [
+            "Expand macro 'DOUBLE_VALUE'",
+            "Extract subexpression to variable"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Expand macro 'DOUBLE_VALUE'",
+          "files": 1
+        }
+      ],
+      "dataTests": 56,
+      "installerChecks": [
+        {
+          "case": "real offline .run installs complete Core",
+          "passed": true
+        },
+        {
+          "case": "installed engine resolves its receipt",
+          "passed": true
+        },
+        {
+          "case": "installed inventory and executable modes verify",
+          "passed": true
+        },
+        {
+          "case": "all Linux entry points retain executable permissions",
+          "passed": true
+        },
+        {
+          "case": "lifecycle launcher verifies and confirms native health",
+          "passed": true
+        },
+        {
+          "case": "healthy launcher clears pending startup",
+          "passed": true
+        },
+        {
+          "case": "installed agent registration enables native MCP without a Python host",
+          "passed": true
+        },
+        {
+          "case": "installed native CLI/MCP search edit undo jobs permissions pass",
+          "passed": true
+        },
+        {
+          "case": "offline EN/FR reader is included",
+          "passed": true
+        },
+        {
+          "case": "offline without cached metadata is an error",
+          "passed": true
+        },
+        {
+          "case": "signed metadata-only newer fixture discovered",
+          "passed": true
+        },
+        {
+          "case": "tampered signed release rejected",
+          "passed": true
+        },
+        {
+          "case": "offline cached update explicitly labelled",
+          "passed": true
+        },
+        {
+          "case": "signed payload download and verification succeed",
+          "passed": true
+        },
+        {
+          "case": "downloaded fixture is ready",
+          "passed": true
+        },
+        {
+          "case": "real signed update replaces installed Core",
+          "passed": true
+        },
+        {
+          "case": "XDG settings project data and private dependencies survive update",
+          "passed": true
+        },
+        {
+          "case": "unconfirmed repeated startup offers rollback",
+          "passed": true
+        },
+        {
+          "case": "headless launcher reports recovery without opening a hidden GUI",
+          "passed": true
+        },
+        {
+          "case": "previous complete Core restored",
+          "passed": true
+        },
+        {
+          "case": "successful updated launcher confirms health",
+          "passed": true
+        },
+        {
+          "case": "real graphical modify captured",
+          "passed": true
+        },
+        {
+          "case": "real graphical update captured",
+          "passed": true
+        },
+        {
+          "case": "graphical update installs the signed fixture",
+          "passed": true
+        },
+        {
+          "case": "normal uninstall removes program and preserves settings data dependencies",
+          "passed": true
+        },
+        {
+          "case": "fresh wizard installation succeeds",
+          "passed": true
+        },
+        {
+          "case": "wizard installs the expected signed/local version",
+          "passed": true
+        },
+        {
+          "case": "wizard installation uninstalls normally",
+          "passed": true
+        },
+        {
+          "case": "fresh online installation succeeds",
+          "passed": true
+        },
+        {
+          "case": "online installs the expected signed/local version",
+          "passed": true
+        },
+        {
+          "case": "online installation uninstalls normally",
+          "passed": true
+        }
+      ],
+      "projectFilesUnchanged": true
+    },
+    {
+      "environment": "VirtualBox linked clone B",
+      "os": "Ubuntu 24.04.5 LTS x86_64",
+      "kernel": "6.8.0-151-generic",
+      "gcc": "13.3.0",
+      "cmake": "3.28.3",
+      "python": "3.12.3",
+      "clangd": "18.1.3",
+      "nativeSha256": "20ef2eade12b3443607cc75b49195ad32f1f6673e38cfc937a26bdad741206a4",
+      "productionBuild": true,
+      "nativeTestExecutablesBuilt": false,
+      "cliMcpChecks": [
+        "legacy-version",
+        "legacy-native-dispatch",
+        "cli-operation-description",
+        "cli-indexed-search",
+        "cli-read-only-denied",
+        "cli-invalid-schema",
+        "official-mcp-five-tool-discovery",
+        "mcp-real-index-and-native-engine",
+        "live-instance-utf8-edit-denial-revision-and-no-save",
+        "full-canonical-pattern-enforcement",
+        "native-paged-preview-apply-undo-redo-no-save",
+        "complete-large-result-chunks-disk-spool-and-private-owner",
+        "legacy-op-job-contract-and-live-state",
+        "expired-handle-rejects-without-action-replay",
+        "real-build-job-cancellation-releases-native-worker",
+        "durable-job-identity-restart-and-owner-isolation",
+        "metadata-only-telemetry"
+      ],
+      "accessProfileChecks": [
+        "public-advertisement-and-sdk-probe-free",
+        "free-url-only-official-mcp-read-replace-save-with-real-engine",
+        "free-keeps-schema-revision-and-workspace-validation",
+        "cli-connect-mcp-address-only-read-and-modification",
+        "legacy-native-cli",
+        "public-advertisement-and-sdk-probe-protected",
+        "protected-token-required-and-controlled-roles-preserved",
+        "explicit-saved-profile-preserved-on-restart",
+        "public-advertisement-and-sdk-probe-local-controlled",
+        "local-controlled-url-only-reads-and-refuses-ungranted-writes",
+        "public-advertisement-and-sdk-probe-token-only",
+        "token-only-requires-token-and-permits-mutations-with-read-token",
+        "unset-settings-migrate-to-free",
+        "single-endpoint-probe-validation-no-external-scan"
+      ],
+      "transportChecks": [
+        "separate-http-roles-real-live-state-no-principal-escalation",
+        "official-streamable-http-mcp-and-native-invalidation-before-ttl",
+        "concurrent-proxies-use-one-live-engine-with-independent-local-state",
+        "old-python-command-proxies-to-shared-native-http-service",
+        "native-auto-import-old-credentials-results-interrupted-no-replay"
+      ],
+      "compilerTransformations": [
+        {
+          "id": "InlineVariable",
+          "offered": [],
+          "state": "not-offered"
+        },
+        {
+          "id": "ExpandDeducedType",
+          "offered": [
+            "Replace with deduced type"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Replace with deduced type",
+          "files": 1
+        },
+        {
+          "id": "DefineInline",
+          "offered": [
+            "Move function body to declaration"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Move function body to declaration",
+          "files": 2
+        },
+        {
+          "id": "DefineOutline",
+          "offered": [
+            "Move function body to out-of-line"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Move function body to out-of-line",
+          "files": 2
+        },
+        {
+          "id": "RemoveUsingNamespace",
+          "offered": [
+            "Remove using namespace, re-qualify names instead"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Remove using namespace, re-qualify names instead",
+          "files": 1
+        },
+        {
+          "id": "ScopifyEnum",
+          "offered": [
+            "Convert to scoped enum"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Convert to scoped enum",
+          "files": 1
+        },
+        {
+          "id": "SwapIfBranches",
+          "offered": [],
+          "state": "not-offered"
+        },
+        {
+          "id": "ExtractVariable",
+          "offered": [
+            "Extract subexpression to variable"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Extract subexpression to variable",
+          "files": 1
+        },
+        {
+          "id": "ExtractFunction",
+          "offered": [
+            "Extract to function"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Extract to function",
+          "files": 1
+        },
+        {
+          "id": "ExpandMacro",
+          "offered": [
+            "Expand macro 'DOUBLE_VALUE'",
+            "Extract subexpression to variable"
+          ],
+          "state": "preview-apply-undo-passed",
+          "title": "Expand macro 'DOUBLE_VALUE'",
+          "files": 1
+        }
+      ],
+      "dataTests": 56,
+      "installerChecks": [
+        {
+          "case": "real offline .run installs complete Core",
+          "passed": true
+        },
+        {
+          "case": "installed engine resolves its receipt",
+          "passed": true
+        },
+        {
+          "case": "installed inventory and executable modes verify",
+          "passed": true
+        },
+        {
+          "case": "all Linux entry points retain executable permissions",
+          "passed": true
+        },
+        {
+          "case": "lifecycle launcher verifies and confirms native health",
+          "passed": true
+        },
+        {
+          "case": "healthy launcher clears pending startup",
+          "passed": true
+        },
+        {
+          "case": "installed agent registration enables native MCP without a Python host",
+          "passed": true
+        },
+        {
+          "case": "installed native CLI/MCP search edit undo jobs permissions pass",
+          "passed": true
+        },
+        {
+          "case": "offline EN/FR reader is included",
+          "passed": true
+        },
+        {
+          "case": "offline without cached metadata is an error",
+          "passed": true
+        },
+        {
+          "case": "signed metadata-only newer fixture discovered",
+          "passed": true
+        },
+        {
+          "case": "tampered signed release rejected",
+          "passed": true
+        },
+        {
+          "case": "offline cached update explicitly labelled",
+          "passed": true
+        },
+        {
+          "case": "signed payload download and verification succeed",
+          "passed": true
+        },
+        {
+          "case": "downloaded fixture is ready",
+          "passed": true
+        },
+        {
+          "case": "real signed update replaces installed Core",
+          "passed": true
+        },
+        {
+          "case": "XDG settings project data and private dependencies survive update",
+          "passed": true
+        },
+        {
+          "case": "unconfirmed repeated startup offers rollback",
+          "passed": true
+        },
+        {
+          "case": "headless launcher reports recovery without opening a hidden GUI",
+          "passed": true
+        },
+        {
+          "case": "previous complete Core restored",
+          "passed": true
+        },
+        {
+          "case": "successful updated launcher confirms health",
+          "passed": true
+        },
+        {
+          "case": "real graphical modify captured",
+          "passed": true
+        },
+        {
+          "case": "real graphical update captured",
+          "passed": true
+        },
+        {
+          "case": "graphical update installs the signed fixture",
+          "passed": true
+        },
+        {
+          "case": "normal uninstall removes program and preserves settings data dependencies",
+          "passed": true
+        },
+        {
+          "case": "fresh wizard installation succeeds",
+          "passed": true
+        },
+        {
+          "case": "wizard installs the expected signed/local version",
+          "passed": true
+        },
+        {
+          "case": "wizard installation uninstalls normally",
+          "passed": true
+        },
+        {
+          "case": "fresh online installation succeeds",
+          "passed": true
+        },
+        {
+          "case": "online installs the expected signed/local version",
+          "passed": true
+        },
+        {
+          "case": "online installation uninstalls normally",
+          "passed": true
+        }
+      ],
+      "projectFilesUnchanged": true
+    }
+  ],
+  "testOnlyUpdateVersion": "0.1.9",
+  "privateSigningKeyEnteredVM": false,
+  "githubActionsUsed": false,
+  "published": false,
+  "limits": [
+    "Both VM images are Ubuntu 24.04.5, not two distributions.",
+    "CyCodeManager graphical UI is Windows-only.",
+    "GUI evidence uses scripted real CyInstaller under Xvfb/X11, not physical desktop/Wayland or manual keyboard QA.",
+    "clangd was installed explicitly during VM preparation. Missing-system-package elevation/install prompts were not exercised.",
+    "InlineVariable and SwapIfBranches were not offered by clangd for this fixture; eight required actions passed apply/undo.",
+    "No macOS/ARM64/other Linux distribution or older glibc compatibility claim.",
+    "Online bootstrap/update uses signed local CYI_RELEASES_DIR fixtures, not a new public release.",
+    "CyMCPHub was unavailable in these VMs; official SDK probe and real MCP clients passed."
+  ],
+  "originalUserProjectsModified": false,
+  "initialScratchStagingInOriginalVMs": true,
+  "finalValidationInIsolatedLinkedClones": true
+}
