@@ -42,6 +42,9 @@ def main():
     newer = '.'.join([*version.split('.')[:2], str(int(version.split('.')[2]) + 1)])
     releases = work / 'releases'; repo = releases / 'MrMybal/CyCode'
     first = repo / ('v' + version); shutil.copytree(a.release, first)
+    # Setup embeds these resources, whereas release authoring resolves them
+    # relative to the source manifest. They are not application user data.
+    shutil.copytree(Path(__file__).resolve().parents[2] / '.cyinstaller/assets', first / 'assets')
     home = work / 'sandbox/home'
     env = {**os.environ, 'CYI_SANDBOX': str(work / 'sandbox'), 'CYI_RELEASES_DIR': str(releases),
            'LOCALAPPDATA': str(home / 'LocalAppData'), 'APPDATA': str(home / 'AppData'),
@@ -76,7 +79,9 @@ def main():
 
     first_portable = work / 'portable-original'
     extract(first / f'CyCodeCore-{version}-{platform}-portable.zip', first_portable)
-    author = first_portable / ('_cyinstall/cyinstall' + suffix)
+    standalone_engine = work / 'author-engine'
+    extract(first / f'cyinstall-{platform}.zip', standalone_engine)
+    author = standalone_engine / ('cyinstall' + suffix)
     payload = work / 'newer-payload'
     extract(first / f'CyCodeCore-{version}-{platform}.zip', payload)
     record = json.loads((payload / 'core-distribution.json').read_text('utf-8'))
@@ -150,6 +155,16 @@ def main():
     check(engine(portable, 'info')['app']['version'] == version and all(p.is_file() for p in local), 'portable rollback retains data')
     process([*adapter, 'startup']); process([*adapter, 'confirm'])
     check(engine(portable, 'startup')['status'] == 'ok', 'real portable adapter confirms startup')
+    if windows:
+        backend = [interpreter, '-B', portable / 'app/manager_backend.py', '--home', portable]
+        snapshot = process([*backend, '--request', json.dumps({'action': 'snapshot'})])
+        state = json.loads(snapshot.stdout.splitlines()[-1])['value']
+        check(state['version'] == version and Path(state['root']) == portable,
+              'real portable Manager worker loads its own snapshot')
+        handoff = process([*backend, '--request', json.dumps({'action': 'updates.install', 'ownerPid': os.getpid()})])
+        argv = json.loads(handoff.stdout.splitlines()[-1])['value']['argv']
+        check('--portable-dir' in argv and str(portable) in argv and '--wait-pid' in argv,
+              'Manager prepares its own portable updater with normal-close handoff')
     if a.gui and not windows:
         shots = work / 'shots'
         process(['xvfb-run', '-a', portable / '_cyinstall/cyinstall-ui', 'update', 'ui',
@@ -169,6 +184,14 @@ def main():
         check((legacy / '_cyinstall/app-install.json').read_bytes() == before and bool(rejected.stdout),
               'Ed25519 installation refuses ordinary GitHub trust downgrade intact')
         engine(legacy, 'uninstall', '--yes', environment=old_env)
+    online = work / 'online-installed'
+    online_env = {**env, 'CYI_SANDBOX': str(work / 'online-sandbox')}
+    web = first / f'CyCodeCore-{platform}-websetup{suffix if windows else ".run"}'
+    if not windows: web.chmod(0o755)
+    process([web, '--silent', '--dir', online], environment=online_env)
+    check(engine(online, 'info', environment=online_env)['app']['version'] == newer,
+          'real web Setup bootstraps verified latest local release')
+    engine(online, 'uninstall', '--yes', environment=online_env)
     engine(root, 'uninstall', '--yes')
     check(not (root / ('cycode_cli' + suffix)).exists() and all(p.is_file() for p in sentinels), 'normal uninstall retains private data')
     print(json.dumps({'passed': True, 'checks': len(checks), 'work': str(work)}), flush=True)

@@ -166,6 +166,17 @@ def installer(entries, version, output, engine=None, previous=None, *, platform=
             '--out', str(destination), '--platform', platform]
         if previous: command += ['--previous', str(previous)]
         subprocess.run(command, check=True)
+        # GitHub assets are flat. Keep the manifest's relative icon/licence
+        # resources together for downstream offline release authoring.
+        with zipfile.ZipFile(destination / 'cyinstaller-assets.zip', 'x', zipfile.ZIP_DEFLATED) as assets:
+            for name in ('CyCode.ico', 'LICENSE.txt'):
+                entry = zipfile.ZipInfo('assets/' + name, (2026, 11, 28, 0, 0, 0))
+                entry.compress_type = zipfile.ZIP_DEFLATED
+                entry.external_attr = 0o100644 << 16
+                assets.writestr(entry, read_file(ROOT / '.cyinstaller/assets' / name))
+        (destination / 'SHA256SUMS.txt').write_text(''.join(
+            sha(path.read_bytes()) + '  ' + path.name + '\n' for path in sorted(destination.iterdir())
+            if path.is_file() and path.name != 'SHA256SUMS.txt'), encoding='utf-8')
     return destination
 
 

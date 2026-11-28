@@ -14,8 +14,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--executable', type=Path, required=True)
     parser.add_argument('--fixture', type=Path, required=True)
+    parser.add_argument('--http-timeout', type=float, default=5,
+                        help='Bounded discovery timeout on a loaded validation host (seconds)')
     parser.add_argument('--hub-executable', type=Path, help='Optional existing production CyMCPHubMcp, run headlessly with isolated settings')
     args = parser.parse_args()
+    if not 0 < args.http_timeout <= 60:
+        parser.error('--http-timeout must be between 0 and 60 seconds')
     exe = args.executable.resolve(strict=True)
     root = args.fixture.absolute()
     root.mkdir(parents=True, exist_ok=False)
@@ -82,18 +86,18 @@ def main():
         expected = {'protocol': 'mcp', 'path': '/mcp', 'name': 'CyCodeCore',
                     'version': lock['version'], 'requiresToken': d['requireToken']}
         for headers in ({}, {'Authorization': 'Bearer invalid'}):
-            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=5) as response:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=args.http_timeout) as response:
                 body = response.read(4096)
                 assert response.status == 200 and response.headers['Cache-Control'] == 'no-store'
             assert len(body) < 1024 and json.loads(body) == expected
             assert all(not d[key] or d[key].encode() not in body for key in ('readToken', 'editToken'))
         for headers in ({'Origin': 'https://invalid.example'}, {'Host': 'invalid.example'}):
             try:
-                urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=5)
+                urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=args.http_timeout)
                 raise AssertionError('Advertisement accepted an invalid host/origin')
             except urllib.error.HTTPError as error:
                 assert error.code == 403
-        found = cli('--sdk', '--timeout', '3', 'probe-local-mcp', d['mcpReadUrl'])
+        found = cli('--sdk', '--timeout', str(min(args.http_timeout, 30)), 'probe-local-mcp', d['mcpReadUrl'])
         assert found['name'] == 'CyCodeCore' and found['version'] == lock['version'], found
         assert found['status'] == ('authentication_required' if d['requireToken'] else 'active'), found
         if d['requireToken']:
