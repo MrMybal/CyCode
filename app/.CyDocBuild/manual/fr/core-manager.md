@@ -2,13 +2,12 @@
 id: core-manager
 title: Gestionnaire, agents et mises à jour
 description: Installer le skill, gérer les connexions et mettre à jour avec des paquets CyInstaller signés.
-section: API et extensions
+section: Parcours du Core
 parent: core-installation
-order: 263
-sourceRevision: 6
+order: 20
+sourceRevision: 7
+kind: guide
 ---
-
-
 
 Le gestionnaire des sources actuelles utilise **CyUI Core** dans une application
 distincte du moteur. Il propose les vues agents/skills, dépendances et mises à
@@ -51,15 +50,14 @@ les tâches durables, les morceaux, le cache, les notifications et les mesures.
 
 ## Agents et skills {#agents}
 
-Ouvrir **CyCodeCore Manager** dans le menu Démarrer après installation de la 0.1.4.
+Ouvrez **CyCodeCore Manager** dans le menu Démarrer Windows.
 Il remplace CyCodeUpdater. L’installateur ne demande plus de projet et ne configure
 aucun agent ni skill personnel à lui seul.
 
 1. Sélectionner une ou plusieurs applications et la portée projet/utilisateur.
 2. Choisir le skill, le MCP ou les deux. Un skill personnel seul ne demande aucun
    projet. Une connexion MCP reste attachée à un dossier de projet précis.
-3. Conserver la lecture seule ou autoriser explicitement édition et compilation.
-   VCS, plugins et paramètres gardent leurs permissions distinctes.
+3. Examinez le **profil MCP local** : Free autorise les opérations enregistrées ; les profils contrôlés utilisent leurs permissions choisies. Les plugins natifs restent désactivés dans ces connexions gérées.
 4. Prévisualiser les chemins, puis appliquer. Les autres serveurs et paramètres
    restent intacts ; des sauvegardes privées précèdent les écritures.
 5. Recharger/approuver la connexion dans le client. La présence d’un fichier ne
@@ -105,15 +103,9 @@ des paramètres privés : elles ne font pas partie du dépôt ni des paquets.
 Voir le [guide d’installation, migration et mise à jour](cyinstaller.md#updates).
 L’ancien updater par générations est historique (0.1.6).
 
-## Vérification et limites {#validation}
+## Confirmer une connexion client {#validation}
 
-La nouvelle fenêtre Windows/Direct3D 11 utilise CyUI, sa navigation clavier, ses
-rôles de couleurs et ses dimensions adaptées au DPI. Compilation de production et
-tests de fichiers/SDK sans processus natif sont distincts
-de l’acceptation dans chaque application IA. Les connexions réelles des clients
-Claude/Cursor/Copilot/Gemini et les fenêtres Linux/macOS ne sont pas revendiquées
-comme testées. La validation visuelle et l’exécution de cette nouvelle interface
-restent à faire. Les anciennes validations natives conservent leur provenance.
+Prévisualiser/appliquer écrit la configuration sans prouver son chargement par le client. Rechargez le client choisi et vérifiez exécutable, projet et profil d’accès actif. Effectuez une vraie lecture. Un outil externe absent reste une capacité manquante, pas un résultat vide. Le Manager est un compagnon Windows ; CLI/MCP Linux et lanceur CyInstaller sont des points d’entrée distincts.
 
 ## Références des clients {#references}
 

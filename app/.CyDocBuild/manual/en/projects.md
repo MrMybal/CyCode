@@ -2,10 +2,16 @@
 id: projects
 title: Build and run projects
 description: Select a project adapter, target and configuration.
-section: Work in CyCode
+section: Host applications
 order: 120
-revision: 3
+revision: 4
+parent: host-workflows
 ---
+
+```callout
+{"type": "note", "title": "Application context", "body": "This guide describes the desktop host interface, not a window built into CyCodeCore. [Choose the host application](doc:host-workflows#choose) before following its menus and shortcuts."}
+```
+
 
 ## Select the project {#projects}
 

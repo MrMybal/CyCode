@@ -1,25 +1,48 @@
 ---
 id: limits
 title: Capabilities and limits
-description: Understand tool dependencies and the boundaries of the IDE.
+description: Separate native services, external tools, host interfaces and semantic coverage.
 section: Start here
-order: 300
+order: 50
 parent: overview
-revision: 3
+revision: 4
+kind: guide
+previous: overview
+next: troubleshooting#start
 ---
 
 ## Scope {#limits}
 
-CyCode provides native editing, project tools, language-service connections, Git/provider workflows, debugging and extensions. It does not promise complete Rider, Visual Studio or VS Code feature parity. Language servers and adapters decide which semantic or debugging actions are available.
+Core supplies native documents, indexing, guarded transactions and project services.
+Compiler language servers, DAP adapters and VCS tools decide which configured
+operations can run. Linking or advertising a service does not install its backend.
+Complete Rider/CLion/Visual Studio parity and exhaustive Unreal semantics are not
+established. Blueprint assets, inactive configurations and macro-created names
+need their own supported interpretation.
 
-The ordinary editor/LSP buffer profile handles text up to 4 MiB. The native paged UTF-8 profile and shared CyUI virtual view are separate components; their presence does not establish complete graphical integration or a live LSP overlay for paged edits. Saving a paged document publishes its complete native content, never just a visible fragment. Shader compilation has no GPU preview. Web tasks have no built-in browser debugger. Blueprint asset editing, complete Unreal Editor integration and unrestricted native-plugin isolation are not supplied. The structured test explorer uses CTest rather than every framework.
+Ordinary document/LSP buffers and native paged UTF-8 storage are different profiles.
+Paged saving publishes the complete owned document, not a visible fragment.
+A paged storage component does not imply a live LSP overlay or a finished virtual
+editor adapter. Native plugins execute trusted code; unrestricted isolation is not
+provided. Shader compilation is separate from a GPU preview, and host test/debug
+panels do not establish every framework or remote workflow.
 
-Service readiness is distinct from backend initialization, current-file diagnostics and whole-project semantic coverage. Restored traversal checkpoints contain historical observations, which remain unknown for the current pass until reanalysed. The same native bridge supplies embedded service status and its endpoint; that identity is not evidence of complete indexing. See [analysis progress](doc:analysis-progress#persistence) and [native integration](doc:native-core#ownership).
+Service readiness, backend initialization, current diagnostics and whole-project
+coverage remain distinct. Restored checkpoints are historical until reanalysed.
+See [progress](doc:analysis-progress#persistence) and [native ownership](doc:native-core#ownership).
+Windows x64 and a scoped Ubuntu 24.04 x64 delivery have local evidence. Other Linux
+distributions, older runtime ABIs, macOS and ARM64 require separate validation.
+The graphical Manager remains Windows-only.
 
-## Languages {#translations}
+## English and French {#translations}
 
-This manual is available in English and French. Technical API identifiers, source-language keywords and literal filenames retain their original spelling. Switch languages in the header to keep the current page.
+Both editions contain the same pages and explicit anchors. API identifiers,
+keywords and filenames retain their literal spelling. The language selector keeps
+the same topic; it is separate from project source-language support.
 
-## Reader {#reader}
+## Reader scope {#reader}
 
-The complete manual opens locally without a server or network connection. Ctrl+K searches it. Media enlarges inside the reader and Escape reduces it. Browser storage governs bookmarks, notes and remembered positions. External licence/repository links need a connection.
+The complete generated folder opens offline without a server. Search stays local
+to the manual. Images and static diagrams enlarge in the window; Escape closes
+them. Browser storage governs notes and reading positions. No live graph, video,
+3D engine or online service is needed by this manual. External links need a connection.

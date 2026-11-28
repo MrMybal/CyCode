@@ -2,11 +2,16 @@
 id: settings
 title: Personnaliser l’espace de travail
 description: Réglez la langue, le thème, la taille du texte et la restauration de session.
-section: Bien démarrer
+section: Applications hôtes
 order: 30
-parent: overview
-sourceRevision: 3
+parent: host-workflows
+sourceRevision: 4
 ---
+
+```callout
+{"type": "note", "title": "Contexte applicatif", "body": "Ce guide décrit l’interface de l’application hôte, pas une fenêtre intégrée à CyCodeCore. [Choisissez l’application hôte](doc:host-workflows#choose) avant de suivre ses menus et raccourcis."}
+```
+
 
 ## Apparence {#appearance}
 

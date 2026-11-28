@@ -13,7 +13,7 @@ import tomllib
 import uuid
 
 from agent_config import Document
-from core_installation import current_payload, installation_root, verify_payload, management_lock, manifest
+from core_installation import current_payload, installation_root, verify_payload, management_lock, manifest, portable_paths
 from scripts import install_core_agents as shared
 
 
@@ -39,6 +39,9 @@ CLIENTS = {
 
 
 def manager_state(root):
+    portable = portable_paths(root)
+    if portable:
+        return portable['config']
     variable = 'LOCALAPPDATA' if os.name == 'nt' else 'XDG_DATA_HOME'
     base = Path(os.environ.get(variable, Path.home() / '.local/share'))
     key = shared.digest(os.path.normcase(str(root)).encode('utf-8'))[:20]
@@ -113,7 +116,8 @@ class Manager:
             for path in paths:
                 record = json.loads(shared.bounded(path))
                 if (not isinstance(record, dict) or record.get('format') != 'cycode-manager-connection/1'
-                        or record.get('root') != str(self.root)
+                        or (record.get('root') != str(self.root)
+                            and not (record.get('portable') is True and portable_paths(self.root)))
                         or not isinstance(record.get('id'), str) or not re.fullmatch('[a-f0-9]{24}', record['id'])
                         or record['id'] != path.stem or record.get('client') not in CLIENTS
                         or record.get('access', 'read') not in ('read', 'edit') or record.get('scope') not in ('user', 'project')
@@ -122,6 +126,10 @@ class Manager:
                         or any(not isinstance(record.get(key), str) or not record[key] for key in ('home', 'workspace', 'config', 'server'))):
                     raise ValueError('Invalid manager receipt: ' + str(path))
                 record['accessProfile'] = shared.local_access_profile(record)
+                # A moved portable keeps its owned receipts. Rebinding external
+                # client paths still requires the normal reviewed refresh.
+                if record.get('portable') is True:
+                    record['root'] = str(self.root)
                 record.setdefault('access', 'read')
                 record['_receipt'] = str(path)
                 result[record['id']] = record
@@ -223,6 +231,8 @@ class Manager:
         else:
             record = {k: v for k, v in record.items() if not k.startswith('_')}
             record.update(home=str(self.home), managedHash=owned_hash, legacy=False)
+            if portable_paths(self.root):
+                record.update(root=str(self.root), portable=True)
             record['accessProfile'] = shared.local_access_profile(record)
             plan.put(receipt, (json.dumps(record, indent=2) + '\n').encode(), previous)
         plan.summary.append({'client': CLIENTS[record['client']].name, 'config': str(path),

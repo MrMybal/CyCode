@@ -30,11 +30,13 @@
   },
   "install": {
     "scopes": [
-      "user"
+      "user",
+      "machine"
     ],
     "default_scope": "user",
     "default_dir": {
-      "user": "{programs}/CyCodeCore-CyInstaller"
+      "user": "{programs}/CyCodeCore-CyInstaller",
+      "machine": "{programfiles}/CyCodeCore-CyInstaller"
     },
     "allow_custom_dir": true,
     "launch_after_install": true
@@ -187,7 +189,7 @@
     "confirm_attempts": 3
   },
   "signing": {
-    "publisher_key": "ed25519:tkxw1q85JL8mdoA0IOX/buA20OBFzEGPTKpG69TzWCc="
+    "mode": "github"
   },
   "prerequisites": [
     {
@@ -302,5 +304,27 @@
         }
       }
     }
-  ]
+  ],
+  "portable": {
+    "windows": true,
+    "linux": true,
+    "config": "UserData/config",
+    "data": "data",
+    "cache": "UserData/cache",
+    "logs": "UserData/logs",
+    "preserve": [
+      "dependencies",
+      "agent-state"
+    ]
+  },
+  "linux_packages": {
+    "run": true,
+    "deb": {
+      "enabled": true,
+      "package": "cycodecore",
+      "maintainer": "CyberAlien",
+      "section": "devel",
+      "depends": "python3 (>= 3.11), libc6 (>= 2.38), libstdc++6 (>= 13), libcurl4 | libcurl4t64"
+    }
+  }
 }

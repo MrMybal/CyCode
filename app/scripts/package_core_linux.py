@@ -1,7 +1,6 @@
-"""Prepare native Linux CyInstaller assets without copying a private signing key.
+"""Author complete native Linux CyInstaller GitHub-mode releases on Linux.
 
-Run on Linux. Sign update.json afterwards on the publisher's trusted host with
-CyInstaller release-manifest/sign. Nothing is uploaded or built by this script.
+No signing key, upload or native build is performed by this script.
 """
 import argparse
 import json
@@ -11,7 +10,7 @@ import shutil
 import struct
 import subprocess
 import zipfile
-from package_core import ROOT, VERSION, runtime_entries, read_file, manifest, sha
+from package_core import ROOT, VERSION, runtime_entries, read_file, manifest, sha, installer
 
 
 LAUNCHER = b'''#!/usr/bin/env python3
@@ -66,6 +65,8 @@ def main():
     p.add_argument('--cyinstaller', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
+    if a.version != VERSION:
+        p.error('Version must match app/distribution-version.json')
     if platform.system() != 'Linux' or platform.machine() not in ('x86_64', 'amd64'):
         p.error('Author Linux x64 assets on Linux x64')
     git = ['git', '-c', 'safe.directory=' + ROOT.as_posix(), '-C', str(ROOT)]
@@ -96,21 +97,10 @@ def main():
     entries['core-distribution.json'] = (json.dumps(record, indent=2) + '\n').encode()
     entries['INSTALL.md'] = entries['app/Docs/CyInstaller.md']
     a.output.mkdir(parents=True, exist_ok=False)
-    payload = a.output / ('CyCodeCore-' + a.version + '-linux-x64.zip')
-    archive(payload, entries, ('CyCodeCore', 'cycode_cli', 'tools/rg'))
-    engine = a.cyinstaller.resolve(strict=True)
-    archive(a.output / 'cyinstall-linux-x64.zip',
-        {'cyinstall': elf_x64(engine), 'cyinstall-ui': elf_x64(engine.with_name('cyinstall-ui'))}, ('cyinstall', 'cyinstall-ui'))
-    shutil.copyfile(ROOT / '.cyinstaller/cyinstaller.json', a.output / 'cyinstaller.json')
-    for online in (False, True):
-        name = ('CyCodeCore-linux-x64-websetup.run' if online else 'CyCodeCore-' + a.version + '-linux-x64-setup.run')
-        command = [str(engine), '--json', 'pack', '--manifest', str(ROOT / '.cyinstaller/cyinstaller.json'),
-                   '--version', a.version, '--out', str(a.output / name)]
-        command += ['--online'] if online else ['--payload', str(payload)]
-        subprocess.run(command, check=True)
-    print(json.dumps({'state': 'unsigned-release-metadata', 'version': a.version, 'platform': 'linux-x64',
-        'sourceRevision': a.revision, 'output': str(a.output), 'files': len(entries),
-        'next': 'CyInstaller release-manifest then sign on the publisher host; keep publisher.key out of the VM.'}))
+    destination = installer(entries, a.version, a.output, a.cyinstaller,
+                            platform='linux-x64', executable=('CyCodeCore', 'cycode_cli', 'tools/rg'))
+    print(json.dumps({'state': 'complete', 'version': a.version, 'platform': 'linux-x64',
+        'sourceRevision': a.revision, 'output': str(destination), 'files': len(entries)}))
 
 
 if __name__ == '__main__': main()

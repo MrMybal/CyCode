@@ -3,9 +3,9 @@ id: native-automation
 title: CLI et MCP natifs
 description: CyMCPSDK, recherche indexée, tâches durables et ressources privées.
 section: API et extensions
-parent: core-agents
-order: 264
-sourceRevision: 4
+parent: native-core
+order: 10
+sourceRevision: 5
 ---
 
 ## Connexion native {#connect}
@@ -114,5 +114,4 @@ Compilez les sources propres et épinglées avec
 `python app/scripts/prepare_manager_runtime.py` prépare uniquement CPython et sa
 bibliothèque standard pour le Manager et la compatibilité, sans roue SDK ni
 site-packages. Le Core/MCP n’a pas besoin de Python. Les notices MIT du SDK et
-des composants liés sont distribuées. Windows x64 est validé ; les exécutions
-Linux/macOS restent à faire.
+des composants liés sont distribuées. Windows x64 et le périmètre natif Ubuntu 24.04 x64 disposent de vérifications locales. Le Manager reste réservé à Windows ; macOS et les autres distributions restent à valider.

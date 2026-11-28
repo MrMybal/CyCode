@@ -2,12 +2,12 @@
 id: analysis-progress
 title: Progression persistante de l’analyse
 description: Reprendre le parcours natif, distinguer les preuves historiques et mesurer les grands projets.
-section: Pour commencer
+section: Parcours du Core
 parent: native-core
-order: 265
-sourceRevision: 3
+order: 20
+sourceRevision: 4
+kind: guide
 ---
-
 
 ## Périmètre et preuves {#scope}
 
@@ -15,7 +15,7 @@ sourceRevision: 3
 tampon temporaire natif à la fois. Les documents déjà ouverts restent propriétaires
 de leur contenu. Inventaire, fichiers visités, diagnostics actuels et complétude
 de l’index sont des observations différentes. Le même propriétaire natif sert les
-clients et le véritable SDK/MCP CyToolsCore.
+clients et le véritable SDK/MCP CyMCPSDK.
 
 ## Enregistrer et reprendre le parcours {#persistence}
 
@@ -69,53 +69,13 @@ distincts ; aucun ne devient un diagnostic propre. Les erreurs du compilateur
 restent visibles sans interrompre tout le parcours en lecture seule. Le renommage
 conserve ses conditions plus strictes sur tous les candidats.
 
-## Mesurer le travail réel {#measurement}
+## Lire progression et durée {#measurement}
 
-Chaque source traitée fournit `elapsedMilliseconds`. Pendant le travail,
-`analysis_status` publie `currentPath` et `currentFileMilliseconds`, sans relancer
-le compilateur. Les agrégats distinguent diagnostics propres, erreurs, inconnus et
-fichiers restants. Ces nombres ne prouvent pas une couverture exhaustive des
-macros Unreal, Blueprints, configurations ou de l’index d’arrière-plan.
+Chaque source traitée fournit `elapsedMilliseconds`. Pendant le travail, `analysis_status` expose `currentPath` et `currentFileMilliseconds` sans autre requête compilateur. Les nombres propre/erreur/inconnu/restant décrivent le périmètre choisi. Ils ne certifient pas toutes les macros Unreal, Blueprints, configurations ou l’index d’arrière-plan. Gardez la même configuration clangd réelle à la restauration.
 
-Le script volontaire `app/scripts/benchmark_unreal_campaign.py` utilise la vraie
-base UBT et le MCP officiel. Il conserve lots, temps par fichier, mémoire observée
-de l’arbre natif et vérification des empreintes des sources sélectionnées et de la
-base. Une limite de temps ou d’unités laisse une progression en attente, pas une
-analyse prétendument terminée. Gardez les mêmes arguments clangd lors d’une reprise.
+## Interpréter les observations restaurées {#validation}
 
-```text
-python app/scripts/benchmark_unreal_campaign.py --run-native --core . --executable <Core> --clangd <clangd> --workspace <racine-UE> --database <vraie-base-UBT-compile_commands.json> --max-seconds 600 --max-units 0 --output <nouveaux-resultats>
-python app/scripts/benchmark_unreal_campaign.py --run-native --core . --executable <Core> --clangd <clangd> --workspace <racine-UE> --database <vraie-base-UBT-compile_commands.json> --checkpoint <identifiant-emis> --output <nouveaux-resultats>
-```
-
-## Validation {#validation}
-
-`verify_analysis_persistence.py --run-native` utilise le vrai MSBuild, clangd et
-MCP sur plus de 128 sources : redémarrage, annulation, gardes de contexte/format et
-réservation de l’écriture. Aucun exécutable natif de test généré ni IDE graphique
-n’est lancé. `verify_inspection_edges.py` vérifie les bornes des vrais résultats
-clang-tidy et les commandes absentes. Ces scripts sont des vérifications
-Windows/MSBuild explicites ; les contrôles ordinaires de sources ne les lancent pas.
-
-
-Le cache de navigation distingue désormais les révisions uniques des documents
-et les ouvertures temporaires de l’analyse en lecture seule. Le parcours conserve
-les instantanés inchangés ; une véritable édition et les contrôles du contexte,
-du backend et du système de fichiers les invalident toujours. Le test
-`verify_navigation_analysis.py --run-native` utilise de vraies requêtes compilateur.
-
-Sur Unreal, 37 557 unités sont inventoriées. Un premier processus en observe 104,
-puis une reprise ajoute 64 observations propres. Les 104 précédentes deviennent
-explicitement historiques et inconnues ; 37 389 unités restent à visiter.
-Le renommage DateTime/HTTP sur trois fichiers passe toujours Apply/Undo sans
-sauvegarder les sources. L’ensemble du moteur Unreal n’est donc pas encore validé.
-
-Sur le petit projet MSBuild de navigation, les 16 requêtes SDK/MCP concurrentes
-utilisent le cache après correction, contre 3 auparavant ; la médiane passe
-d’environ 72 à 37 ms. Ces mesures locales ne démontrent pas une supériorité globale
-face à Rider/CLion. Huit transformations réellement proposées par clangd passent
-aussi aperçu/Apply/Undo, dont les déplacements de corps de fonction sur deux
-fichiers. Les actions absentes du backend sont signalées séparément.
+Une ligne restaurée est historique, même si son ancien diagnostic était propre. Examinez séparément `historicalObserved`, `currentPassObserved`, erreurs et périmètre restant. Lisez le document courant avant d’utiliser une révision de modification. Un parcours interrompu peut reprendre ses métadonnées ; un nouvel inventaire commence un passage frais. Cette distinction évite de présenter un ancien succès comme preuve compilateur actuelle.
 
 ## Utiliser la vue de l’IDE {#ide}
 
@@ -139,14 +99,7 @@ Dans Références, **Actualiser au curseur** demande `refresh: true` pour la nav
 choisie. Utilisez-le quand la progression de l’index conserve un résultat initial
 en cache. L’invalidation automatique liée à cette progression reste non validée.
 
-La compilation de production avec l’aide locale a réussi sous Windows ; l’acceptation des interactions graphiques reste à réaliser.
 
 ## Limites {#limits}
 
-Les fichiers restaurés restent un historique de parcours, sans nouvelle analyse.
-Relancez un inventaire pour une passe intégralement fraîche. La taille maximale des
-tampons sources reste en vigueur : les fichiers refusés sont signalés. La découverte
-des instantanés est bornée et rapporte les entrées invalides ou tronquées sans
-effacer de données. Linux/macOS, coupure électrique, courses malveillantes du système
-de fichiers et validation graphique complète restent à vérifier. GitHub Actions
-reste désactivé. Aucune publication ni mise à jour installée n’est automatique.
+Les fichiers restaurés peuvent être sautés comme historique ; commencez un nouvel inventaire pour un passage frais. Les bornes de tampon et d’opération restent applicables. La découverte du cache signale les enregistrements invalides/tronqués sans supprimer les données utilisateur. Le parcours persistant n’est ni un index compilateur persistant ni une garantie de coupure de courant. Capacités natives, graphiques et plateformes de l’hôte restent distinctes.

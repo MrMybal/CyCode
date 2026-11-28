@@ -1,0 +1,3538 @@
+{
+  "format": 1,
+  "pages": {
+    "analysis-progress": {
+      "anchors": [
+        "scope",
+        "persistence",
+        "failures",
+        "measurement",
+        "validation",
+        "ide",
+        "limits"
+      ],
+      "media": []
+    },
+    "api-analysis": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-build": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-changes": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-debug": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-documents": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-events": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "operation-analysis-checkpoints-analysis-checkpoints": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-analysis-inspect-analysis-inspect": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-analysis-prepare-analysis-prepare": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-analysis-results-analysis-results": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-analysis-status-analysis-status": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-cancel-build-cancel": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-configure-build-configure": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-inspect-build-inspect": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-location-build-location": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-output-build-output": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-preset-plan-build-preset-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-preset-run-build-preset-run": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-presets-build-presets": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-run-build-run": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-build-status-build-status": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-changes-apply-changes-apply": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-changes-history-prepare-changes-history-prepare": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-changes-history-status-changes-history-status": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-changes-preview-changes-preview": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-changes-status-changes-status": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-changes-undo-changes-undo": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-adapters-debug-adapters": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-attach-debug-attach": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-breakpoints-debug-breakpoints": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-cancel-reload-debug-cancel-reload": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-configure-debug-configure": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-continue-debug-continue": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-data-breakpoint-info-debug-data-breakpoint-info": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-data-breakpoints-debug-data-breakpoints": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-disassemble-debug-disassemble": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-evaluate-debug-evaluate": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-exception-breakpoints-debug-exception-breakpoints": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-exception-info-debug-exception-info": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-frame-debug-frame": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-function-breakpoints-debug-function-breakpoints": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-goto-target-debug-goto-target": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-goto-targets-debug-goto-targets": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-hot-reload-debug-hot-reload": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-instruction-breakpoints-debug-instruction-breakpoints": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-launch-debug-launch": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-memory-debug-memory": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-next-debug-next": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-pause-debug-pause": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-profile-debug-profile": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-restart-frame-debug-restart-frame": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-restore-run-to-cursor-debug-restore-run-to-cursor": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-reverse-continue-debug-reverse-continue": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-run-debug-run": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-run-to-cursor-debug-run-to-cursor": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-set-expression-debug-set-expression": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-set-variable-debug-set-variable": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-source-debug-source": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-status-debug-status": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-step-back-debug-step-back": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-step-in-debug-step-in": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-step-in-targets-debug-step-in-targets": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-step-into-target-debug-step-into-target": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-step-out-debug-step-out": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-stop-debug-stop": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-thread-debug-thread": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-variables-debug-variables": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-debug-write-memory-debug-write-memory": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-checkpoint-paged-documents-checkpoint-paged": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-close-documents-close": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-close-paged-documents-close-paged": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-create-documents-create": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-create-untitled-documents-create-untitled": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-list-documents-list": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-paged-checkpoints-documents-paged-checkpoints": {
+      "anchors": [
+        "signature",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-prepare-byte-edit-documents-prepare-byte-edit": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-preview-paged-checkpoint-documents-preview-paged-checkpoint": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-read-documents-read": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-read-lines-documents-read-lines": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-read-page-documents-read-page": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-reload-documents-reload": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-replace-documents-replace": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-restore-paged-checkpoint-documents-restore-paged-checkpoint": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-save-as-documents-save-as": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-save-documents-save": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-save-paged-as-documents-save-paged-as": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-documents-save-paged-documents-save-paged": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-events-read-events-read": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-index-outline-index-outline": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-index-prepare-index-prepare": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-index-read-index-read": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-index-status-index-status": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-index-symbols-index-symbols": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-code-action-prepare-language-code-action-prepare": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-code-actions-language-code-actions": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-complete-language-complete": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-completion-prepare-language-completion-prepare": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-completion-resolve-language-completion-resolve": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-configure-language-configure": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-declaration-language-declaration": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-definition-language-definition": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-document-highlights-language-document-highlights": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-document-symbols-language-document-symbols": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-format-language-format": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-hierarchy-expand-language-hierarchy-expand": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-hierarchy-prepare-language-hierarchy-prepare": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-hierarchy-status-language-hierarchy-status": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-highlight-language-highlight": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-hover-language-hover": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-implementation-language-implementation": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-preferences-forget-language-preferences-forget": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-preferences-language-preferences": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-references-language-references": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-rename-language-rename": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-signature-language-signature": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-status-language-status": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-symbol-resolve-language-symbol-resolve": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-symbols-language-symbols": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-language-type-definition-language-type-definition": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-msbuild-build-msbuild-build": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-msbuild-clean-msbuild-clean": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-msbuild-evaluate-msbuild-evaluate": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-msbuild-inspect-msbuild-inspect": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-msbuild-prepare-msbuild-prepare": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-msbuild-rebuild-msbuild-rebuild": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-msbuild-restore-msbuild-restore": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-msbuild-tools-msbuild-tools": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-packages-clean-packages-clean": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-packages-inspect-packages-inspect": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-packages-install-packages-install": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-packages-list-packages-list": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-packages-remove-packages-remove": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-packages-rollback-packages-rollback": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-plugins-configure-plugins-configure": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-plugins-invoke-plugins-invoke": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-plugins-list-plugins-list": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-plugins-project-plugins-project": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-build-project-build": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-cancel-project-cancel": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-configure-project-configure": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-debug-target-project-debug-target": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-inspect-project-inspect": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-install-project-install": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-launch-project-launch": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-output-project-output": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-script-project-script": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-status-project-status": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-project-test-project-test": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-recovery-discard-recovery-discard": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-recovery-flush-recovery-flush": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-recovery-list-recovery-list": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-recovery-preview-recovery-preview": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-recovery-restore-recovery-restore": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-recovery-status-recovery-status": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-resources-apply-resources-apply": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-resources-children-resources-children": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-resources-events-resources-events": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-resources-preview-resources-preview": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-resources-trash-resources-trash": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-resources-undo-resources-undo": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-search-text-search-text": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-service-status-service-status": {
+      "anchors": [
+        "signature",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-snippets-complete-snippets-complete": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-snippets-user-draft-snippets-user-draft": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-snippets-user-read-snippets-user-read": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-snippets-user-save-snippets-user-save": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-sources-read-sources-read": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-templates-create-templates-create": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-templates-list-templates-list": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-templates-preview-templates-preview": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-terminal-clear-terminal-clear": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-terminal-close-terminal-close": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-terminal-create-terminal-create": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-terminal-key-terminal-key": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-terminal-list-terminal-list": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-terminal-read-terminal-read": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-terminal-resize-terminal-resize": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-terminal-write-terminal-write": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-tests-cancel-tests-cancel": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-tests-discover-tests-discover": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-tests-run-tests-run": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-toolchains-detect-toolchains-detect": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-unreal-artifacts-unreal-artifacts": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-unreal-automation-plan-unreal-automation-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-unreal-automation-run-unreal-automation-run": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-unreal-build-unreal-build": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-unreal-database-unreal-database": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-unreal-generate-unreal-generate": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-unreal-inspect-unreal-inspect": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-unreal-launch-profile-unreal-launch-profile": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-unreal-prepare-unreal-prepare": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-apply-hunks-vcs-apply-hunks": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-blame-vcs-blame": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-branch-create-vcs-branch-create": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-branch-delete-vcs-branch-delete": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-branch-rename-vcs-branch-rename": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-branch-switch-vcs-branch-switch": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-checkout-apply-vcs-checkout-apply": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-checkout-plan-vcs-checkout-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-checkout-undo-vcs-checkout-undo": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-commit-vcs-commit": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-configure-vcs-configure": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-conflict-apply-vcs-conflict-apply": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-conflict-inspect-vcs-conflict-inspect": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-conflict-list-vcs-conflict-list": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-conflict-plan-vcs-conflict-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-conflicts-vcs-conflicts": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-context-vcs-context": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-diff-vcs-diff": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-fetch-vcs-fetch": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-history-vcs-history": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-hunks-vcs-hunks": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-init-vcs-init": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-inspect-vcs-inspect": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-log-vcs-log": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-merge-commit-vcs-merge-commit": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-merge-plan-vcs-merge-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-merge-quit-vcs-merge-quit": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-merge-state-vcs-merge-state": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-merge-vcs-merge": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-provider-action-vcs-provider-action": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-providers-vcs-providers": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-pull-vcs-pull": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-push-vcs-push": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-remote-add-vcs-remote-add": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-remote-remove-vcs-remote-remove": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-remote-set-vcs-remote-set": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-replay-apply-vcs-replay-apply": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-replay-plan-vcs-replay-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-replay-state-vcs-replay-state": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-repositories-vcs-repositories": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-resolve-vcs-resolve": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-show-vcs-show": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-stage-vcs-stage": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-stash-apply-vcs-stash-apply": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-stash-drop-vcs-stash-drop": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-stash-pop-vcs-stash-pop": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-stash-save-vcs-stash-save": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-status-vcs-status": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodule-add-plan-vcs-submodule-add-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodule-add-vcs-submodule-add": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodule-deinit-plan-vcs-submodule-deinit-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodule-deinit-vcs-submodule-deinit": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodule-init-vcs-submodule-init": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodule-settings-plan-vcs-submodule-settings-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodule-settings-vcs-submodule-settings": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodule-sync-vcs-submodule-sync": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodule-update-vcs-submodule-update": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-submodules-vcs-submodules": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-unstage-vcs-unstage": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-worktree-add-vcs-worktree-add": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-worktree-lock-vcs-worktree-lock": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-worktree-move-vcs-worktree-move": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-worktree-plan-vcs-worktree-plan": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-worktree-remove-vcs-worktree-remove": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-worktree-repair-vcs-worktree-repair": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-worktree-unlock-vcs-worktree-unlock": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-vcs-worktrees-vcs-worktrees": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-workspace-counterparts-workspace-counterparts": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-workspace-describe-workspace-describe": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-workspace-files-workspace-files": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-workspace-include-workspace-include": {
+      "anchors": [
+        "signature",
+        "parameters",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "operation-workspace-poll-workspace-poll": {
+      "anchors": [
+        "signature",
+        "returns",
+        "references",
+        "input-schema",
+        "result-schema"
+      ],
+      "media": []
+    },
+    "api-index": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-language": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-links": {
+      "anchors": [
+        "contract",
+        "transactions"
+      ],
+      "media": []
+    },
+    "api-msbuild": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-packages": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-plugins": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-project": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-recovery": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-resources": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-search": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-service": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-snippets": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-sources": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-templates": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-terminal": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-tests": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-toolchains": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-unreal": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-vcs": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "api-workspace": {
+      "anchors": [
+        "operations"
+      ],
+      "media": []
+    },
+    "build": {
+      "anchors": [
+        "configure",
+        "toolchains",
+        "output"
+      ],
+      "media": []
+    },
+    "core-agents": {
+      "anchors": [
+        "connect",
+        "configuration",
+        "methods",
+        "index",
+        "jobs",
+        "analysis",
+        "refactor",
+        "errors",
+        "history"
+      ],
+      "media": []
+    },
+    "core-installation": {
+      "anchors": [
+        "distribution",
+        "history",
+        "connect",
+        "versioned-installation",
+        "updates",
+        "package"
+      ],
+      "media": []
+    },
+    "core-manager": {
+      "anchors": [
+        "dependencies",
+        "mcp-profile",
+        "agents",
+        "updates",
+        "validation",
+        "references",
+        "access-profiles"
+      ],
+      "media": []
+    },
+    "core-quality": {
+      "anchors": [
+        "atomic",
+        "msbuild",
+        "inspections",
+        "refactoring",
+        "benchmarks",
+        "validation",
+        "ide",
+        "limits"
+      ],
+      "media": []
+    },
+    "custom-vcs": {
+      "anchors": [
+        "provider",
+        "routing"
+      ],
+      "media": []
+    },
+    "cyinstaller": {
+      "anchors": [
+        "contract",
+        "migration",
+        "updates",
+        "build",
+        "validation",
+        "linux",
+        "linux-validation"
+      ],
+      "media": []
+    },
+    "debug-breakpoints": {
+      "anchors": [
+        "data",
+        "instructions"
+      ],
+      "media": []
+    },
+    "debug-execution": {
+      "anchors": [
+        "stepping",
+        "step-targets",
+        "destinations"
+      ],
+      "media": []
+    },
+    "debug-inspection": {
+      "anchors": [
+        "inspect",
+        "changes",
+        "exception-bindings"
+      ],
+      "media": []
+    },
+    "debugging": {
+      "anchors": [
+        "launch",
+        "inspection"
+      ],
+      "media": []
+    },
+    "diagnostics": {
+      "anchors": [
+        "problems",
+        "output"
+      ],
+      "media": []
+    },
+    "dotnet": {
+      "anchors": [
+        "solution",
+        "services"
+      ],
+      "media": []
+    },
+    "editing": {
+      "anchors": [
+        "documents",
+        "encoding",
+        "layout"
+      ],
+      "media": []
+    },
+    "git-conflicts": {
+      "anchors": [
+        "resolve",
+        "replay"
+      ],
+      "media": []
+    },
+    "git-workspaces": {
+      "anchors": [
+        "repositories",
+        "worktrees",
+        "submodules"
+      ],
+      "media": []
+    },
+    "git": {
+      "anchors": [
+        "changes",
+        "branches"
+      ],
+      "media": []
+    },
+    "images": {
+      "anchors": [
+        "preview",
+        "formats"
+      ],
+      "media": []
+    },
+    "java": {
+      "anchors": [
+        "jvm",
+        "debug"
+      ],
+      "media": []
+    },
+    "languages": {
+      "anchors": [
+        "syntax",
+        "services",
+        "verse"
+      ],
+      "media": []
+    },
+    "large-projects": {
+      "anchors": [
+        "storage",
+        "agents",
+        "recovery",
+        "analysis",
+        "transactions",
+        "history",
+        "validation"
+      ],
+      "media": []
+    },
+    "licences": {
+      "anchors": [
+        "licence",
+        "libraries"
+      ],
+      "media": []
+    },
+    "limits": {
+      "anchors": [
+        "limits",
+        "translations",
+        "reader"
+      ],
+      "media": []
+    },
+    "mcp": {
+      "anchors": [
+        "connection",
+        "operations",
+        "headless"
+      ],
+      "media": []
+    },
+    "native-automation": {
+      "anchors": [
+        "connect",
+        "operations",
+        "access-profiles",
+        "public-discovery",
+        "results",
+        "build"
+      ],
+      "media": []
+    },
+    "native-core": {
+      "anchors": [
+        "current-status",
+        "paged-text",
+        "ownership",
+        "build",
+        "contract",
+        "validation",
+        "large-projects",
+        "antivirus",
+        "limits"
+      ],
+      "media": []
+    },
+    "navigation": {
+      "anchors": [
+        "symbols",
+        "problems",
+        "header-source",
+        "open-include",
+        "related-results"
+      ],
+      "media": []
+    },
+    "other-providers": {
+      "anchors": [
+        "svn",
+        "hg",
+        "diversion"
+      ],
+      "media": []
+    },
+    "overview": {
+      "anchors": [
+        "getting-started",
+        "platforms",
+        "licensing",
+        "task-guides"
+      ],
+      "media": []
+    },
+    "perforce": {
+      "anchors": [
+        "setup",
+        "files"
+      ],
+      "media": []
+    },
+    "plugin-api": {
+      "anchors": [
+        "contract",
+        "snippet-catalogues",
+        "user-snippets",
+        "capture-snippet",
+        "contributions"
+      ],
+      "media": []
+    },
+    "plugin-packages": {
+      "anchors": [
+        "install",
+        "versions"
+      ],
+      "media": []
+    },
+    "plugins": {
+      "anchors": [
+        "extensions",
+        "snippet-catalogues",
+        "development"
+      ],
+      "media": []
+    },
+    "project-tasks": {
+      "anchors": [
+        "tasks",
+        "output",
+        "cancel"
+      ],
+      "media": []
+    },
+    "project-templates": {
+      "anchors": [
+        "create",
+        "destinations",
+        "plugins"
+      ],
+      "media": []
+    },
+    "projects": {
+      "anchors": [
+        "projects",
+        "unreal",
+        "example"
+      ],
+      "media": []
+    },
+    "providers": {
+      "anchors": [
+        "external"
+      ],
+      "media": []
+    },
+    "quickstart": {
+      "anchors": [
+        "first-work",
+        "close"
+      ],
+      "media": []
+    },
+    "reader": {
+      "anchors": [
+        "open",
+        "navigate",
+        "media"
+      ],
+      "media": []
+    },
+    "recovery": {
+      "anchors": [
+        "recover"
+      ],
+      "media": []
+    },
+    "refactoring": {
+      "anchors": [
+        "completion",
+        "snippet-catalogue",
+        "snippet-selection",
+        "user-snippets",
+        "capture-snippet",
+        "plugin-snippets",
+        "snippet-variables",
+        "snippet-transforms",
+        "rename"
+      ],
+      "media": []
+    },
+    "rust": {
+      "anchors": [
+        "cargo"
+      ],
+      "media": []
+    },
+    "search": {
+      "anchors": [
+        "find",
+        "results"
+      ],
+      "media": []
+    },
+    "settings": {
+      "anchors": [
+        "appearance",
+        "windows"
+      ],
+      "media": []
+    },
+    "shaders": {
+      "anchors": [
+        "compile"
+      ],
+      "media": []
+    },
+    "shortcuts": {
+      "anchors": [
+        "shortcuts",
+        "profiles"
+      ],
+      "media": []
+    },
+    "symbols": {
+      "anchors": [
+        "structure",
+        "references",
+        "hierarchy"
+      ],
+      "media": []
+    },
+    "terminal": {
+      "anchors": [
+        "terminal"
+      ],
+      "media": []
+    },
+    "testing": {
+      "anchors": [
+        "tests",
+        "other"
+      ],
+      "media": []
+    },
+    "tour": {
+      "anchors": [
+        "interface",
+        "help-flow"
+      ],
+      "media": [
+        "interface-image",
+        "interface-gallery"
+      ]
+    },
+    "unreal": {
+      "anchors": [
+        "engine",
+        "generated",
+        "code-snippets",
+        "launch"
+      ],
+      "media": []
+    },
+    "update-recovery": {
+      "anchors": [
+        "recover",
+        "restore"
+      ],
+      "media": []
+    },
+    "update-storage": {
+      "anchors": [
+        "downloads",
+        "storage",
+        "history"
+      ],
+      "media": []
+    },
+    "updates": {
+      "anchors": [
+        "updates",
+        "windows-installation",
+        "products"
+      ],
+      "media": []
+    },
+    "version-control": {
+      "anchors": [
+        "providers"
+      ],
+      "media": []
+    },
+    "web": {
+      "anchors": [
+        "web",
+        "npm"
+      ],
+      "media": []
+    },
+    "workspace-files": {
+      "anchors": [
+        "files",
+        "preview",
+        "trash",
+        "monitoring"
+      ],
+      "media": []
+    }
+  },
+  "aliases": {
+    "getting-started": "quickstart#first-work",
+    "keyboard-shortcuts": "shortcuts#shortcuts",
+    "plugin-guide": "plugins#extensions",
+    "sdk": "mcp#connection",
+    "reference-app-docs-advanceddebugging": "debug-inspection#inspect",
+    "reference-app-docs-architecture": "native-core#ownership",
+    "reference-app-docs-branding": "overview#getting-started",
+    "reference-app-docs-build": "build#configure",
+    "reference-app-docs-buildcancellation": "project-tasks#cancel",
+    "reference-app-docs-capabilitycoverage": "limits#limits",
+    "reference-app-docs-cargobuilds": "project-tasks#tasks",
+    "reference-app-docs-changeannotations": "refactoring#rename",
+    "reference-app-docs-cmakepresetactions": "build#configure",
+    "reference-app-docs-commands": "shortcuts#shortcuts",
+    "reference-app-docs-compilerlocations": "diagnostics#output",
+    "reference-app-docs-csharp": "dotnet#solution",
+    "reference-app-docs-customversioncontrol": "custom-vcs#provider",
+    "reference-app-docs-cyui-migration": "overview#getting-started",
+    "reference-app-docs-databreakpoints": "debug-breakpoints#data",
+    "reference-app-docs-debugexecution": "debug-execution#stepping",
+    "reference-app-docs-debugvalueediting": "debug-inspection#changes",
+    "reference-app-docs-developmentworkflows": "limits#limits",
+    "reference-app-docs-diagnosticnavigation": "diagnostics#problems",
+    "reference-app-docs-diversion": "providers#external",
+    "reference-app-docs-documentation": "overview#getting-started",
+    "reference-app-docs-editordiagnostics": "diagnostics#problems",
+    "reference-app-docs-events": "api-events#operations",
+    "reference-app-docs-execution": "debugging#launch",
+    "reference-app-docs-gitconflicts": "git-conflicts#resolve",
+    "reference-app-docs-gitmergeworkflow": "git#branches",
+    "reference-app-docs-gitreplay": "git-conflicts#replay",
+    "reference-app-docs-gitsubmodules": "git-workspaces#submodules",
+    "reference-app-docs-gitworkingfiles": "git#changes",
+    "reference-app-docs-gitworktrees": "git-workspaces#worktrees",
+    "reference-app-docs-gototargets": "debug-execution#destinations",
+    "reference-app-docs-hierarchies": "symbols#hierarchy",
+    "reference-app-docs-images": "images#preview",
+    "reference-app-docs-instructionbreakpoints": "debug-breakpoints#instructions",
+    "reference-app-docs-javadebugging": "debugging#launch",
+    "reference-app-docs-jvmbuilds": "project-tasks#tasks",
+    "reference-app-docs-languagepreferences": "languages#services",
+    "reference-app-docs-languages": "languages#syntax",
+    "reference-app-docs-livebuildoutput": "diagnostics#output",
+    "reference-app-docs-mcp": "mcp#connection",
+    "reference-app-docs-mercurial": "providers#external",
+    "reference-app-docs-msbuild": "build#configure",
+    "reference-app-docs-occurrences": "symbols#references",
+    "reference-app-docs-perforce": "perforce#setup",
+    "reference-app-docs-plugindebuggers": "plugin-api#contributions",
+    "reference-app-docs-pluginpackages": "plugin-packages#install",
+    "reference-app-docs-plugins": "plugin-api#contributions",
+    "reference-app-docs-projectformats": "projects#projects",
+    "reference-app-docs-projecttaskoutput": "project-tasks#output",
+    "reference-app-docs-projecttasks": "project-tasks#tasks",
+    "reference-app-docs-projecttemplates": "project-templates#create",
+    "reference-app-docs-recovery": "recovery#recover",
+    "reference-app-docs-releases-v0-2-1": "overview#getting-started",
+    "reference-app-docs-resources": "workspace-files#files",
+    "reference-app-docs-roadmap": "limits#limits",
+    "reference-app-docs-runtocursor": "debug-execution#destinations",
+    "reference-app-docs-rustanalysis": "languages#services",
+    "reference-app-docs-rusttoolchains": "rust#cargo",
+    "reference-app-docs-semantic": "refactoring#rename",
+    "reference-app-docs-semantictokenupdates": "languages#services",
+    "reference-app-docs-shaderbuilds": "shaders#compile",
+    "reference-app-docs-sourcenavigation": "symbols#references",
+    "reference-app-docs-stepintargets": "debug-execution#step-targets",
+    "reference-app-docs-subversion": "providers#external",
+    "reference-app-docs-symbolnavigation": "symbols#structure",
+    "reference-app-docs-testing": "limits#limits",
+    "reference-app-docs-unreal": "unreal#engine",
+    "reference-app-docs-unrealartifacts": "unreal#launch",
+    "reference-app-docs-unrealautomation": "unreal#launch",
+    "reference-app-docs-unreallaunch": "unreal#launch",
+    "reference-app-docs-untitleddocuments": "editing#documents",
+    "reference-app-docs-updatedownloads": "update-storage#downloads",
+    "reference-app-docs-updatehistory": "update-storage#history",
+    "reference-app-docs-updateinstallation": "updates#updates",
+    "reference-app-docs-updaterecovery": "update-recovery#recover",
+    "reference-app-docs-updates": "updates#updates",
+    "reference-app-docs-updatestorage": "update-storage#storage",
+    "reference-app-docs-validation": "limits#limits",
+    "reference-app-docs-versioncontrol": "version-control#providers",
+    "reference-app-docs-workspace": "workspace-files#monitoring",
+    "reference-app-docs-workspacesessions": "settings#windows",
+    "reference-app-examples-hello-cmakelists-txt": "build#configure",
+    "reference-app-licenses-cyui-txt": "overview#getting-started",
+    "reference-app-licenses-monocypher-txt": "overview#getting-started",
+    "reference-app-licenses-tinyxml2-txt": "overview#getting-started",
+    "reference-app-readme": "overview#getting-started",
+    "reference-app-third-party-notices": "overview#getting-started",
+    "reference-copyright": "overview#getting-started",
+    "reference-license": "licences#licence",
+    "reference-readme": "overview#getting-started",
+    "reference": "overview#getting-started",
+    "help-routing": "overview#getting-started",
+    "source-api-sources-applicationhelp-h": "overview#getting-started",
+    "source-api-sources-commands-cpp": "shortcuts#shortcuts",
+    "source-api-sources-commands-h": "shortcuts#shortcuts",
+    "source-api-sources-pluginapi-h": "plugin-api#contract",
+    "source-api-sources-projecttemplate-h": "overview#getting-started",
+    "source-api-sources-contracts-py": "api-links#contract",
+    "source-api-sources-diversion-cpp": "providers#external",
+    "source-api-sources-main-cpp": "overview#getting-started",
+    "translation-report": "overview#getting-started",
+    "reference-app-docs-completionvariables": "refactoring#snippet-transforms",
+    "reference-app-docs-cppcounterparts": "navigation#header-source",
+    "reference-app-docs-cppincludes": "navigation#open-include",
+    "reference-app-docs-releases-v0.2.1": "updates#updates",
+    "reference-app-docs-releases-v0.2.2": "updates#updates",
+    "reference-app-docs-snippetcapture": "refactoring#capture-snippet",
+    "reference-app-docs-snippetcatalogue": "refactoring#snippet-catalogue",
+    "reference-app-docs-toolchainreliability": "build#toolchains",
+    "reference-app-docs-usersnippets": "refactoring#user-snippets",
+    "reference-app-docs-finalization": "overview#getting-started",
+    "reference-app-docs-releases-v023": "updates#windows-installation",
+    "reference-app-docs-coreextraction": "native-core#ownership",
+    "reference-app-docs-agents": "core-agents#connect",
+    "reference-app-docs-windowssecurity": "native-core#antivirus",
+    "reference-app-docs-coreinstallation": "core-installation#distribution",
+    "reference-app-docs-coremanager": "core-manager#agents",
+    "reference-app-docs-corequality": "core-quality#validation",
+    "reference-app-docs-analysisprogress": "analysis-progress#validation",
+    "reference-app-docs-largeprojects": "large-projects#storage",
+    "reference-app-docs-nativeautomation": "native-automation#connect",
+    "reference-app-docs-cyinstaller": "cyinstaller#contract"
+  }
+}

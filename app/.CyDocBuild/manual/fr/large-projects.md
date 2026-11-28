@@ -2,16 +2,17 @@
 id: large-projects
 title: Grands projets et texte paginé
 description: Données natives progressives, documents paginés pour les agents et transactions communes.
-section: Pour commencer
+section: Parcours du Core
 parent: native-core
-order: 266
-sourceRevision: 5
+order: 30
+sourceRevision: 6
+kind: guide
 ---
 
 ## Stockage et propriétaire {#storage}
 
 Le même Engine natif possède les tampons ordinaires et le nouveau profil paginé
-UTF-8. Un fichier ne peut pas être ouvert dans les deux profils. CyToolsCore garde
+UTF-8. Un fichier ne peut pas être ouvert dans les deux profils. CyMCPSDK garde
 les identités, tâches et permissions SDK/MCP ; aucun modèle documentaire Python
 n’est ajouté. Les contenus immuables privés de `.cycode/working-data` appartiennent
 aux documents et aperçus, pas aux fichiers temporaires des tâches SDK. Ils peuvent
@@ -192,30 +193,6 @@ rétention et fermeture/réouverture. Elles nécessitent un lancement natif expl
 contrôles sources/schémas et compilation des bibliothèques ne valident pas ces
 scénarios à l’exécution.
 
-## Reproduire et interpréter les preuves {#validation}
+## Interpréter la complétude {#validation}
 
-```text
-python app/scripts/verify_large_project_capacity.py --run-native --core . --executable <Core> --clangd <clangd> --clang-tidy <clang-tidy> --output <nouveau-dossier>
-```
-
-Le test Windows explicite utilise le vrai SDK/MCP, les commandes MSBuild évaluées,
-clangd et clang-tidy. Il crée uniquement des données sources, jamais un exécutable
-de test ou la GUI. psutil est facultatif ; sans lui la mesure mémoire est déclarée
-indisponible. Les cas couvrent un document UTF-8 de 96 Mio, une base réelle de
-70 Mio complétée d’espaces JSON valides, plus de 32 Mio de métadonnées historiques
-inconnues injectées comme données de test, et un renommage compilateur sur neuf
-fichiers dépassant 16 Mio avant/après. Les métadonnées injectées ne constituent
-jamais une preuve compilateur. Consultez le rapport pour les résultats effectifs.
-
-Linux/macOS et la présentation graphique sont reportés. Les Actions GitHub restent
-désactivées ; aucune installation, release ou publication n’est implicite.
-
-Les tests Windows de production passent : texte paginé de 96 Mio avec BOM/CRLF/
-Unicode, recherche littérale/regex non sauvegardée, refus lecture seule/conflits
-et Apply/Save/Undo ; inspection réelle d’un C++ paginé propre de 5 Mio ; inventaire
-et inspection d’une base de 70 Mio ; 35 Mio de métadonnées inconnues injectées avec
-refus de corruption/imbrication excessive ; et renommage réel sur neuf fichiers
-avec 20 Mio avant/après. La hausse de mémoire résidente du Core observée pour le
-texte de 96 Mio reste sous 1 Mio sans serveur de langage actif. Ce scénario ne
-mesure pas la mémoire globale d’un projet. Le rapport conserve chaque empreinte
-binaire et le périmètre exact de ses vérifications.
+Une vue paginée retourne un fragment ; l’enregistrement publie tout le document possédé. Une page de métadonnées n’est pas le parcours complet. Suivez `hasMore`/continuations et distinguez propre/erreur/inconnu. `CapacityExceeded` ne donne jamais un plan partiel de modification. Le stockage d’un gros fichier ne prouve ni surcouche LSP courante ni intégration graphique complète. Utilisez résultat réel, révision courante et contexte du service avant application.

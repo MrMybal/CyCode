@@ -2,10 +2,16 @@
 id: version-control
 title: Choose version control
 description: Use Git by default or map a project folder to another provider.
-section: Work in CyCode
+section: Host applications
 order: 220
-revision: 2
+revision: 3
+parent: host-workflows
 ---
+
+```callout
+{"type": "note", "title": "Application context", "body": "This guide describes the desktop host interface, not a window built into CyCodeCore. [Choose the host application](doc:host-workflows#choose) before following its menus and shortcuts."}
+```
+
 
 ## Project mappings {#providers}
 

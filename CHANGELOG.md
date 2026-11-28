@@ -1,8 +1,13 @@
 # Changelog
 
-## Unreleased
+## Core 0.1.9 — 2026-11-28
 
-- Core package 0.1.7 adopts CyInstaller. Independent distribution history:
+- Windows and Ubuntu 24.04 x64 production packages, autonomous managed portables,
+  Linux .run/.deb, and GitHub HTTPS/SHA-256 updates without publisher signing keys.
+- CyMCPSDK 0.7.5 discovery and the complete offline EN/FR CyDoc 0.2.0 manual.
+- Preserve the 0.2.3 native API contract and existing installed data paths.
+- Ed25519/root installations retain their trust and require separate manual migration.
+- Independent Core distribution history:
   [.cyinstaller/CHANGELOG.md](.cyinstaller/CHANGELOG.md).
 
 ## 0.2.2 — 2026-11-06

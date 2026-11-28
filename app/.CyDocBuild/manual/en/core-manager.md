@@ -1,14 +1,13 @@
 ---
 id: core-manager
 title: Core manager, agents and updates
-description: Install skills, manage client connections and update with signed CyInstaller releases.
-section: API and extensions
+description: Install skills, manage client connections and update with verified CyInstaller releases.
+section: Core workflows
 parent: core-installation
-order: 263
-revision: 6
+order: 20
+revision: 7
+kind: guide
 ---
-
-
 
 The current source replaces the old Win32 form with a standalone **CyUI Core**
 desktop host. Agents/skills, dependencies and updates have separate views.
@@ -49,16 +48,14 @@ resource chunks, cache, notifications and metadata-only metrics.
 
 ## Agents and skills {#agents}
 
-Open **CyCodeCore Manager** from the Start menu after installing Core 0.1.4 or
-later. It replaces CyCodeUpdater. Core's installer no longer asks for a project
+Open **CyCodeCore Manager** from the Windows Start menu. It replaces CyCodeUpdater. Core's installer no longer asks for a project
 and never writes an agent configuration or installs a personal skill by itself.
 
 1. Select one or more applications. Select **This project** or **My user account**.
 2. Select **Install the CyCode Core skill**, **Configure the local MCP connection**,
    or both. A personal skill alone needs no project. An MCP connection always
    binds a specific existing project; it does not grant access to every folder.
-3. Choose read-only access, or explicitly enable editing/build processes. VCS,
-   native plugins and settings writes remain separate. Native plugins stay off.
+3. Review **Local MCP profile**: Free permits registered operations; controlled profiles use their selected permissions. Native plugins stay off in these managed connections.
 4. Select **Preview changes**, review the target paths, then **Apply**. The manager
    retains other servers/settings and makes private backups before writing.
 5. Trust/reload the connection in the selected client. File configuration is not
@@ -104,15 +101,9 @@ private client settings. They are not part of the source or release package.
 See the [installation, migration and update guide](cyinstaller.md#updates).
 The generation updater is historical (0.1.6).
 
-## Verification and limits {#validation}
+## Confirm a client connection {#validation}
 
-The CyUI desktop host currently targets Windows/Direct3D 11 and uses CyUI keyboard
-navigation, theme roles and DPI-scaled dimensions. Current Windows production
-compilation and process-free SDK/file tests are
-separate from acceptance in each agent application. Claude/Cursor/Copilot/Gemini
-live connections and Linux/macOS management windows are not claimed as tested.
-Visual/runtime acceptance of the new UI is pending. Core's earlier native
-runtime/desktop validation retains its original provenance.
+Preview/apply writes configuration; it does not prove the client loaded it. Reload the selected client and check its executable, project and active access profile. Perform a real read. A missing external tool remains a missing capability, not an empty result. Manager is a Windows companion; the native Linux CLI/MCP and CyInstaller launcher are separate entry points.
 
 ## Client references {#references}
 

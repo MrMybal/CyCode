@@ -4,7 +4,7 @@ title: Développer un plugin natif
 description: Utilisez les points d’entrée C publics et les contributions JSON UTF-8.
 section: Travailler dans CyCode
 order: 280
-parent: plugins
+parent: api-links
 sourceRevision: 6
 ---
 

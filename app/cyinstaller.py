@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 import time
 
-from core_installation import installation_root, management_lock
+from core_installation import installation_root, management_lock, portable_paths
 from scripts.install_core_agents import ordinary, bounded
 
 APP_ID = 'mrmybal.cycodecore'
@@ -41,10 +41,16 @@ class Installer:
         if not all(p.is_file() for p in required):
             return None
         data = json.loads(bounded(required[2]))
+        portable = portable_paths(self.root)
         if (data.get('app_id') != APP_ID or data.get('scope') not in ('user', 'machine')
-                or ordinary(data.get('install_dir', '')).resolve() != self.root):
+                or (not portable and (data.get('portable') or ordinary(data.get('install_dir', '')).resolve() != self.root))):
             raise InstallerError('CyInstaller registration does not match this installation; repair with Setup.')
         return data
+
+    def target(self, metadata):
+        if metadata.get('portable'):
+            return ['--portable-dir', str(self.root)]
+        return ['--app', APP_ID, '--scope', metadata['scope']]
 
     def run(self, args, *, codes=(0,), cancelled=lambda: False, timeout=120, progress=None):
         """Bound both output and time, keep the final result and engine error code."""
@@ -83,23 +89,24 @@ class Installer:
     def registered(self, *, cancelled=lambda: False):
         metadata = self.metadata()
         if metadata is None: return None
-        info = self.run(['info', '--app', APP_ID, '--scope', metadata['scope']], cancelled=cancelled)
+        info = self.run(['info', *self.target(metadata)], cancelled=cancelled)
         receipt = info.get('app', {})
         if (receipt.get('app_id') != APP_ID or receipt.get('version') != metadata.get('version')
-                or ordinary(receipt.get('install_dir', '')).resolve() != self.root):
+                or ordinary(receipt.get('install_dir', '')).resolve() != self.root
+                or bool(receipt.get('portable')) != bool(metadata.get('portable'))):
             raise InstallerError('CyInstaller receipt is missing or inconsistent; repair with Setup.')
         return metadata
 
     def setup_required(self):
         return {'status': 'setup_required', 'managed': False, 'release': None, 'page': SETUP_PAGE,
-                'message': 'Install the signed CyInstaller offline Setup in a new empty folder. '
+                'message': 'Install the CyInstaller offline Setup from the publisher in a new empty folder. '
                            'Existing Core installations and their data are kept.'}
 
     def check(self, *, automatic=False, cancelled=lambda: False, progress=None):
         with management_lock(self.state / 'cyinstaller'):
             metadata = self.registered(cancelled=cancelled)
             if metadata is None: return self.setup_required()
-            result = self.run(['check', '--app', APP_ID, '--scope', metadata['scope'],
+            result = self.run(['check', *self.target(metadata),
                                *(['--auto'] if automatic else [])], codes=(0, 100, 102),
                               cancelled=cancelled, progress=progress)
         release = None
@@ -113,7 +120,7 @@ class Installer:
         with management_lock(self.state / 'cyinstaller'):
             metadata = self.registered()
             if metadata is None: return self.setup_required()
-            result = self.run([operation, '--app', APP_ID, '--scope', metadata['scope']], codes=(0, 103))
+            result = self.run([operation, *self.target(metadata)], codes=(0, 103))
             if result['code'] == 103:
                 if defer_launch:
                     result['handoff'] = self.window_request(['startup'], metadata, owner_pid=owner_pid, language=language)
@@ -126,7 +133,7 @@ class Installer:
         if type(owner_pid) is not int or owner_pid <= 0 or language not in ('en', 'fr'):
             raise ValueError('Expected the actual calling application PID and a supported language')
         return {'status': 'handoff_prepared', 'managed': True, 'cwd': str(self.engine),
-                'argv': [str(self.ui), *command, '--app', APP_ID, '--scope', metadata['scope'],
+                'argv': [str(self.ui), *command, *self.target(metadata),
                          '--lang', language, '--wait-pid', str(owner_pid), '--relaunch']}
 
     def launch(self, command, metadata, *, owner_pid, language):

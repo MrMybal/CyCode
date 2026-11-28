@@ -1,13 +1,13 @@
 ---
 id: core-quality
-title: Core quality and validation
-description: Atomic publication, compiler inspections, guarded C++ transformations and real measurements.
-section: Start here
+title: C++ inspections and guarded actions
+description: Use real compiler diagnostics and review native edit plans.
+section: Core workflows
 parent: native-core
-order: 264
-revision: 3
+order: 40
+revision: 4
+kind: guide
 ---
-
 
 ## Shared atomic publication {#atomic}
 
@@ -43,11 +43,10 @@ saved translation unit with exactly one entry in an actual workspace
 `compile_commands.json`. Read the current document first:
 
 ```json
-{"parameters":{"path":"Source/Example.cpp","expectedRevision":7,"compilationDatabase":"build/compile_commands.json","profile":"recommended","timeoutSeconds":180}}
+{"path":"Source/Example.cpp","expectedRevision":7,"compilationDatabase":"build/compile_commands.json","profile":"recommended","timeoutSeconds":180}
 ```
 
-The official CyToolsCore runtime owns jobs and permissions. `process.execute` is
-required; no workspace write permission is needed. A missing tool reports
+The official CyMCPSDK runtime owns jobs and permissions. controlled profiles require `process.execute`; no workspace write permission is needed. A missing tool reports
 BackendUnavailable. `recommended` enables Clang Static Analyzer, bugprone,
 performance and portability checks. `security`, `modernize`, `performance` and
 `portability` are also available. No guessed compiler flags, `-fix`, arbitrary
@@ -68,11 +67,7 @@ iterate an explicit scope without claiming whole-project completeness.
 Existing code-action listing/preparation now supports clangd's ExtractFunction,
 ExtractVariable, InlineVariable, ExpandMacro, ExpandDeducedType, DefineInline,
 DefineOutline, RemoveUsingNamespace, ScopifyEnum and SwapIfBranches when the server
-actually offers them. These are a fixed allowlist, not arbitrary command execution. On the tested clangd 18.1.8,
-InlineVariable is absent and SwapIfBranches is hidden, so neither was offered.
-The dedicated acceptance runner requires eight actually offered transformations
-to pass preview/Apply/Undo, including two-file inline/outline moves and deduced
-type replacement. An allowlisted name alone never establishes implementation.
+actually offers them. These are a fixed allowlist, not arbitrary command execution. Availability depends on the installed clangd, source context and selection. An allowlisted name does not by itself mean the backend offers it.
 
 The server computes an edit; its `workspace/applyEdit` is always refused. One
 captured edit is validated by the existing native preview/Apply/Undo transaction.
@@ -81,53 +76,17 @@ No source is saved automatically. Unsupported file operations remain refused.
 An interrupted command preview requires restarting the language backend before
 another command preview, preventing an uncorrelated late edit from being reused.
 
-## Repeatable measurements {#benchmarks}
+## Read performance observations {#benchmarks}
 
-The explicit `app/scripts/benchmark_inspections.py --run-native` runner accepts
-an existing Core executable, workspace compilation database, selected source files,
-clang-tidy, and optionally a JetBrains `jb` command and solution. It records raw
-samples, median/p95, source/context hashes, actual findings and observed process-tree
-working-set sums. psutil memory sampling is optional and declared unavailable when
-absent. It samples every 50 ms, may miss brief peaks and can count shared pages more
-than once. Existing output directories are preserved.
+Use returned per-operation timings and result counts in their actual context. A warm text index, a compiler request and a full project traversal measure different work. Compare the same project, configuration, scope and lifecycle before interpreting a time or memory difference. No general Rider/CLion equivalence follows from a quick response.
 
-A Windows comparison used the actual two-unit project and InspectCode 2025.1.5,
-matching the installed Rider version. Core's median was approximately 0.10 seconds
-for two inspection requests; InspectCode's approximately 5.47 seconds for a fresh
-solution-inspection process. Both identified the intentionally uninitialised value.
-These are different check suites and process lifecycles on a tiny corpus; they do
-not establish faster IDE navigation, equal diagnostic coverage or lower overall
-memory. OS caches were not flushed and only three samples per engine were taken.
+## Check a diagnostic result {#validation}
 
-## Reproduce validation {#validation}
-
-Use the existing private Python/CyToolsCore/MCP runtime and accepted production
-Core. Every runner requires explicit native execution; ordinary source checks do
-not start it. Output must be a new owned directory outside the measured sources.
-
-```text
-python app/scripts/verify_core_quality.py --run-native --core . --executable <Core.exe> --clangd <clangd> --clang-tidy <clang-tidy> --output <new-results>
-python app/scripts/verify_core_debugger.py --run-native --core . --executable <Core.exe> --adapter <codelldb> --output <new-results>
-python app/scripts/verify_core_unreal.py --run-native --core . --executable <Core.exe> --clangd <clangd> --workspace <existing-UE> --database <actual-UBT-database> --output <new-results>
-python app/scripts/verify_inspection_cancellation.py --run-native --core . --executable <Core.exe> --clang-tidy <clang-tidy> --output <new-results>
-python app/scripts/benchmark_inspections.py --run-native --core . --executable <Core.exe> --workspace <project> --database <relative-compile_commands.json> --source <unit.cpp> --clang-tidy <clang-tidy> --output <new-results>
-```
-
-Windows evidence includes real SDK discovery, two MSBuild commands, Debug/Release
-context changes, definitions/references, three-file rename, variable/function/macro
-previews with Apply/Undo, live-header invalidation, an actual Clang Static Analyzer
-finding, revision rejection, repeated saves, read-only refusal and disk-conflict
-preservation. Real CodeLLDB stopped the production Core at entry, exposed its stack,
-memory and disassembly, refused a stale stop and drained normally after continue.
-No generated test executable or graphical IDE is launched by these checks.
-
-The Unreal regression uses the existing real UBT database, inventories the scope,
-continues a small batch and exercises DateTime/HTTP rename/Apply/Undo without saving
-engine sources. Exact counts and timings belong to the recorded benchmark evidence.
+Read the native status, error, selected configuration and actual diagnostics. A stale result needs current source/context before another inspection or edit. An operation finishing is distinct from a successful external process. Preserve UTF-8 byte columns from compiler reports; editor/LSP positions use their documented coordinates.
 
 ## Use the IDE view {#ide}
 
-In **View → Analysis and inspections → C++ inspections**, select a saved C++ source,
+In CyCodeIDE, **View → Analysis and inspections → C++ inspections**, select a saved C++ source,
 its real compilation database and one of the five native profiles. The configured
 database can be copied from the existing project build configuration. An empty
 tool field uses Core discovery; missing tools are reported. Run and cancel the
@@ -135,14 +94,8 @@ inspection explicitly. Results show stale/truncated state, diagnostics and nativ
 output. Locations use one-based UTF-8 byte columns; they are not zero-based LSP
 UTF-16 positions. Inspection does not apply fixes or save the source.
 
-Production compilation with offline help passed on Windows; desktop interaction acceptance is still pending.
 
-## Remaining scope {#limits}
 
-Current runs validate Windows x64. POSIX implementation remains in place; new
-Linux/macOS execution, graphical acceptance, exhaustive Unreal semantic coverage,
-Blueprint/asset refactoring, remote debugging, full data-flow coverage and complete
-Rider/CLion feature parity are not established. Operation registration, a compiler
-success or a quick benchmark is not proof of these capabilities. The installed
-0.1.1 preview is separate from this development source; these changes need their
-own accepted package before updating other clients. GitHub Actions remains paused.
+## Limits {#limits}
+
+The available action depends on the configured compiler/tool version and source selection. Native guards, supported file-operation types and per-operation bounds still apply. A host panel is separate from Core service availability. Do not infer unrestricted Blueprint refactors, remote debugging or whole-IDE parity from one offered compiler action.

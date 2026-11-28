@@ -2,10 +2,16 @@
 id: editing
 title: Modifier et enregistrer les fichiers
 description: Gérez les onglets, les brouillons et les modifications externes.
-section: Travailler dans CyCode
+section: Applications hôtes
 order: 40
-sourceRevision: 3
+sourceRevision: 4
+parent: host-workflows
 ---
+
+```callout
+{"type": "note", "title": "Contexte applicatif", "body": "Ce guide décrit l’interface de l’application hôte, pas une fenêtre intégrée à CyCodeCore. [Choisissez l’application hôte](doc:host-workflows#choose) avant de suivre ses menus et raccourcis."}
+```
+
 
 ## Documents et brouillons {#documents}
 

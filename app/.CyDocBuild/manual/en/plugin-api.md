@@ -4,7 +4,7 @@ title: Develop a native plugin
 description: Use public C entry points and UTF-8 JSON contributions.
 section: Work in CyCode
 order: 280
-parent: plugins
+parent: api-links
 revision: 6
 ---
 

@@ -97,7 +97,20 @@ try {
   await input(`#/fr/${api.id}`); assert.equal(root.querySelectorAll('.translation-warning').length, 0);
   assert.equal(root.querySelector('article').lang, 'fr');
   await input('#/en/tour/interface'); assert.equal(document.documentElement.lang, 'en');
-  await input('#/fr/getting-started'); assert.match(root.querySelector('h1').textContent, /Ouvrir son premier projet/);
+  await input('#/fr/getting-started'); assert.match(root.querySelector('h1').textContent, /Rechercher dans un premier projet/);
+  for (const locale of ['en','fr']) {
+    await input(`#/${locale}/quickstart/first-work`);
+    assert.ok(root.querySelector('.page-breadcrumb a[href$="/overview"]'));
+    assert.ok(root.querySelector('.page-pagination a[href$="/core-agents/connect"]'));
+    assert.ok(root.querySelectorAll('.step-result').length >= 3);
+    await input(`#/${locale}/host-workflows/choose`);
+    assert.ok(root.querySelector('article').textContent.includes('CyCodeReader'));
+    await input(`#/${locale}/troubleshooting/compiler`);
+    assert.equal(root.querySelector('#compiler').tabIndex,-1);
+    assert.ok(root.querySelector('article').textContent.includes('language_status'));
+    await input(`#/${locale}/overview`);
+    assert.equal(root.querySelector('.pagination-next')?.getAttribute('href'),`#/${locale}/core-installation/distribution`);
+  }
 
   for (const locale of ['en','fr']) {
     for (const page of ['refactoring','plugin-api']) {

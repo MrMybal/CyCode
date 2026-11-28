@@ -2,10 +2,16 @@
 id: version-control
 title: Choisir le contrôle de versions
 description: Utilisez Git par défaut ou associez un dossier à un autre fournisseur.
-section: Travailler dans CyCode
+section: Applications hôtes
 order: 220
-sourceRevision: 2
+sourceRevision: 3
+parent: host-workflows
 ---
+
+```callout
+{"type": "note", "title": "Contexte applicatif", "body": "Ce guide décrit l’interface de l’application hôte, pas une fenêtre intégrée à CyCodeCore. [Choisissez l’application hôte](doc:host-workflows#choose) avant de suivre ses menus et raccourcis."}
+```
+
 
 ## Associations des projets {#providers}
 

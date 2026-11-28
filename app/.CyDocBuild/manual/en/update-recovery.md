@@ -2,11 +2,16 @@
 id: update-recovery
 title: Recover an interrupted update
 description: Follow the retained recovery instructions for a portable installation.
-section: Work in CyCode
-parent: updates
+section: Host applications
+parent: host-workflows
 order: 317
-revision: 1
+revision: 2
 ---
+
+```callout
+{"type": "note", "title": "Application context", "body": "This guide describes the desktop host interface, not a window built into CyCodeCore. [Choose the host application](doc:host-workflows#choose) before following its menus and shortcuts."}
+```
+
 
 ## Locate recovery {#recover}
 

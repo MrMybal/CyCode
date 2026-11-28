@@ -2,11 +2,16 @@
 id: update-recovery
 title: Récupérer une mise à jour interrompue
 description: Suivez les instructions conservées pour une installation portable.
-section: Travailler dans CyCode
-parent: updates
+section: Applications hôtes
+parent: host-workflows
 order: 317
-sourceRevision: 1
+sourceRevision: 2
 ---
+
+```callout
+{"type": "note", "title": "Contexte applicatif", "body": "Ce guide décrit l’interface de l’application hôte, pas une fenêtre intégrée à CyCodeCore. [Choisissez l’application hôte](doc:host-workflows#choose) avant de suivre ses menus et raccourcis."}
+```
+
 
 ## Trouver la récupération {#recover}
 

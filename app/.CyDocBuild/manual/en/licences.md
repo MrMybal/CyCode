@@ -3,7 +3,7 @@ id: licences
 title: Licences
 description: Read the application and bundled-library licence notices.
 section: Start here
-order: 310
+order: 60
 parent: overview
 revision: 2
 ---

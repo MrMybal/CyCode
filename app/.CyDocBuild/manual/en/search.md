@@ -2,10 +2,16 @@
 id: search
 title: Find text and files
 description: Use document search, project search and Search Everywhere.
-section: Work in CyCode
+section: Host applications
 order: 80
-revision: 3
+revision: 4
+parent: host-workflows
 ---
+
+```callout
+{"type": "note", "title": "Application context", "body": "This guide describes the desktop host interface, not a window built into CyCodeCore. [Choose the host application](doc:host-workflows#choose) before following its menus and shortcuts."}
+```
+
 
 ## Choose the search scope {#find}
 

@@ -118,7 +118,7 @@
       "kind": "developer-reference",
       "target": "core-installation#distribution",
       "legacyId": "reference-app-docs-coreinstallation",
-      "sourceSha256": "0654a0f99f0273527feed4ebc376c051fbb99025e7488376323eb0cc82413d74"
+      "sourceSha256": "1ac76b2c8b3ff3f67b311bb81833671cbaef509a8b170fbe6b879bdfb0f32c46"
     },
     {
       "source": "Docs/CoreManager.md",
@@ -699,7 +699,7 @@
       "kind": "user-workflow",
       "target": "cyinstaller#contract",
       "legacyId": "reference-app-docs-cyinstaller",
-      "sourceSha256": "87fc1838ff974cc569e269a6485801b4be765a1e5087a71d3e0891a4c85dd885"
+      "sourceSha256": "3101f51d83af1b009ee50d5f471ca06a9421e765e80bcae2e228fc65dcfe05e1"
     }
   ]
 }

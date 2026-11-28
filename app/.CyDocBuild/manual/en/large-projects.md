@@ -2,17 +2,17 @@
 id: large-projects
 title: Large projects and paged text
 description: Native streaming data, paged agent documents and coherent disk-backed transactions.
-section: Start here
+section: Core workflows
 parent: native-core
-order: 266
-revision: 5
+order: 30
+revision: 6
+kind: guide
 ---
-
 
 ## Storage and ownership {#storage}
 
 The project Engine owns both ordinary live buffers and the new paged UTF-8
-storage profile. A path cannot be open in both profiles. CyToolsCore still owns
+storage profile. A path cannot be open in both profiles. CyMCPSDK still owns
 SDK/MCP identities, jobs and permissions; no Python document model is introduced.
 Private immutable payloads are kept under `.cycode/working-data` and leased by
 live documents and change plans. They are not task artifacts or project saves.
@@ -189,31 +189,6 @@ disk conflicts, preview eviction, retention and close/reopen are added to the
 existing native suite. They require an explicit native test run; source/schema
 checks and a production library build do not prove these runtime scenarios.
 
-## Reproduce and interpret evidence {#validation}
+## Interpret completeness {#validation}
 
-```text
-python app/scripts/verify_large_project_capacity.py --run-native --core . --executable <Core> --clangd <clangd> --clang-tidy <clang-tidy> --output <new-directory>
-```
-
-The explicit Windows production runner uses the official MCP client/runtime,
-real MSBuild compiler commands and clangd/clang-tidy. It creates source data,
-never a native fixture executable or GUI. psutil is optional; without it memory
-sampling is reported unavailable. The fixtures cover a 96 MiB UTF-8 document,
-70 MiB real-command database padded with legal JSON whitespace, more than 32 MiB
-of seeded unknown historical metadata, and a real nine-file compiler rename with
-more than 16 MiB of before/after text. Seeded cache rows are storage data, never
-compiler-proof evidence. Inspect the retained report for actual outcomes.
-
-Linux/macOS and graphical integration are deferred. GitHub Actions stays paused.
-No automatic installation, release or push follows these local changes.
-
-The Windows production checks passed: 96 MiB paged text with BOM/CRLF/Unicode,
-unsaved literal/regex search, read-only/conflict refusal and Apply/Save/Undo;
-5 MiB clean paged C++ inspected by the real clang-tidy; 70 MiB real-command
-JSON inventory/inspection; 35 MiB seeded unknown progress metadata with corruption
-and nesting refusal; and a real nine-file rename with 20 MiB of before/after text.
-The Core's sampled RSS increase for the 96 MiB text case was under 1 MiB, without
-a language server running. This is a scoped fixture, not whole-project memory.
-The retained evidence identifies each binary and its exact validation scope.
-
-[Detailed Windows evidence](Benchmarks/core-capacity-20261111.json).
+A paged view returns a fragment; saving publishes the complete owned document. A returned metadata page is not the complete traversal. Follow `hasMore`/continuations and keep clean/error/unknown states explicit. `CapacityExceeded` never grants a partial edit plan. A large-file storage result does not establish a live LSP overlay or complete graphical integration. Use the actual result, current revision and backend context before applying changes.

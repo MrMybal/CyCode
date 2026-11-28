@@ -2,10 +2,16 @@
 id: languages
 title: Highlighting and language services
 description: Separate syntax modes from completion, diagnostics and refactoring.
-section: Work in CyCode
+section: Host applications
 order: 110
-revision: 3
+revision: 4
+parent: host-workflows
 ---
+
+```callout
+{"type": "note", "title": "Application context", "body": "This guide describes the desktop host interface, not a window built into CyCodeCore. [Choose the host application](doc:host-workflows#choose) before following its menus and shortcuts."}
+```
+
 
 ## Syntax modes {#syntax}
 

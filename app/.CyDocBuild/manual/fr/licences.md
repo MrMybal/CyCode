@@ -3,7 +3,7 @@ id: licences
 title: Licences
 description: Consultez les licences de l’application et de ses bibliothèques.
 section: Bien démarrer
-order: 310
+order: 60
 parent: overview
 sourceRevision: 2
 ---

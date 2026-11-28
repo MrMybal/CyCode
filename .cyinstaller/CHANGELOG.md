@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.9] - 2026-11-28
+<!-- cyinstaller: severity=recommended -->
+
+- Publish current native Core and CyMCPSDK 0.7.5 on Windows and Ubuntu 24.04 x64.
+- Use explicit GitHub HTTPS/SHA-256 verification, without a publisher signing key.
+- Add autonomous managed portables, Linux .run and local .deb installers.
+- Keep portable settings, dependencies and updater state within each movable copy.
+- Update the complete offline English/French manual to CyDoc 0.2.0.
+- Existing Ed25519/root installations require a separate manual migration; trust is never downgraded by an update.
+
 ## [0.1.8] - 2026-11-27
 <!-- cyinstaller: severity=recommended -->
 

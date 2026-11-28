@@ -23,10 +23,10 @@ commit in `cydoc.lock.json`, `npm ci`, build, `npm pack`, then install that arch
 under this workspace with `npm ci` and the committed dependency lock. CyDoc is
 not installed from an npm-registry package.
 Initial preparation needs repository/npm access; an installed cache works offline.
-The lock pins `6ddf9a582defb2f11fbb3f992afef6f98dcadc93`. No upstream checkout is edited.
-The integration/API/authoring guides were also compared with upstream revision
-`e038c474577e1f305df3eba421f2b9c03b0f1d8d`: the reader, compiler and native route
-helper are unchanged, so this migration retains its reproducible runtime pin.
+The lock pins **CyDoc 0.2.0**, commit `9837f815cdaa67e3206f68e15d04f4700f040dbf`.
+The local package is built from that exact Git revision; no upstream checkout is edited.
+The displayed application version remains the native contract version from
+`app/CyTool.json`, independently of the reader/package versions.
 
 `cydoc.config.json` selects the image and gallery modules only. The gallery uses
 image children. Static flow diagrams compile to SVG without graph or Three.js.
@@ -71,12 +71,10 @@ builds need no documentation toolchain. `CYCODE_BUILD_DOCUMENTATION=OFF` is an
 explicit development opt-out; `BUILD_TESTING` stays OFF for ordinary builds.
 The scripts under `app/scripts/` retain compatibility entry points only.
 
-The documentation GitHub workflow builds and verifies this same export before
-updating the generated `cycode-docs` branch of the existing CyCodeReader repository.
-Its shared Pages composer must understand the `Documentation.html`/`DocData`
-format. Do not include local data or the private workspace in that publication.
-Public URLs remain compatible through `index.html`. This local update is not a
-request to push or deploy.
+GitHub Actions is paused by the owner. Do not launch, enable or add automated
+workflows. This task generates a local export only. Publishing the complete reader
+or updating shared Pages requires separate authorization; Markdown is not a
+replacement for the HTML reader. Preserve the old `index.html` route redirect.
 
 Component checks use Happy DOM from the pinned generator's build dependencies,
 disable resource/script loading and make no network requests. They exercise
@@ -84,3 +82,37 @@ routes, language/search, hierarchy, six themes, media and reading positions.
 They do not establish real-browser layout, file-origin policies, touch/DPI or
 native F1 behaviour. Record those checks and platform limits under `internal/`,
 never in the human manual.
+
+
+## CyDoc 0.2.0 content and address contract
+
+The overview/quickstart now describe the headless Core rather than the historical
+IDE. Host interface guides retain their addresses under `host-workflows`.
+`troubleshooting` is a new symptom → check → remedy path. Introductory pages use
+`previous`/`next`; parent/breadcrumbs remain independent. Static diagrams include
+text alternatives and in-window enlargement without enabling graph/Three.js.
+
+`route-contract.json` freezes all 341 pre-upgrade page IDs, heading anchors, named
+media and 126 aliases. The verifier checks them in both languages, plus paired
+parent/previous/next targets. Generated code-line addresses follow CyDoc's code
+compiler; authored section/media IDs remain the maintained public contract.
+The manifest name is retained to preserve the reader's existing personal-data
+namespace. Article titles, descriptions and the component illustration identify
+CyCodeCore and explain the distinct host applications.
+
+`assistant.md` is appended only to the generated `DocAI.md`. It is never a public
+navigation or search page. Maintenance/audit histories remain in developer notes
+and private working records, not the human reader. `coverage.json` still maps all
+100 developer source guides to their meaningful public task/reference anchor.
+
+Optional real-browser checks run a dedicated **headless** Chrome/Chromium process
+with a fresh profile, local file URLs and network access blocked. They do not use
+the desktop or launch Core/Manager/native tests:
+
+```text
+node app/.CyDocBuild/verify_browser.mjs --browser <Chrome-or-Chromium-executable>
+```
+
+The report/screenshots stay under `.cache/`; do not ship them. Source/DOM checks
+remain separate from headless browser evidence, and neither establishes native
+F1 handlers, physical touch/DPI or every target platform's browser policy.

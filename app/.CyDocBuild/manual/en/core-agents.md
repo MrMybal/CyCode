@@ -1,296 +1,134 @@
 ---
 id: core-agents
-title: Use Core from AI agents
-description: Persistent Core, complete MCP contracts and guarded code changes.
-section: API and extensions
-parent: mcp
-order: 261
-revision: 9
+title: Connect and use an AI client
+description: Configure a project, choose access and understand indexed/semantic results.
+section: Core workflows
+parent: overview
+order: 15
+revision: 10
+kind: guide
+previous: quickstart#first-work
+next: native-automation#connect
 ---
 
+## Connect a client {#connect}
 
+The client supplies its assistant; Core supplies native tools. Core has no chat or
+model provider. A **skill** gives the client guidance; an **MCP connection** starts
+or attaches to real tools. Installing one does not prove the other is active.
 
-## Connect {#connect}
+On Windows, use [Manager → Agents and skills](doc:core-manager#agents): select a
+supported client, scope and existing project, review the access profile, preview
+changes and apply. Reload the client and inspect its loaded MCP connection.
+The project directory defines the workspace; it is not access to every disk folder.
 
-Install the standalone distribution and agent skill through [Core installation](core-installation#distribution).
+### Native configuration {#configuration}
 
-CyCode Core 0.1.6 exposes all 257 canonical operations through its native
-CyMCPSDK registry. Default compact discovery has five tools: search for a capability
-with `cy_tools_search`, load one schema with `cy_tools_describe`, then invoke its
-canonical name with `cy_tools_call`. `direct-full` exposes canonical tools directly.
-Legacy `code`/`full` retain `op_<id>` and job controls for existing clients.
+A client that supports local stdio MCP can start the installed native executable:
 
 ```text
-cycode_cli --sdk --workspace <project-directory> --connection-state <private-state> --disable-plugins mcp
+cycode_cli --sdk --workspace "<existing-project>" --connection-state "<private-state-root>" --disable-plugins mcp
 ```
 
-No Python MCP server is required. The host fixes the project and permissions;
-Free is the default in current sources. Controlled profiles retain separate
-document/VCS/process/plugin/settings permissions and installed external backends govern availability. The index supports
-project lookup without clangd; compiler navigation needs a real language server
-and compilation context. Native readiness is not exhaustive semantic coverage.
+Use the actual executable path and a private writable state root. Native MCP needs
+no Python server. Linux can register a Codex project with
+`python3 -B app/scripts/install_core_agents.py --home <Core-directory> --workspace
+<project> --skill-home <client-skills> --enable`; use the installed helper, not a
+second copy of the editor model. Manager's reviewed multi-client profiles remain
+Windows-only. Keep client trust policies and pre-existing configurations.
 
-Attach with `--native-descriptor FILE` to reuse an existing Engine and its unsaved
-buffers, or use `--bridge-config FILE --access read|edit mcp` for its private shared
-HTTP service. Never publish descriptor tokens. See the current native automation
-guide for options and the complete canonical contract resources.
+**Free** is the default local profile and allows registered operations without a
+token or another SDK confirmation. **Local controlled**, **Token only** and
+**Protected** remain selectable. Explicit stored choices survive updates. Review
+[access profiles](doc:native-automation#access-profiles) before granting a connection.
 
-### Client configuration {#configuration}
+## Find an operation {#methods}
 
-For clients supporting a `mcpServers` stdio configuration, replace the absolute
-path placeholders in this read-only example. Other clients may use a different
-outer configuration format; keep the same executable and argv.
+Compact mode announces five gateway tools, not hundreds of full descriptions:
 
-```json
-{
-  "mcpServers": {
-    "cycode": {
-      "command": "<trusted-cycode_cli>",
-      "args": [
-        "--sdk",
-        "--workspace",
-        "<project-directory>",
-        "--connection-state",
-        "<private-state>",
-        "--disable-plugins",
-        "mcp"
-      ],
-      "env": {
-        "CYCODE_PERMISSIONS": ""
-      }
-    }
-  }
-}
-```
-
-For several agents sharing one native document context and one SDK scheduler,
-start the service once from the trusted host:
-
-```sh
-python -B -X utf8 app/tool.py --core-workspace <project-directory> --core-executable <trusted-cycode_cli> --disable-native-plugins --core-service --service-descriptor <private-sdk-descriptor> --data-dir <private-job-directory>
-```
-
-Each client then runs the private interpreter with `app/tool.py --bridge-config
-<private-sdk-descriptor> --access read mcp`. An authorised editing client chooses
-`--access edit`. The SDK owns both identities; neither receives the other's
-private jobs. Stop the owning service with Ctrl+C for a normal shutdown.
-
-## Discover operations {#methods}
-
-Read `cy_describe`, `cy_list_operations`, `cy_describe_operation` and `cy_can_run`
-before assuming availability or permissions. The generated `app/MCPMethods.json`
-contains every MCP name, native method, full input/output schema, permission,
-exclusive group and progress/cancellation flag from the executable contract.
-Regenerate it with `python app/scripts/generate_mcp_reference.py`; verify without
-writing with `--check`. The bilingual HTML API reference contains the same 257
-operation contracts, grouped by domain. It is not a listing of internal C++
-functions and does not expose trusted native shutdown/cancellation controls.
-
-| Need | Operations to discover |
+| Tool | Purpose |
 | --- | --- |
-| Context and preparation | `service_status`, `analysis_status`, `analysis_prepare`, `language_status` |
-| Files and text | `index_symbols`, `index_outline`, `index_read`, `search_text`, `index_prepare`, `index_status`, `workspace_files`, `workspace_refresh`, `workspace_include`, `documents_*`, `sources_*` |
-| Code intelligence | `language_definition`, `language_declaration`, `language_type_definition`, `language_references`, `language_symbols`, `language_document_symbols`, `language_complete`, `language_hover`, hierarchy and diagnostic operations |
-| Changes | `language_rename`, formatting/code-action operations, `changes_preview`, `changes_apply`, `changes_undo` |
-| Builds and execution | `toolchains_*`, `build_*`, `msbuild_*`, `unreal_*`, `project_*`, `tests_*`, `terminal_*`, `debug_*` |
-| Extensions and VCS | `plugins_*`, `packages_*`, `vcs_providers`, `vcs_context`, `vcs_provider_action`, typed Git operations |
-| Recovery and events | `recovery_*`, `events_read`, `snippets_*` |
+| `cy_tools_search` | Find an operation by its task/name. |
+| `cy_tools_describe` | Obtain the selected operation's schema. |
+| `cy_tools_call` | Invoke its canonical name with validated arguments. |
+| `cy_resources_read` | Read a returned resource or chunk. |
+| `cy_resources_grep` | Search registered resource snapshots, not workspace files. |
 
-These are discovery groups, not wildcard MCP calls. Use exact names and schemas
-from the catalogue, including prerequisites and confirmation fields.
+All 257 canonical operations remain discoverable. The selected backend, project
+and profile determine whether a call can execute. Full/legacy catalogue modes
+remain compatibility choices; [native automation](doc:native-automation#operations)
+explains their different envelopes. The [public reference](doc:api-links#contract)
+contains complete parameters, results and related operations.
 
 ## Search with the project index {#index}
 
-Core keeps a persistent project index (in the project's git-ignored `.cycode/index`, or in
-`CYCODE_INDEX_DIR`, which the agent host sets to its own state folder). Use it before
-reading files one by one:
-
-- `index_symbols` finds classes, functions, methods, fields, enums, macros and
-  console variables by name, with Rider-style ranking (`FPBDJS` finds
-  `FPBDJointSolver`) and `Scope::Name` queries. An empty query with `paths` lists
-  the types and functions of a folder.
-- `index_outline` summarizes one file: nested declarations with line ranges,
-  counts per kind and its includes.
-- `search_text` finds text through the index, with the enclosing function or type
-  for every match, `paths`/`extensions` filters, `output:"files"` summaries and
-  `nextCursor` pages; `context` adds the surrounding lines. Check `engine` and
-  `coverage` in the result.
-- `index_read` returns numbered lines and the functions or types they cross:
-  one range, up to 20 `ranges`, or the whole body of a `symbol` in one call.
-  `search_text` also takes up to 10 `queries`. Grouping saves round trips.
-
-The first use on a large project builds the index; `index_prepare` reports that
-cost in `lastBuild`, later sessions reload it in seconds and changes are applied
-incrementally. These are lexical results: confirm exact definitions and
-references with `language_*` operations when it matters.
-
-## Run jobs {#jobs}
-
-An MCP domain call wraps its native parameters in `parameters`. Submission returns
-a `jobId`. Poll `cy_get_job({"jobId":"<issued-job-id>"})` until Completed, Failed
-or Cancelled; read the domain result from `outputs` only after Completed. Read
-`error.code` and `error.technicalDetails` after Failed. For process operations,
-also inspect `exitCode`, `timedOut`, `truncated` and any operation-specific result.
+Use `search_text` with `engine: index` for project text search. The Core owns the
+persistent index; this is distinct from an SDK-wide directory scan. For example,
+the argument object passed to `cy_tools_call` is:
 
 ```json
-{"tool":"op_analysis_prepare","arguments":{"parameters":{"paths":["Source/Game.cpp","Source/Game.h"]}}}
+{"name":"search_text","arguments":{"query":"answer","engine":"index","waitMs":20000}}
 ```
 
-The paths above illustrate a request shape: select existing project paths first.
-Never invent a revision, document identity, backend epoch, preview identifier,
-continuation cursor, confirmation identifier or job identifier.
+Check index state and errors, then use `index_read` or document operations for the
+needed content. `workspace_files` is paginated: keep the issued generation/revision
+and follow `nextOffset`; restart if that snapshot changes. Do not treat truncation,
+initial indexing or zero rows after a failure as complete coverage. See [the CLI tutorial](doc:quickstart#first-work).
 
-`analysis_prepare` and C++ rename report semantic-preparation progress through
-the SDK job. `analysis_status` is an aggregate native snapshot; it does not grant
-ownership of another client's job. Use `cy_cancel_job` with your own issued job
-ID. Cancellation retains the native reservation until the real operation stops.
-Slow AST attempts can retry while indexing continues; cancellation and genuine
-backend/configuration/revision failures remain distinguishable. No separate
-Python scheduler or editor model exists.
+## Understand job results {#jobs}
 
-The SDK manages temporary imported/generated task files. Workspace source paths
-are persistent native references; do not import project files with
-`cy_import_file`, pass them as disposable task inputs or delete them on
-`cy_finish_task`. Export wanted temporary artifacts before ending their task.
-Closing an MCP task does not save or discard shared native editor buffers.
+A submitted mutation may return an issued job rather than its final domain result.
+Use `core_job_get/list/cancel` for the job owned by that connection. Check terminal
+state, errors and external process exit codes. Restarted queued/running actions are
+marked interrupted, not silently replayed. After a lost reply, inspect the issued
+job before resubmitting a mutation.
 
-## Prepare and navigate {#analysis}
+Large results can use private expiring chunk/resource handles. Read every required
+chunk; an expired handle does not rerun its action. Workspace files are persistent
+project references, not disposable imported task files. Ending an SDK task does not
+save/discard shared editor buffers. [Result handling](doc:native-automation#results)
+describes the durable and resource contracts.
 
-Start with `service_status`, then inspect `language_status.servers`. Service
-`ready`, server initialization and sent document revisions do not prove that
-the whole project is semantically indexed. `analysis_prepare` waits for actual
-compiler document-symbol/AST responses using native live buffers. Explicit paths
-have no fixed file-count ceiling; native transport and per-file byte bounds still
-apply. Only one analysis-owned temporary document is retained at a time. Existing
-and dirty editor documents remain open. C++ explicit preparation reopens the LSP
-draft to obtain fresh diagnostics without changing native document identity,
-revision, text or UI ownership. Ordinary navigation keeps its existing cache.
+## Prepare compiler navigation {#analysis}
 
-For a large Unreal root, inventory the **active** compiler database first:
+Text indexing, server readiness and semantic preparation are different. Inspect
+`service_status` and `language_status`; configure an installed clangd with actual
+compiler commands/generated headers before interpreting C++ results. Read a live
+document and its revision before requesting definitions, references or actions.
+Positions use the operation's documented coordinates, usually zero-based UTF-16
+for LSP navigation.
 
-```json
-{"scope":"compilation-database","batchSize":0}
-```
+For large projects, inventory the active compilation database, prepare batches
+and page through `analysis_results`. A resumed checkpoint preserves traversal
+metadata, not fresh compiler proof. Historical/unknown/error observations stay
+explicit. See [persistent progress](doc:analysis-progress#persistence) and
+[paged text](doc:large-projects#agents). No completed traversal certifies every
+Unreal configuration, macro-generated name or Blueprint asset.
 
-This returns command/unique-translation-unit counts, a session and continuation,
-without analysing sources. Optional `pathPrefix` selects an existing workspace
-directory. Process batches (64 by default for compiler-database scope):
+## Review a refactor {#refactor}
 
-```json
-{"continuation":"<issued-session>","batchSize":64}
-```
+1. Read current live text and revision; request the compiler-backed rename/action.
+2. Review all files, annotations and reported coverage in the issued plan.
+3. Apply that plan with required annotation confirmations; a changed source scope rejects it.
+4. Inspect the transaction result. Apply changes live buffers, not saved source files.
+5. Use Undo while its revisions/baselines still match; save explicitly when intended.
 
-Repeat while `state` is `pending`. `completed`, `total` and `coverage.remaining`
-describe the selected scope. `diagnosticClean`, `diagnosticErrors` and
-`diagnosticUnknown` distinguish version-bound compiler publications from missing
-evidence. A finished traversal is **not** an exhaustive Unreal semantic
-certificate: inactive configurations, assets, macro-created names and compiler
-limitations remain outside that claim. `wholeProjectIndexCompleteness` stays
-`unknown`. Sources containing compiler errors remain explicit observations.
+No partial semantic coverage is a complete rename guarantee. Unsupported file
+operations and ambiguous compiler identities are refused. See [C++ transformations](doc:core-quality#refactoring).
 
-The result includes only its first 128 metadata rows. Use `analysis_results` with
-the issued `session`, `offset` and a `limit` up to 256 to read the remaining rows;
-follow `nextOffset` while `hasMore`. Pages contain metadata, never source text.
-They are historical observations, not a guarantee that the session is still
-current. Native document/workspace changes, backend epochs or compiler-database
-changes reject a continuation with `RevisionConflict`; start a fresh preparation.
-Owner cancellation retains the last completed rows; a subsequent explicit
-`analysis_prepare` can resume that session. The checkpoint lives only in this
-Core process and can be replaced by another preparation. Global rename currently
-restarts after cancellation rather than resuming a partial edit collection.
+## Resolve an error {#errors}
 
-Preparation does not enable a server, compile a project, save source text or
-prove a complete workspace index. Missing real backends fail.
-
-Enable an installed backend explicitly with `language_configure` and its trusted
-executable argv. For Unreal, use real UBT compiler commands and generated headers.
-`unreal_prepare` is the project adapter; engine-source-only roots without a
-`.uproject` still require a separately exported UBT compilation database supplied
-to clangd. Do not treat lexical colouring or a file-list cache as semantic data.
-
-`workspace_files` is paginated: retain both `generation` and `indexRevision`,
-follow `nextOffset`, and restart if either changes. `complete`, `indexing`,
-`indexError` and `truncated` describe that file snapshot, not clangd completeness.
-Navigation uses zero-based UTF-16 `line`/`character` coordinates and a fresh
-`expectedRevision` from `documents_read`; preserve document IDs/epochs when
-supplied by the operation. `sources_*` handles supported read-only SDK targets.
-
-Definition, declaration and type-definition can reuse a bounded native response
-cache. Source revisions, the native document context, backend epoch, observed
-workspace changes, compiler-database context and target disk stamps guard reuse.
-`refresh:true` bypasses it; `cacheHit` reports actual reuse. References and
-implementations are not cached because their results can grow during indexing.
-The cache does not establish whole-project index completeness.
-
-
-The built-in C++ launch enables clangd draft headers by default (clangd 14+;
-locally verified with 18.1.8); an explicit `--use-dirty-headers=false` remains an
-opt-out. For definition/declaration into an already opened C++ target, Core can
-reconcile a stale index destination against the target's current compiler AST
-using exact USR identity. `astReconciled:true` reports an adjusted result. An
-ambiguous compiler match is counted as invalid rather than guessed. This also
-handles restoring an edited header to its original text. No independent parser
-or text-based symbol substitution is used.
-
-## Refactor safely {#refactor}
-
-1. Read the live document and its exact revision. Submit `language_rename` at
-   the compiler-resolved symbol with the desired new name.
-2. Inspect every returned file, `coverage`, annotation and `changes_preview`.
-   C++ traverses every source-spelled workspace candidate with rolling buffers.
-   Compiler USR identity confirms the selected symbol in each relevant file;
-   only that file's compiler-issued rename edits are collected. Closing an
-   unrelated candidate cannot make its references disappear from the edit plan.
-   A compiler-confirmed local parameter avoids the global scan.
-3. There is no 128-candidate cutoff and no 100-file transaction cutoff. The
-   built-in clangd launch supplies `--rename-file-limit=0` unless explicitly
-   overridden. Incomplete/ambiguous compiler identity, missing or errorful current
-   diagnostics, unsupported edits and provider failures refuse the whole preview.
-   Native snapshots now spool to private disk; no aggregate 16 MiB transaction
-   cutoff remains. Per-operation capacity failures never issue a partial plan. Macro token-pasting, serialized Blueprint/reflection names,
-   inactive platform/configuration branches, external projects and unreported
-   semantic references remain limitations.
-4. Apply the issued plan with `changes_apply`, passing every required
-   `confirmedAnnotations` ID. Revisions, disk baselines and the prepared global
-   scope are rechecked before the first buffer mutation. A changed scope rejects
-   the entire plan. Inspect all results before taking another action.
-5. `changes_undo` restores the whole transaction if its buffers and disk
-   baselines still match. Neither apply nor undo saves source files. Use
-   `documents_save` deliberately, with the current revision, when authorised.
-
-The real Unreal acceptance case `FDateTime::ParseHttpDate` covers its implementation,
-header declaration and HTTP caller on the first rename request, without manually
-opening the latter two files. This case does not prove exhaustive semantics for
-all 37,557 Unreal translation units.
-
-## Errors and capability limits {#errors}
-
-`RevisionConflict` requires a fresh read/status and a new plan; do not blindly
-replay a stale mutation. `Cancelled` is a terminal owner cancellation.
-`DeadlineExceeded` is an individual timed provider attempt; semantic preparation
-can continue with progress. `BackendUnavailable` requires repairing/configuring
-the backend. `CapacityExceeded` requires a smaller supported scope or a future
-capacity change, never treating partial data as complete. Native codes/details
-are preserved through the SDK. Invalid output is a bridge contract bug, not a
-successful native operation to ignore.
-
-Check advertised capabilities and installed toolchains for LSP/DAP, Unreal,
-language builds, native plugins and non-Git providers. Do not infer that every
-feature listed by an extension descriptor is executable. Current changes are
-validated locally on Windows with the production Core/clangd and real Unreal;
-Linux/macOS execution, new installers and GUI acceptance require separate checks.
-GitHub Actions remain paused by the owner.
-
-[Paged native text and large transaction workflow](doc:large-projects#agents).
-
+A `RevisionConflict` needs a fresh read and plan. A `BackendUnavailable` needs its
+real tool/configuration repaired. `Cancelled` is an owner's cancellation;
+`DeadlineExceeded` describes a timed attempt. A capacity failure requires an
+appropriate supported scope, not accepting incomplete data as success.
+[Symptom-based troubleshooting](doc:troubleshooting#start) connects these cases
+to checks and expected results.
 
 ## Shared native history {#history}
 
-Use `changes_history_status` and `changes_history_prepare`, then review/apply the
-issued replay for guarded multi-step Undo/Redo on the same Engine. Require all
-affected live identities/revisions and the current history head/revision.
-`changes_apply` / `changes_undo` return the exact committed document metadata in
-`commit`; post-commit notification failure is distinct from a rejected edit.
-Reconcile a lost RPC response with `changes_status` before retrying. This is
-process-local, bounded native transaction history, not another text owner or
-durable recovery. See [the complete contract](doc:large-projects#history).
+`changes_history_status` and `changes_history_prepare` expose guarded process-local
+multi-step Undo/Redo on the same Engine. Review and apply the issued replay with
+its live identities/revisions and current history head. Commit receipts help
+reconcile a lost reply; they are not durable recovery or VCS history. See
+[history ownership](doc:large-projects#history).

@@ -1,42 +1,52 @@
 ---
 id: overview
-title: CyCode
-description: Choisissez une tâche pour commencer à travailler dans l’IDE.
-section: Bien démarrer
+title: CyCodeCore
+description: Comprendre le Core natif, l’installer et choisir une première tâche.
+section: Premiers pas
 order: 0
-sourceRevision: 4
+sourceRevision: 5
+kind: guide
+previous:
+next: core-installation#distribution
 ---
 
-Le Core CyCode et l’interface sont en cours de séparation. Consultez [l’architecture native](doc:native-core#ownership) pour les builds et services actuels.
+CyCodeCore est le moteur de code natif partagé par les applications et clients IA.
+Il lit et indexe les fichiers d’un projet, raccorde de vrais outils de langage,
+compilation et débogage, puis prépare des modifications de documents protégées.
+Il fournit une CLI et un service MCP, sans fenêtre d’IDE, chat ni modèle de langage.
 
+## Commencer ici {#getting-started}
 
-## Commencer {#getting-started}
-
-CyCode est un IDE natif pour travailler sur du code, des projets et des outils de développement. Choisissez votre tâche :
-
-- [Ouvrir une solution ou un projet](doc:quickstart#first-work).
-- [Se repérer dans l’interface](doc:tour#interface).
-- [Modifier et enregistrer un document](doc:editing#documents).
-- [Chercher du texte, des fichiers ou des symboles](doc:search#find).
-- [Travailler sur un projet Unreal](doc:unreal#engine).
-- [Examiner et valider des changements](doc:git#changes).
+- **Première utilisation :** [installer le Core](doc:core-installation#distribution), puis [rechercher dans un petit projet](doc:quickstart#first-work).
+- **Raccorder un client IA :** [configurer un projet existant](doc:core-agents#connect), choisir son profil d’accès et recharger le client.
+- **Utiliser les API natives :** suivre [CLI/MCP](doc:native-automation#connect) et la [référence publique des opérations](doc:api-links#contract).
+- **Utiliser une fenêtre d’éditeur :** consulter [CyCodeIDE et CyCodeReader](doc:host-workflows#choose). Leurs guides d’interface restent dans une branche distincte de ce manuel.
 
 ## Plateformes et outils {#platforms}
 
-Le paquet téléchargeable est destiné à Windows x64. Il nécessite le runtime Visual C++ 2022 x64 et un pilote OpenGL 3.3. Les compilateurs, serveurs de langage, Git et adaptateurs de débogage ont leurs propres prérequis ; consultez les [services de langage](doc:languages#services).
+Le Core utilise C++20, sans dépendre de CyUI, SDL, OpenGL ni d’un modèle GPU. Le
+paquet Windows inclut son runtime et le Manager. Linux x64 possède un Core natif
+et un installateur `.run` ; le Manager graphique reste réservé à Windows. La
+validation Linux actuelle porte sur Ubuntu 24.04 x64, pas toutes les distributions.
+La livraison macOS/ARM64 reste en dehors de ce périmètre.
 
-Utilisez une autre instance de l’application pour un second projet. Les panneaux détachables deviennent de véritables fenêtres que vous pouvez déplacer sur un autre écran.
+La navigation C++ par compilateur nécessite clangd et de vraies commandes de
+compilation. Compilateurs, adaptateurs de débogage et clients de contrôle de versions
+sont des outils distincts. La recherche textuelle indexée peut fonctionner avant
+que l’analyse sémantique soit prête. Voir [capacités et limites](doc:limits#limits).
 
 ## Licence {#licensing}
 
-CyCode est sous GPL-3.0-only. Ses bibliothèques conservent leurs licences respectives. Consultez les [licences](doc:licences#licence).
+CyCodeCore est sous GPL-3.0-only. Les bibliothèques incluses gardent leurs licences ;
+voir [les licences](doc:licences#licence). Un exécutable local non signé et un
+manifeste de mise à jour signé désignent deux propriétés différentes d’une distribution.
 
-## Guides par tâche {#task-guides}
+## Choisir un parcours {#task-guides}
 
-- [Créer un projet](doc:project-templates#create) ou [exécuter ses tâches](doc:project-tasks#tasks).
-- [Gérer les fichiers et la corbeille](doc:workspace-files#files).
-- [Explorer les symboles](doc:symbols#structure) et [les diagnostics](doc:diagnostics#problems).
-- [Contrôler un programme en pause](doc:debug-execution#stepping) et [les points d’arrêt avancés](doc:debug-breakpoints#data).
-- [Examiner le stockage et l’historique des mises à jour](doc:update-storage#storage).
-- [Développer un fournisseur de contrôle de versions](doc:custom-vcs#provider).
-- [Utiliser ce lecteur hors ligne](doc:reader#open).
+- [Comprendre les composants](doc:tour#interface).
+- [Rechercher, préparer l’analyse et examiner une modification](doc:core-agents#index).
+- [Reprendre le parcours d’un gros projet](doc:analysis-progress#persistence).
+- [Lire de grands textes et gérer les transactions](doc:large-projects#storage).
+- [Installer une dépendance ou reconnecter un client](doc:core-manager#dependencies).
+- [Résoudre un problème précis](doc:troubleshooting#start).
+- [Utiliser navigation, recherche et notes du lecteur](doc:reader#navigate).

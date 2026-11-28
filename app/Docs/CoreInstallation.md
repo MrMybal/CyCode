@@ -5,7 +5,8 @@
 ## Distribution {#distribution}
 
 Current source: [CyInstaller installation, Linux x64 delivery and migration](CyInstaller.md).
-The 0.1.6 procedures below document the previous public release.
+The 0.1.6 procedures below document the previous public release; use the linked
+0.1.9 guide for current portable updates, GitHub verification and Linux .run/.deb.
 
 CyCodeCore 0.1.6 is a headless native service with **CyMCPSDK 0.7.2**.
 Its distribution version is independent of the historical engine contract 0.2.3
@@ -48,7 +49,7 @@ program; diff/show disable external text conversion. These changes retain the
 252-operation catalogue and existing engine contract. Production compilation and
 package/data checks do not establish new native runtime or installer acceptance.
 
-Download the [Windows Setup or portable ZIP](https://github.com/MrMybal/CyCode/releases/tag/core-v0.1.6).
+Download the [current Windows/Linux Setup or portable ZIP](https://github.com/MrMybal/CyCode/releases/tag/v0.1.9).
 Setup installs per-user and offers the CyCodeCore Manager shortcut. It activates a fresh versioned payload while preserving running engines. Agent configuration is managed separately in Manager.
 
 ## Register a project {#connect}

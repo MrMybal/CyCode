@@ -2,10 +2,16 @@
 id: plugins
 title: Manage extensions
 description: Enable trusted plugins, inspect options and manage packages.
-section: Work in CyCode
+section: Host applications
 order: 250
-revision: 3
+revision: 4
+parent: host-workflows
 ---
+
+```callout
+{"type": "note", "title": "Application context", "body": "This guide describes the desktop host interface, not a window built into CyCodeCore. [Choose the host application](doc:host-workflows#choose) before following its menus and shortcuts."}
+```
+
 
 ## Enable an extension {#extensions}
 

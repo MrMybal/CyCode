@@ -1,11 +1,12 @@
 ---
 id: core-quality
-title: Qualité et validation du Core
-description: Écritures communes, inspections du compilateur, transformations C++ et mesures réelles.
-section: Pour commencer
+title: Inspections C++ et actions protégées
+description: Utiliser les diagnostics compilateur et examiner les plans natifs.
+section: Parcours du Core
 parent: native-core
-order: 264
-sourceRevision: 3
+order: 40
+sourceRevision: 4
+kind: guide
 ---
 
 ## Publication atomique commune {#atomic}
@@ -39,7 +40,7 @@ L’opération MCP analysis_inspect et la méthode native analysis.inspect lance
 clang-tidy installé sur une unité enregistrée ayant une commande de compilation
 unique dans un vrai compile_commands.json du projet. Une lecture préalable fournit
 expectedRevision ; indiquez path, compilationDatabase et le profil souhaité.
-Le runtime CyToolsCore officiel gère les jobs et l’autorisation process.execute.
+CyMCPSDK gère les jobs ; les profils contrôlés nécessitent l’autorisation `process.execute`.
 
 Le profil recommended inclut Clang Static Analyzer, bugprone, performance et
 portability. Les profils security, modernize, performance et portability sont
@@ -62,12 +63,7 @@ La préparation des actions reconnaît une liste explicite de transformations
 clangd : extraction de fonction/variable, variable en ligne, expansion de macro
 ou de type auto, définition inline/hors classe, suppression de using namespace,
 enum class et inversion des branches if, lorsqu’elles sont réellement proposées.
-Aucune commande arbitraire du serveur n’est autorisée. Avec clangd 18.1.8,
-InlineVariable est absent et SwapIfBranches est masqué : ces deux actions ne sont
-pas proposées. Le test dédié exige huit transformations réellement disponibles,
-avec aperçu/Apply/Undo : extractions, macro, ExpandDeducedType, définitions
-inline/hors classe sur deux fichiers, using namespace et enum class. Un nom
-autorisé ne constitue pas à lui seul une fonctionnalité implémentée.
+Aucune commande arbitraire du serveur n’est autorisée. La disponibilité dépend du clangd installé, du contexte source et de la sélection. Un nom autorisé ne signifie pas que le serveur propose cette action.
 
 Le serveur calcule la modification ; ses demandes workspace/applyEdit sont
 toujours refusées. Une seule modification capturée passe par l’aperçu natif puis
@@ -76,44 +72,17 @@ Aucune source n’est sauvegardée automatiquement et les opérations de fichier
 non prises en charge restent refusées. Après interruption d’un aperçu de commande,
 redémarrez le backend avant un autre aperçu pour écarter les réponses tardives.
 
-## Mesures reproductibles {#benchmarks}
+## Lire les observations de performance {#benchmarks}
 
-benchmark_inspections.py nécessite --run-native, un Core existant, les sources,
-la vraie base de compilation et clang-tidy. JetBrains jb et une solution sont
-optionnels. Le rapport conserve échantillons, médiane/P95, empreintes des sources
-et du contexte, diagnostics et sommes de mémoire résidente observées. psutil est
-facultatif. Les mesures toutes les 50 ms peuvent manquer des pics brefs et compter
-plusieurs fois les pages partagées ; une mesure absente n’est pas un zéro.
+Utilisez les durées et nombres de résultats retournés dans leur vrai contexte. Index textuel chaud, requête compilateur et parcours complet mesurent des travaux différents. Comparez projet, configuration, périmètre et cycle de vie identiques avant d’interpréter temps ou mémoire. Une réponse rapide ne prouve pas une équivalence générale à Rider/CLion.
 
-Le projet Windows à deux unités a été examiné par Core et InspectCode 2025.1.5,
-version correspondant au Rider installé. Les médianes observées sont environ
-0,10 seconde pour les deux requêtes Core et 5,47 secondes pour un nouveau processus
-d’inspection de solution JetBrains. Les deux repèrent la variable volontairement
-non initialisée. Suites de contrôles et cycles de processus diffèrent ; ces trois
-échantillons sur un petit projet ne prouvent ni supériorité de l’IDE, ni couverture
-équivalente, ni meilleure consommation globale. Les caches système ne sont pas vidés.
+## Vérifier un résultat de diagnostic {#validation}
 
-## Reproduire les validations {#validation}
-
-Utilisez le runtime privé Python/CyToolsCore/MCP et un Core de production accepté.
-Les scripts verify_core_quality.py, verify_core_debugger.py, verify_core_unreal.py
-et verify_inspection_cancellation.py dans app/scripts exigent --run-native ainsi
-que les chemins explicites des outils, du Core et d’un nouveau dossier de résultat.
-Leur --help décrit les arguments ; les contrôles ordinaires de sources ne les lancent
-pas. Aucun exécutable de test généré ni IDE graphique n’est lancé.
-
-La validation Windows couvre le vrai SDK, MSBuild, Debug/Release, navigation,
-références, renommage sur trois fichiers, extractions de variable/fonction et macro
-avec aperçu/Apply/Undo, invalidation après édition d’en-tête, analyse statique,
-révisions périmées, sauvegardes répétées, lecture seule et conflits disque. CodeLLDB
-arrête le Core de production, expose pile, mémoire et désassemblage, refuse un ancien
-arrêt puis termine normalement. La régression Unreal utilise la vraie base UBT,
-l’inventaire, une reprise de lot et le renommage DateTime/HTTP sans sauvegarder les
-sources. Les nombres et mesures exacts sont conservés dans les rapports de validation.
+Lisez état natif, erreur, configuration choisie et vrais diagnostics. Un résultat périmé demande un contexte/source actuel avant une nouvelle inspection ou modification. Une opération terminée est distincte de la réussite du processus externe. Conservez les colonnes d’octets UTF-8 des rapports compilateur ; les positions éditeur/LSP suivent leurs coordonnées documentées.
 
 ## Utiliser la vue de l’IDE {#ide}
 
-Dans **Affichage → Analyse et inspections → Inspections C++**, choisissez une source
+Dans CyCodeIDE, **Affichage → Analyse et inspections → Inspections C++**, choisissez une source
 C++ enregistrée, sa véritable base de compilation et un des cinq profils natifs.
 La base configurée peut être reprise de la compilation du projet. Un champ d’outil
 vide utilise la détection Core ; les outils manquants sont signalés. Lancez et
@@ -122,14 +91,7 @@ les diagnostics et la sortie native. Les colonnes sont des octets UTF-8 depuis u
 distincts des positions LSP UTF-16 depuis zéro. L’inspection n’applique aucun
 correctif et n’enregistre pas la source.
 
-La compilation de production avec l’aide locale a réussi sous Windows ; l’acceptation des interactions graphiques reste à réaliser.
 
-## Portée restante {#limits}
+## Limites {#limits}
 
-Ces nouvelles exécutions valident Windows x64. Linux/macOS, l’interface graphique,
-la sémantique exhaustive d’Unreal, les transformations de Blueprints/ressources,
-le débogage distant et une parité complète Rider/CLion restent à valider ou développer.
-Un outil déclaré ou une compilation réussie ne suffit pas à les établir. La version
-installée 0.1.1 reste distincte de ces sources de développement ; un nouveau paquet
-accepté sera nécessaire pour mettre à jour les autres clients. GitHub Actions reste
-en pause.
+L’action disponible dépend du compilateur/version d’outil configuré et de la sélection source. Gardes natives, types d’opérations de fichiers supportés et bornes par opération restent applicables. Un panneau hôte est distinct de la disponibilité du service Core. Une action compilateur proposée ne prouve ni refactoring Blueprint général, ni débogage distant ni parité de tout l’IDE.

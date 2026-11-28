@@ -1,159 +1,71 @@
 ---
 id: core-installation
-title: Installer le Core autonome
-description: Paquets locaux, skill IA et connexion MCP par projet.
-section: API et extensions
-parent: mcp
-order: 262
-sourceRevision: 13
+title: Installer CyCodeCore
+description: Choisir un paquet complet, préparer les dépendances et raccorder un projet existant.
+section: Premiers pas
+parent: overview
+order: 5
+sourceRevision: 14
+kind: guide
+previous: overview#getting-started
+next: quickstart#first-work
 ---
 
-Sources actuelles : [installation Linux x64 et mises à jour CyInstaller](cyinstaller.md#linux).
-Les procédures 0.1.6 décrivent la précédente distribution publique.
+## Choisir une distribution complète {#distribution}
 
+Utilisez le paquet fourni pour votre plateforme. La version du paquet, le contrat
+du moteur natif (`cycode_cli --version`) et la version du lecteur CyDoc sont
+indépendants. Cette release fournit la distribution 0.1.9 ; le contrat API natif reste 0.2.3. Les liens du README identifient la version distribuée publiquement.
 
+| Plateforme | Point d’entrée | Dépendances |
+| --- | --- | --- |
+| Windows x64 | Setup utilisateur puis CyCodeCore Manager | Runtime MSVC, ripgrep et Python standard pour la gestion sont inclus. Le MCP natif n’utilise pas Python. |
+| Linux x64 | `.run` hors ligne puis `CyCodeCore` ou `cycode_cli` | Python 3.11+ pour les helpers de gestion, libcurl et libstdc++ ; voir [l’installation Ubuntu](doc:cyinstaller#linux). |
+| ZIP portable | Extraire toute l’archive | Garder exécutables, `app/`, outils, notices et aide hors ligne ensemble. Conserver les droits d’exécution Unix sous Linux. |
 
+La validation Linux actuelle concerne Ubuntu 24.04 x64. Le Manager reste réservé à
+Windows. Compilateurs, clangd, adaptateurs de débogage et clients VCS sont des
+outils distincts. Sans clangd, la recherche textuelle indexée fonctionne, mais pas
+les services sémantiques C++ correspondants.
 
-## Distribution {#distribution}
-
-CyCodeCore 0.1.6 est un service natif sans interface avec **CyMCPSDK 0.7.2**.
-La version du paquet est indépendante du contrat historique 0.2.3 affiché par
-`cycode_cli --version`. Le Core et son MCP ne nécessitent ni fenêtre IDE, ni
-serveur Python, ni modèle GPU, ni tchat intégré.
-
-Setup et le ZIP portable contiennent le CLI natif, le Manager CyUI, les DLL MSVC,
-ripgrep, le skill IA, les schémas exacts et le lecteur CyDoc hors ligne EN/FR.
-Seule la bibliothèque standard Python est incluse pour le Manager et les anciens
-scripts. Les nouvelles connexions MCP lancent directement le CLI ; la passerelle
-compacte atteint les 257 opérations. Résultats et anciennes identités sont conservés
-par la migration documentée ; une action interrompue n’est jamais rejouée automatiquement.
-
-Compilateurs, serveurs de langage, adaptateurs de débogage et clients VCS restent
-externes. Le Manager propose l’installation privée de clangd à côté des versions
-du Core, sans modifier PATH ni LLVM. Les paquets Windows x64 sont des préversions
-non signées. L’exécution et le packaging Linux/macOS restent à valider.
-
-### Anciennes distributions {#history}
-
-La version 0.1.1 utilise des noms temporaires indépendants pour les sauvegardes
-atomiques. Le CLI de production passe les recherches MCP et la navigation clangd
-sur CyCodeIDE, ainsi que les cycles de sauvegarde/récupération et les contrôles de
-révision, avec Kaspersky actif. Ces observations Windows ciblées ne constituent
-ni une certification antivirus ni une validation exhaustive d’Unreal. Les paquets
-ne sont pas signés.
-
-La version 0.1.2 distribue le catalogue actuel de 252 opérations, Undo/Redo natif
-commun et reçus de commit, texte/récupération paginés et bibliothèque de mise à
-jour configurable par consommateur. Elle provient de sa sourceRevision exacte ;
-Setup/ZIP contiennent le même Python/MCP vérifié, ripgrep, licences et manuel local.
-Compilation de production et intégrité des paquets sont contrôlées sans lancer
-Core, son hôte MCP ni Setup. Aucun nouvel essai réel d’historique/installation
-n’est revendiqué ; les observations ciblées précédentes gardent leur provenance.
-Une installation ou un processus 0.1.1 reste inchangé avant mise à niveau/reconnexion.
-
-La version 0.1.3 valide chaque message reçu du serveur de langage, partage
-un index de lignes et assemble les éditions de texte en un seul passage. Les
-opérations Git partagent leurs options de sécurité : status désactive le programme
-fsmonitor du dépôt, et diff/show désactivent la conversion externe du texte. Le
-catalogue de 252 opérations et le contrat du moteur sont conservés. Compilation
-et contrôles des paquets/données ne valent pas validation native ou d'installation.
-
-[Télécharger Setup ou le ZIP Windows](https://github.com/MrMybal/CyCode/releases/tag/core-v0.1.6).
-Setup propose le raccourci CyCodeCore Manager. La version 0.1.4 ajoute les profils
-IA et la sélection vérifiée de nouveaux moteurs sans écraser les sessions actives.
-
-## Connecter un projet {#connect}
-
-Ouvrir **CyCodeCore Manager > Agents et skills**. Choisir les applications, la
-portée personnelle/projet, le skill et/ou MCP, puis **Voir les modifications** et
-**Appliquer**. Un skill personnel seul ne demande aucun projet ; le MCP reste lié
-à un projet existant. La lecture seule est proposée par défaut. L’édition et les
-processus de compilation sont explicites ; VCS/plugins/paramètres restent séparés
-et les plugins natifs sont désactivés.
-
-Le [guide du gestionnaire](doc:core-manager#agents) détaille les profils et formats.
-Les autres paramètres, skills modifiés et connexions non gérées sont conservés.
-Les reçus et sauvegardes restent dans les données locales privées de l’utilisateur.
-Recharger et approuver la connexion dans le client : une configuration enregistrée
-ne prouve pas que le serveur, le skill ou une requête compilateur fonctionne.
-
-Le script Codex historique reste utilisable depuis le moteur sélectionné :
-
-```text
-tools/python/python.exe -B app/scripts/install_core_agents.py --workspace <dossier-projet> --access edit --enable
+```steps
+{"items":[{"title":"Installer dans un nouveau dossier","body":"Utilisez le Setup hors ligne ou le `.run`. Pour migrer une ancienne installation, choisissez un nouveau dossier vide.","result":"L’exécutable natif, les helpers et le dossier Documentation hors ligne complet sont présents.","troubleshooting":"N’ignorez pas une erreur de remplacement. Fermez les clients qui utilisent la destination ou choisissez un dossier voisin vide. Voir [le dépannage d’installation](doc:troubleshooting#installation)."},{"title":"Vérifier le Core","body":"Exécutez `cycode_cli --version` avec son chemin installé. Sous Linux, `CyCodeCore --version` vérifie aussi le lanceur de cycle de vie.","result":"La version native s’affiche sans fenêtre d’IDE.","troubleshooting":"Restaurez le paquet complet si un runtime ou un outil manque."},{"title":"Essayer une requête en lecture seule","body":"Suivez [la première recherche indexée](doc:quickstart#first-work) avant d’activer les services par compilateur.","result":"Une requête sur le vrai projet retourne ses résultats et l’état de l’index.","troubleshooting":"Examinez le code d’erreur retourné ; un outil absent ne signifie pas zéro résultat."}]}
 ```
 
-Il conserve `.codex/config.toml`, ses blocs gérés, les protections du skill et
-`agent-state`. Sans `--enable`, la connexion reste désactivée. Les options
-`--skill-only`, `--status`, `--python`, `--skill-home`, `--config` et `--state-dir`
-restent disponibles. L’enregistrement ne lance pas le Core et n’installe pas de compilateur.
+### Anciens paquets {#history}
 
-Deux hôtes autonomes ne partagent pas leurs buffers non enregistrés. Utiliser le
-service SDK privé de l’IDE pour ses documents en mémoire ; voir [Agents](doc:core-agents#connect).
+Les anciens paquets de bureau CyCode 0.2.x précèdent la séparation Core/IDE.
+Les anciennes installations Core Inno/portables précèdent aussi CyInstaller.
+Elles ne sont pas interchangeables avec le nouveau format géré. Conservez leurs
+données et utilisez [le guide de migration](doc:cyinstaller#migration).
 
-## Mettre à jour une installation active {#versioned-installation}
+## Raccorder un projet existant {#connect}
 
-Setup installe dans `versions/<version>-<génération>`, vérifie l’inventaire complet
-puis sélectionne atomiquement `current.json`. Un ancien dossier de version choisi
-comme destination est ramené à sa racine. Les anciens moteurs, Python/MCP et le
-gestionnaire restent intacts ; aucun processus n’est arrêté de force. Réinstaller
-la même version crée aussi une nouvelle génération. Une activation échouée
-conserve la sélection précédente. Voir [les mises à jour](doc:core-manager#updates).
+Sous Windows, ouvrez **Manager → Agents et skills**, choisissez client, portée
+projet/utilisateur, projet existant et profil d’accès, puis prévisualisez les
+changements. Rechargez le client après application. Le Setup du Core n’enregistre
+pas votre projet personnel. Voir [les connexions clients](doc:core-agents#connect)
+pour les possibilités natives en ligne de commande.
 
-Le gestionnaire peut actualiser les connexions inchangées dont il possède le reçu,
-y compris les anciens reçus Codex. Permissions, état désactivé et skills personnels
-modifiés sont conservés. Les conflits de configuration sont distingués du succès
-de l’installation. Chaque lancement de MCP possède ses propres données SDK.
+## Reconnecter après une mise à jour {#versioned-installation}
 
-Enregistrer ou créer un checkpoint des modifications avant de recharger le client
-MCP. L’ancien processus conserve son binaire et ses buffers tant qu’il fonctionne.
-Sources, moteur sélectionné, configuration et processus actif sont des états distincts.
+Laissez l’installateur terminer et fermez normalement les clients de l’ancien
+paquet. Examinez **Mettre à jour les connexions gérées** dans le Manager ou
+actualisez le chemin de l’exécutable configuré manuellement. Un MCP ouvert reste
+l’ancien processus jusqu’à reconnexion du client. Préservez les entrées de
+configuration modifiées localement ou non possédées au lieu de forcer leur remplacement.
 
-## Gestionnaire et vérification des mises à jour {#updates}
+## Vérifier et installer les mises à jour {#updates}
 
-CyCodeCore Manager remplace CyCodeUpdater. Il réunit agents/skills et mises à jour,
-vérifie GitHub une fois à l’ouverture et sur demande, affiche les notes et propose
-le Setup vérifié. La tâche de vérification quotidienne au démarrage de Windows
-reste décochée par défaut. Aucun service de surveillance permanent n’est installé.
+Les copies gérées utilisent CyInstaller. Lisez les notes, téléchargez et choisissez
+le moment de l’application. Les nouvelles archives -portable.zip embarquent leur propre moteur CyInstaller.
+Leurs réglages restent dans UserData/ et les mises à jour ciblent cette seule copie. Voir [le cycle de mise à jour](doc:cyinstaller#updates).
 
-Seules les versions `core-v` complètes avec Setup et empreintes sont retenues.
-Taille, SHA-256 et digest GitHub sont contrôlés. Le gestionnaire attend l’assistant
-visible puis vérifie la sélection réelle de la version demandée avant d’annoncer
-un succès. Il peut actualiser les connexions gérées puis rouvrir sa nouvelle version.
+## Distribuer une intégration {#package}
 
-Pour un dépôt privé, l’authentification Git non interactive existante ou les variables
-CYCODE_GITHUB_TOKEN / GH_TOKEN / GITHUB_TOKEN sont utilisées. Aucun identifiant
-n’est distribué ou enregistré. Une erreur d’accès/réseau n’est jamais présentée
-comme une version à jour. Le canal preview ne certifie pas la complétude du Core.
-
-Le bouton de langue permet EN/FR. `--check` produit du JSON, `--list` lit les
-connexions et `--background` propose les nouveautés au plus quotidiennement.
-Dans le ZIP, ouvrir `CyCodeManager.cmd`. L’ancien point d’entrée
-`apps/CyCodeUpdater/main.py` délègue à la vue Mises à jour du gestionnaire.
-
-## Construire les paquets localement {#package}
-
-Compilez le Core séparément avec les tests désactivés. Le packaging utilise un
-binaire de production existant et accepté, sans l'exécuter :
-
-```text
-python app/scripts/package_core.py --revision <commit-source-propre-exact> --build <dossier-build> --executable <dossier-build>/app/Release/cycode_cli.exe --manager-bundle <runtime-verifie> --output <nouveau-dossier-sortie> --installer
-```
-
-Le runtime suit `app/manager-runtime.lock.json` et son vérificateur commun. Inno Setup
-6.7+ est nécessaire pour `--installer`. Aucun exécutable graphique ni ancien
-updater n'est nécessaire. Le ZIP et Setup ont une identité CyCodeCore distincte
-des anciennes versions de l'application. `SHA256SUMS.txt` accompagne les fichiers.
-
-La préparation sans moteur doit être explicite :
-
-```text
-python app/scripts/package_core.py --revision <commit-source-exact> --manager-bundle <runtime-verifie> --output <nouveau-dossier-sortie> --agents-only
-```
-
-Le manifeste indique `state: agents-only` ; `--installer` est refusé dans ce mode.
-Un fichier absent ou modifié provoque un échec sans reconstruction, substitution
-ni téléchargement. Seuls les paquets complets et acceptés peuvent être publiés
-comme version exécutable. Les fichiers de préparation peuvent accompagner un
-brouillon clairement identifié pendant le blocage. Ne distribuez jamais caches
-de projets, identifiants, travaux privés ou paramètres locaux.
+Conservez tout l’export `Documentation/`, son `DocData/` et le `DocAI.md` séparé.
+Node et l’espace d’écriture sont des outils de génération, pas des dépendances du
+lecteur. L’intégrateur fournit les outils installés et un runtime compatible,
+conserve les notices tierces et décrit les plateformes réellement couvertes.
+Voir [l’intégration native](doc:native-core#build) pour les composants C++ ; les
+instructions de maintenance des paquets restent hors de ce manuel utilisateur.

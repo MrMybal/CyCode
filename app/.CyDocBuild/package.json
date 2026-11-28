@@ -2,6 +2,6 @@
   "name": "cycode-documentation-build",
   "private": true,
   "dependencies": {
-    "cydoc": "file:packages/cydoc-6ddf9a5.tgz"
+    "cydoc": "file:packages/cydoc-9837f81.tgz"
   }
 }

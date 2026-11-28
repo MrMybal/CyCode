@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
             throw std::runtime_error("--diagnostic-recovery-pause requires --diagnostic-trace");
 #endif
         if (argc == 2 && arguments[1] == "--version") {
-            std::cout << "CyCode " << CYCODE_VERSION << '\n';
+        std::cout << "CyCode " << CYCODE_DISTRIBUTION_VERSION << " (native contract " << CYCODE_VERSION << ")\n";
             return 0;
         }
         if (argc < 3) {

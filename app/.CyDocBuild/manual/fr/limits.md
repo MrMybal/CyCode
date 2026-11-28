@@ -1,25 +1,50 @@
 ---
 id: limits
 title: Capacités et limites
-description: Comprenez les dépendances externes et les limites de l’IDE.
-section: Bien démarrer
-order: 300
+description: Distinguer services natifs, outils externes, interfaces hôtes et couverture sémantique.
+section: Premiers pas
+order: 50
 parent: overview
-sourceRevision: 3
+sourceRevision: 4
+kind: guide
+previous: overview
+next: troubleshooting#start
 ---
 
 ## Périmètre {#limits}
 
-CyCode fournit l’édition native, les outils de projet, les connexions de services de langage, les parcours Git et fournisseurs, le débogage et les extensions. Il ne promet pas toutes les fonctions de Rider, Visual Studio ou VS Code. Les serveurs et adaptateurs déterminent les actions sémantiques et de débogage disponibles.
+Le Core fournit documents natifs, index, transactions protégées et services de
+projet. Serveurs de langage, adaptateurs DAP et outils VCS déterminent les opérations
+configurées réellement disponibles. Lier ou annoncer un service n’installe pas son
+backend. Ni parité complète Rider/CLion/Visual Studio ni sémantique exhaustive
+Unreal ne sont établies. Assets Blueprint, configurations inactives et noms créés
+par macros demandent une interprétation propre supportée.
 
-Le profil ordinaire des tampons d’édition/LSP traite des textes jusqu’à 4 Mio. Le profil UTF-8 paginé natif et la vue virtuelle partagée de CyUI sont des composants distincts ; leur présence ne prouve pas une intégration graphique complète ni un overlay LSP vivant des modifications paginées. L’enregistrement d’un document paginé publie son contenu natif entier, jamais le seul fragment visible. La compilation de shaders n’a pas d’aperçu GPU. Les tâches web n’intègrent pas de débogueur de navigateur. L’édition d’assets Blueprint, l’intégration complète d’Unreal Editor et l’isolation sans restriction des plugins natifs ne sont pas fournies. L’explorateur structuré de tests utilise CTest plutôt que tous les frameworks.
+Tampons ordinaires de documents/LSP et stockage UTF-8 paginé natif sont des profils
+distincts. L’enregistrement paginé publie tout le document possédé, pas le fragment
+visible. Un composant de stockage ne fournit pas implicitement une surcouche LSP
+ou un adaptateur d’éditeur virtuel achevé. Les plugins natifs exécutent du code de
+confiance ; une isolation générale n’est pas fournie. Compilation de shaders et
+prévisualisation GPU sont distinctes ; les panneaux tests/débogage d’un hôte ne
+prouvent pas chaque framework ou parcours distant.
 
-La disponibilité du service se distingue de l’initialisation des serveurs, des diagnostics du fichier courant et de la couverture sémantique du projet entier. Les checkpoints restaurés contiennent des observations historiques, inconnues pour la passe courante jusqu’à une nouvelle analyse. Le même bridge natif fournit l’état intégré et celui de son endpoint ; cette identité ne prouve pas un index complet. Voir [la progression de l’analyse](doc:analysis-progress#persistence) et [l’intégration native](doc:native-core#ownership).
+Service prêt, initialisation du backend, diagnostics actuels et couverture globale
+restent distincts. Les checkpoints restaurés sont historiques jusqu’à réanalyse.
+Voir [la progression](doc:analysis-progress#persistence) et [les responsabilités natives](doc:native-core#ownership).
+Windows x64 et un périmètre Ubuntu 24.04 x64 disposent de vérifications locales.
+Autres distributions, anciennes ABI runtime, macOS et ARM64 restent à valider.
+Le Manager graphique reste réservé à Windows.
 
-## Langues {#translations}
+## Anglais et français {#translations}
 
-Ce manuel est disponible en anglais et en français. Les identifiants techniques d’API, les mots-clés des langages et les noms de fichiers conservent leur orthographe d’origine. Changez la langue en haut pour garder la page courante.
+Les deux éditions possèdent les mêmes pages et ancres explicites. Identifiants
+API, mots-clés et noms de fichiers conservent leur écriture littérale. Le sélecteur
+de langue conserve le sujet ; il est distinct des langages source du projet.
 
-## Lecteur {#reader}
+## Périmètre du lecteur {#reader}
 
-Le manuel complet s’ouvre localement sans serveur ni connexion. Ctrl+K permet d’y chercher. Les médias s’agrandissent dans le lecteur et Échap les réduit. Le stockage du navigateur détermine la conservation des favoris, notes et positions. Les liens externes de licences ou de dépôts nécessitent une connexion.
+Le dossier généré complet s’ouvre hors ligne sans serveur. La recherche reste
+locale au manuel. Images et schémas statiques s’agrandissent dans la fenêtre ;
+Échap les ferme. Le stockage du navigateur gouverne notes et positions de lecture.
+Aucun graphe dynamique, vidéo, moteur 3D ou service en ligne n’est requis ici.
+Les liens externes nécessitent une connexion.

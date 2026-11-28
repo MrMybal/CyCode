@@ -2,11 +2,16 @@
 id: settings
 title: Personalise the workspace
 description: Set language, theme, text size and session restoration.
-section: Start here
+section: Host applications
 order: 30
-parent: overview
-revision: 3
+parent: host-workflows
+revision: 4
 ---
+
+```callout
+{"type": "note", "title": "Application context", "body": "This guide describes the desktop host interface, not a window built into CyCodeCore. [Choose the host application](doc:host-workflows#choose) before following its menus and shortcuts."}
+```
+
 
 ## Appearance {#appearance}
 

@@ -89,6 +89,19 @@ def verify(site, ui_sources=None):
     assert ids == {identity for locale, identity in pages if locale == 'fr'}, 'Incomplete language'
     parsed = {key: References(page['html']) for key, page in pages.items()}
     aliases = manifest.get('aliases', {})
+    # Addresses are a public integration contract, independent of tree order,
+    # translated labels and reader version. Keep the pre-0.2 section/media IDs.
+    contract = json.loads((Path(__file__).resolve().parent / 'route-contract.json').read_text('utf-8'))
+    assert contract['format'] == 1
+    for identity, required in contract['pages'].items():
+        for locale in ('en', 'fr'):
+            key = locale, identity
+            assert key in pages, 'Existing page removed: ' + str(key)
+            assert set(required['anchors']) <= parsed[key].ids, 'Existing section removed: ' + str(key)
+            media = set(re.findall(r'data-cydoc-id="([^"]+)"', pages[key]['html']))
+            assert set(required['media']) <= media, 'Existing media removed: ' + str(key)
+    for identity, target in contract['aliases'].items():
+        assert aliases.get(identity) == target, 'Existing alias changed: ' + identity
     def resolve(identity, anchor=''):
         seen = set()
         while identity in aliases:
@@ -102,6 +115,10 @@ def verify(site, ui_sources=None):
         if anchor: assert anchor in parsed['en', identity].ids and anchor in parsed['fr', identity].ids
     checks = 0
     for key, page in pages.items():
+        assert page.get('audience', 'user') == 'user'
+        assert not re.search(r'\b(?:verify_|benchmark_)[a-z_]+\.py', page['html']), 'Maintenance runner in user manual: ' + str(key)
+        for field in ('parent', 'previous', 'next'):
+            assert page.get(field) == pages[(('fr' if key[0] == 'en' else 'en'), key[1])].get(field), 'Translated navigation differs: ' + str(key)
         assert page.get('kind') != 'source' and not page.get('sourcePageId') and not page.get('source')
         assert not page['id'].startswith(('reference-', 'source-')) and page['id'] not in {'translation-report', 'help-routing'}
         if page.get('parent'): assert (key[0], page['parent']) in pages

@@ -2,11 +2,16 @@
 id: update-storage
 title: Téléchargements, stockage et historique des mises à jour
 description: Reprendre un téléchargement, examiner les données conservées et interpréter les reçus.
-section: Travailler dans CyCode
-parent: updates
+section: Applications hôtes
+parent: host-workflows
 order: 291
-sourceRevision: 1
+sourceRevision: 2
 ---
+
+```callout
+{"type": "note", "title": "Contexte applicatif", "body": "Ce guide décrit l’interface de l’application hôte, pas une fenêtre intégrée à CyCodeCore. [Choisissez l’application hôte](doc:host-workflows#choose) avant de suivre ses menus et raccourcis."}
+```
+
 
 ## Reprendre un téléchargement {#downloads}
 

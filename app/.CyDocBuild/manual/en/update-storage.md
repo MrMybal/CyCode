@@ -2,11 +2,16 @@
 id: update-storage
 title: Downloads, storage and update history
 description: Resume a download, review retained payloads and interpret historical receipts.
-section: Work in CyCode
-parent: updates
+section: Host applications
+parent: host-workflows
 order: 291
-revision: 1
+revision: 2
 ---
+
+```callout
+{"type": "note", "title": "Application context", "body": "This guide describes the desktop host interface, not a window built into CyCodeCore. [Choose the host application](doc:host-workflows#choose) before following its menus and shortcuts."}
+```
+
 
 ## Resume a download {#downloads}
 

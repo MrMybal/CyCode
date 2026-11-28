@@ -2,19 +2,19 @@
 id: analysis-progress
 title: Persistent analysis progress
 description: Persist native compiler traversal, distinguish historical evidence and measure large projects.
-section: Start here
+section: Core workflows
 parent: native-core
-order: 265
-revision: 3
+order: 20
+revision: 4
+kind: guide
 ---
-
 
 ## Scope and evidence {#scope}
 
 `analysis.prepare` traverses real compiler commands, one temporary native buffer at
 a time. Existing editor buffers retain ownership. Inventory, visited files, current
 compiler diagnostics and whole-project index completeness remain distinct.
-The same owner serves native clients and the official CyToolsCore SDK/MCP.
+The same owner serves native clients and the official CyMCPSDK SDK/MCP.
 
 ## Save and restore traversal {#persistence}
 
@@ -64,54 +64,13 @@ backend failures retain their distinct operation failures; they are not converte
 into clean diagnostics. Compiler errors also remain visible, without aborting a
 read-only traversal. Rename still requires its stricter all-candidate proof.
 
-## Measure actual work {#measurement}
+## Read progress and timing {#measurement}
 
-Each processed source reports `elapsedMilliseconds`. While running,
-`analysis_status` exposes `currentPath` and `currentFileMilliseconds` without
-requesting another compilation. Aggregates retain clean/error/unknown/remaining
-counts. None of these certify exhaustive semantic coverage of Unreal macros,
-Blueprints, all configurations or the background index.
+Each processed source reports `elapsedMilliseconds`. While running, `analysis_status` exposes `currentPath` and `currentFileMilliseconds` without another compiler request. Clean/error/unknown/remaining counts describe the selected scope. They do not certify all Unreal macros, Blueprints, configurations or the background index. Keep the same real clangd configuration when restoring a checkpoint.
 
-The opt-in `app/scripts/benchmark_unreal_campaign.py` drives the genuine UBT
-database through official MCP, retains raw batches and per-file timings, samples
-the owned native process tree, and checks selected source/database hashes.
-Time or unit budgets leave a pending checkpoint instead of claiming completion.
-Use the same clangd arguments when restoring a checkpoint.
+## Interpret restored observations {#validation}
 
-```text
-python app/scripts/benchmark_unreal_campaign.py --run-native --core . --executable <Core> --clangd <clangd> --workspace <UE-root> --database <actual-UBT-compile_commands.json> --max-seconds 600 --max-units 0 --output <new-results>
-python app/scripts/benchmark_unreal_campaign.py --run-native --core . --executable <Core> --clangd <clangd> --workspace <UE-root> --database <actual-UBT-compile_commands.json> --checkpoint <issued-id> --output <new-results>
-```
-
-## Validation {#validation}
-
-`verify_analysis_persistence.py --run-native` exercises real MSBuild metadata,
-clangd and official MCP on more than 128 source files, normal restart,
-cancellation, malformed/context guards and writer ownership. No generated native
-test executable or graphical IDE is launched. `verify_inspection_edges.py` tests
-actual clang-tidy result bounds and missing compiler commands. These runners are
-explicit Windows/MSBuild checks; production source checks never start them.
-
-
-The navigation cache now separates unique document revisions from read-only
-analysis-draft allocations. Traversal preserves unchanged semantic snapshots;
-real edits, compiler-context changes and backend/watcher guards still invalidate
-results. `verify_navigation_analysis.py --run-native` checks this with actual
-compiler requests, not a mocked cache.
-
-The Windows evidence retained in the source benchmark report records 37,557 actual
-Unreal translation units inventoried, 104 observed in a budgeted first process,
-then 64 additional clean observations after restart. At that point the previous
-104 are explicitly unknown historical observations and 37,389 remain unvisited.
-The scoped DateTime/HTTP three-file rename still passes Apply/Undo without saving
-Unreal sources. This is not exhaustive Unreal validation.
-
-On a small MSBuild navigation fixture, 16 concurrent SDK/MCP requests retained
-16 cache hits after the fix versus 3 before; median round trip changed from about
-72 to 37 milliseconds. These local samples do not establish whole-IDE performance
-or equivalence to Rider/CLion. Eight actual clangd transformations separately pass
-preview/Apply/Undo, including two-file function-body moves. Actions not offered by
-the tested backend are recorded explicitly.
+A restored row is historical, even when its earlier diagnostic was clean. Inspect `historicalObserved`, `currentPassObserved`, errors and the remaining scope separately. Read a live document before using a mutation revision. An interrupted traversal may resume metadata; a new inventory starts a fresh pass. This distinction prevents an old clean result from being presented as current compiler evidence.
 
 ## Use the IDE view {#ide}
 
@@ -134,14 +93,8 @@ The References panel's **Refresh at caret** requests `refresh: true` for the sel
 navigation operation. Use it when index progress leaves a cached initial result.
 Automatic cache invalidation from background index progress remains unverified.
 
-Production compilation with offline help passed on Windows; desktop interaction acceptance is still pending.
+
 
 ## Limits {#limits}
 
-Restored files are skipped as historical traversal; they are not freshly
-revalidated. Start a new inventory for a complete fresh pass. The current
-editor/source-buffer size bound remains; failed files are reported, not silently
-claimed supported. Cache discovery is bounded and reports invalid/truncated
-entries without deleting user data. New Linux/macOS, power-loss, malicious
-filesystem races and full graphical acceptance remain unverified. GitHub Actions
-remains disabled. No release or installation update follows automatically.
+Restored files may be skipped as historical traversal; start a new inventory for a fresh pass. Source-buffer and per-operation bounds still apply. Cache discovery reports invalid/truncated records without deleting user data. Persistent traversal metadata is not compiler-index persistence or a power-loss guarantee. Native and host graphical/platform capabilities must be assessed separately.

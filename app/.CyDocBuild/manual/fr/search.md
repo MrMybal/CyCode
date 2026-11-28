@@ -2,10 +2,16 @@
 id: search
 title: Chercher du texte et des fichiers
 description: Utilisez les recherches dans le document, le projet et partout.
-section: Travailler dans CyCode
+section: Applications hôtes
 order: 80
-sourceRevision: 3
+sourceRevision: 4
+parent: host-workflows
 ---
+
+```callout
+{"type": "note", "title": "Contexte applicatif", "body": "Ce guide décrit l’interface de l’application hôte, pas une fenêtre intégrée à CyCodeCore. [Choisissez l’application hôte](doc:host-workflows#choose) avant de suivre ses menus et raccourcis."}
+```
+
 
 ## Choisir le périmètre {#find}
 

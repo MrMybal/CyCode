@@ -12,7 +12,7 @@ from release_package import pe_machine, version_tuple
 from windows_installer import system_runtime
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = '0.1.8'
+VERSION = json.loads((ROOT / 'app/distribution-version.json').read_text('utf-8'))['version']
 
 
 def sha(data):
@@ -27,7 +27,7 @@ def read_file(path, limit=64 * 1024 * 1024):
 
 def runtime_entries(root):
     entries = {}
-    names = ['LICENSE', 'COPYRIGHT', 'icons/CyCode.ico', 'icons/CyCode.png',
+    names = ['app/distribution-version.json', 'LICENSE', 'COPYRIGHT', 'icons/CyCode.ico', 'icons/CyCode.png',
              'app/core_entry.py', 'app/tool.py', 'app/core_host.py', 'app/core_updates.py', 'app/cyinstaller.py', 'app/cyinstaller-source.lock.json', 'app/contracts.py', 'app/CyTool.json',
              'app/MCPMethods.json', 'app/requirements.txt', 'app/cymcp-source.lock.json',
              'app/native_sdk.py', 'app/native_client.py', 'app/sdk_cli.py', 'app/scripts/migrate_legacy_jobs.py',
@@ -40,9 +40,7 @@ def runtime_entries(root):
              'app/Docs/CoreInstallation.md', 'app/Docs/CyInstaller.md', 'app/Docs/NativeAutomation.md', 'app/Docs/CoreManager.md', 'app/Docs/WindowsSecurity.md',
              'app/Docs/LargeProjects.md', 'app/Docs/AnalysisProgress.md',
              'app/Docs/CoreExtraction.md', 'app/Docs/AdvancedDebugging.md', 'app/Docs/CoreQuality.md',
-             'app/Docs/Benchmarks/core-capacity-20261111.json',
-             'app/Docs/Benchmarks/core-delivery-20261111.json', 'app/Docs/Benchmarks/cymcp-migration-20261119.json',
-             'app/Docs/Benchmarks/linux-delivery-20261127.json']
+]
     for name in names:
         entries[name] = read_file(root / name)
     skills = root / 'app/skills/cycode-core'
@@ -140,27 +138,32 @@ def write_archive(path, entries, version):
             archive.writestr(info, data)
 
 
-def installer(entries, version, output, engine=None, key=None, previous=None):
+def verify_engine(engine, platform):
+    engine = engine.resolve(strict=True)
+    locked = json.loads(read_file(ROOT / 'app/cyinstaller-source.lock.json'))['releaseAssets'][platform]
+    for name, digest in locked['binaries'].items():
+        if sha(read_file(engine.with_name(name))) != digest:
+            raise ValueError('CyInstaller differs from the verified release: ' + name)
+    return engine
+
+
+def installer(entries, version, output, engine=None, previous=None, *, platform='win-x64', executable=()):
     if json.loads(entries['core-distribution.json'])['state'] != 'complete':
-        raise ValueError('An agents-only archive cannot be labelled as a functional installer')
-    if engine is None or key is None:
-        raise ValueError('--installer requires --cyinstaller and --signing-key outside the checkout')
-    engine, key = engine.resolve(strict=True), key.resolve(strict=True)
-    if (key.is_relative_to(ROOT) or key.is_relative_to(output.resolve())
-            or any((folder / '.git').exists() for folder in key.parents)):
-        raise ValueError('Keep the private signing key outside the repository and release output')
-    if not engine.with_name('cyinstall-ui.exe').is_file():
-        raise ValueError('Build the matching CyInstaller UI next to its CLI')
+        raise ValueError('A complete native payload is required')
+    if json.loads(read_file(ROOT / '.cyinstaller/cyinstaller.json'))['signing'] != {'mode': 'github'}:
+        raise ValueError('This distribution requires explicit GitHub trust without a signing key')
+    engine = verify_engine(engine, platform)
     with tempfile.TemporaryDirectory(prefix='core-setup-', dir=output) as temporary:
         stage = Path(temporary) / 'files'
         for name, data in entries.items():
             target = stage / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+            if name in executable: target.chmod(0o755)
         destination = output / ('cyinstaller-' + version)
         command = [str(engine), '--json', 'release', '--manifest', str(ROOT / '.cyinstaller/cyinstaller.json'),
             '--changelog', str(ROOT / '.cyinstaller/CHANGELOG.md'), '--app-dir', str(stage), '--version', version,
-            '--out', str(destination), '--key', str(key)]
+            '--out', str(destination), '--platform', platform]
         if previous: command += ['--previous', str(previous)]
         subprocess.run(command, check=True)
     return destination
@@ -177,17 +180,18 @@ def main():
     parser.add_argument('--agents-only', action='store_true', help='Explicitly omit the native Core; not an active installation')
     parser.add_argument('--installer', action='store_true')
     parser.add_argument('--cyinstaller', type=Path, help='Production CyInstaller CLI with its matching UI')
-    parser.add_argument('--signing-key', type=Path, help='Private publisher.key outside the checkout')
-    parser.add_argument('--previous', type=Path, help='Previous signed CyInstaller update.json')
+    parser.add_argument('--previous', type=Path, help='Previous compatible GitHub-mode update.json')
     parser.add_argument('--tools-root', type=Path, help='Existing verified ripgrep installation; never downloaded by this command')
     parser.add_argument('--documentation', type=Path, help='Verified complete local CyDoc export')
     parser.add_argument('--manager-executable', type=Path, help='Built production CyUI Manager')
     parser.add_argument('--cyui-source', type=Path, help='Pinned Manager CyUI source, for license notices')
     args = parser.parse_args()
+    if args.version != VERSION:
+        parser.error('Version must match app/distribution-version.json')
     if args.agents_only and args.installer:
         parser.error('--installer requires the real native Core')
-    if args.installer and (args.cyinstaller is None or args.signing_key is None):
-        parser.error('--installer requires --cyinstaller and --signing-key')
+    if args.installer and args.cyinstaller is None:
+        parser.error('--installer requires --cyinstaller')
     git = ['git', '-c', 'safe.directory=' + ROOT.as_posix(), '-C', str(ROOT)]
     head = subprocess.check_output([*git, 'rev-parse', 'HEAD'], text=True).strip()
     dirty = subprocess.check_output([*git, 'status', '--porcelain', '--untracked-files=normal'], text=True)
@@ -202,17 +206,14 @@ def main():
     record = manifest(entries, args.version, args.revision, agents_only=args.agents_only)
     entries['core-distribution.json'] = (json.dumps(record, indent=2) + '\n').encode('utf-8')
     entries['INSTALL.md'] = entries['app/Docs/CoreInstallation.md']
-    suffix = 'agents-only.zip' if args.agents_only else 'windows-x64.zip'
-    archive = args.output / ('CyCodeCore-' + args.version + '-' + suffix)
-    write_archive(archive, entries, args.version)
-    results = [archive]
     if args.installer:
-        destination = installer(entries, args.version, args.output, args.cyinstaller, args.signing_key, args.previous)
-        print('Complete signed release: ' + str(destination))
-    checks = args.output / 'SHA256SUMS.txt'
-    if checks.exists():
-        raise ValueError('Existing checksum file preserved')
-    checks.write_text(''.join(sha(p.read_bytes()) + '  ' + p.name + '\n' for p in results), encoding='utf-8')
+        destination = installer(entries, args.version, args.output, args.cyinstaller, args.previous)
+        results = sorted(p for p in destination.iterdir() if p.is_file())
+    else:
+        suffix = 'agents-only.zip' if args.agents_only else 'unmanaged-windows-x64.zip'
+        archive = args.output / ('CyCodeCore-' + args.version + '-' + suffix)
+        write_archive(archive, entries, args.version)
+        results = [archive]
     print(json.dumps({'state': record['state'], 'assets': [str(p) for p in results],
                       'files': len(entries), 'nativeExecuted': False}, indent=2))
 

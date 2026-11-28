@@ -1,39 +1,40 @@
 ---
 id: mcp
-title: Connect an MCP client
-description: Connect to the running IDE with a read or editing identity.
-section: Work in CyCode
+title: Choose an MCP connection
+description: Select stdio, local HTTP or an existing native service.
+section: Core workflows
 order: 260
-parent: plugins
-revision: 8
+parent: core-agents
+revision: 9
+kind: guide
+previous: core-agents#connect
+next: native-automation#connect
 ---
-
-
 
 ## Connect {#connection}
 
-Core 0.1.5 uses native CyMCPSDK 0.7.0. Use Manager to configure a project-bound,
-read-only connection, or launch the native CLI with `--sdk --workspace <project>
---connection-state <private-root> --disable-plugins mcp`. No Python MCP server or
-embedded chat is required. Attaching through `--native-descriptor FILE` reuses
-an already-open Engine; `--bridge-config FILE --access read|edit mcp` connects to
-its private shared HTTP service. Do not publish endpoint tokens.
+A stdio client launches the installed `cycode_cli --sdk … mcp` for an existing
+project. An HTTP client connects to the real local `/mcp` URL of a running service.
+Free is the default; Protected/Token only require the matching token. The public
+`/.well-known/cymcp` announcement reports the path and token requirement without
+exposing credentials or tools. See [native connection and discovery](doc:native-automation#connect).
+
+Use [Manager](doc:core-manager#agents) for reviewed Windows configurations or the
+[agent configuration guide](doc:core-agents#configuration) for native alternatives.
+Client trust/loading is separate from writing its configuration.
 
 ## Operations and results {#operations}
 
-Five default MCP tools discover and call all 257 canonical operations. Search
-with `cy_tools_search`, load one contract with `cy_tools_describe`, then call
-`cy_tools_call` with `{"name":"documents_read","arguments":{"path":"Source/main.cpp"}}`.
-Large results provide private resources with complete chunk reads. Default access
-is read-only; host permissions and installed tools govern edits and other actions.
-Read actual document revisions, preview/apply native transactions and save explicitly.
+The compact gateway exposes five discovery/resource tools. Discover and describe
+one canonical operation, then call it with `cy_tools_call`. Parameters are validated;
+large results may be chunked and mutations may need job tracking. Read the actual
+job/result, not only transport success. [The public reference](doc:api-links#contract)
+contains all schemas. Legacy catalogue/envelope modes remain documented in
+[native automation](doc:native-automation#operations).
 
-Mutations and explicit jobs keep durable results across restarts. Interrupted
-actions are never automatically replayed. Legacy `code`/`full` profiles retain
-`op_<id>`, `cy_get_job`, `cy_cancel_job` and their job envelopes.
+## Shared headless Core {#headless}
 
-## Headless Core {#headless}
-
-See [native automation](native-automation#connect), [agent workflows](core-agents#connect)
-and [the public contracts](api-links#contract) for exact schemas, permissions,
-project index, semantic prerequisites, persistence and independent tuning options.
+An attached native/HTTP connection shares the existing Engine's live documents,
+revisions and Undo/Redo. A separate process is a different owner. Ending an MCP
+task does not save/discard a host editor's buffers. Core adds no chat or language
+model; the client owns its assistant. See [native ownership](doc:native-core#ownership).

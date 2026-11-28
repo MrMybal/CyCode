@@ -1,42 +1,50 @@
 ---
 id: overview
-title: CyCode
-description: Choose a task and start working in the IDE.
+title: CyCodeCore
+description: Understand the native Core, install it and choose a first task.
 section: Start here
 order: 0
-revision: 4
+revision: 5
+kind: guide
+previous:
+next: core-installation#distribution
 ---
 
-CyCode Core and the desktop interface are being separated. Read [the native architecture](doc:native-core#ownership) for current build/service ownership.
-
+CyCodeCore is the native code engine shared by applications and AI clients. It reads
+and indexes project files, connects real language/build/debug tools and prepares
+guarded document changes. It has a CLI and MCP service; it does not contain an IDE
+window, chat or language model.
 
 ## Start here {#getting-started}
 
-CyCode is a native IDE for code, projects and development tools. Start with the task you want to complete:
-
-- [Open a solution or project](doc:quickstart#first-work).
-- [Find your way around the interface](doc:tour#interface).
-- [Edit and save a document](doc:editing#documents).
-- [Find text, files or symbols](doc:search#find).
-- [Work on an Unreal project](doc:unreal#engine).
-- [Review and commit changes](doc:git#changes).
+- **First use:** [install Core](doc:core-installation#distribution), then [search a small project](doc:quickstart#first-work).
+- **Connect an AI client:** [configure an existing project](doc:core-agents#connect), choose its access profile and reload the client.
+- **Use the native APIs:** follow [CLI/MCP](doc:native-automation#connect) and the [public operation reference](doc:api-links#contract).
+- **Use an editor window:** see [CyCodeIDE and CyCodeReader](doc:host-workflows#choose). Their interface guides are kept in a separate branch of this manual.
 
 ## Platforms and tools {#platforms}
 
-The downloadable application package is for Windows x64. It needs the Visual C++ 2022 x64 runtime and an OpenGL 3.3 driver. Compilers, language servers, Git and debug adapters have their own installation requirements; see [language services](doc:languages#services).
+Core uses C++20 and needs no CyUI, SDL, OpenGL or GPU model. The Windows package
+includes its runtime and Manager. Linux x64 has a native Core and `.run` installer;
+the graphical Manager remains Windows-only. Current Linux validation covers Ubuntu
+24.04 x64, not every distribution. macOS/ARM64 delivery remains outside that scope.
 
-Use a separate application instance for a second project. Dockable panels can become real windows and move to another monitor.
+Compiler-backed C++ navigation needs clangd and real compiler commands. Compilers,
+debug adapters and revision-control clients are separate tools. Indexed text search
+can work before compiler analysis is ready. See [capabilities and limits](doc:limits#limits).
 
 ## Licence {#licensing}
 
-CyCode is GPL-3.0-only. Its libraries retain their own licences. See [licences](doc:licences#licence).
+CyCodeCore is GPL-3.0-only. Included libraries keep their own licences; see
+[licences](doc:licences#licence). A local unsigned executable and a signed update
+manifest describe different properties of a distribution.
 
-## Task guides {#task-guides}
+## Choose a workflow {#task-guides}
 
-- [Create a project](doc:project-templates#create) or [run its tasks](doc:project-tasks#tasks).
-- [Manage files and trash](doc:workspace-files#files).
-- [Explore symbols](doc:symbols#structure) and [diagnostics](doc:diagnostics#problems).
-- [Control a paused program](doc:debug-execution#stepping) and [advanced breakpoints](doc:debug-breakpoints#data).
-- [Inspect update storage/history](doc:update-storage#storage).
-- [Develop a revision-control provider](doc:custom-vcs#provider).
-- [Use this offline reader](doc:reader#open).
+- [Understand the components](doc:tour#interface).
+- [Search, prepare analysis and review an edit](doc:core-agents#index).
+- [Resume a large-project traversal](doc:analysis-progress#persistence).
+- [Read large text and manage transactions](doc:large-projects#storage).
+- [Install a dependency or reconnect a client](doc:core-manager#dependencies).
+- [Resolve a concrete problem](doc:troubleshooting#start).
+- [Use navigation, search and personal notes in this reader](doc:reader#navigate).

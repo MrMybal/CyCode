@@ -2,10 +2,16 @@
 id: projects
 title: Compiler et exécuter des projets
 description: Choisissez un adaptateur de projet, une cible et une configuration.
-section: Travailler dans CyCode
+section: Applications hôtes
 order: 120
-sourceRevision: 3
+sourceRevision: 4
+parent: host-workflows
 ---
+
+```callout
+{"type": "note", "title": "Contexte applicatif", "body": "Ce guide décrit l’interface de l’application hôte, pas une fenêtre intégrée à CyCodeCore. [Choisissez l’application hôte](doc:host-workflows#choose) avant de suivre ses menus et raccourcis."}
+```
+
 
 ## Choisir le projet {#projects}
 

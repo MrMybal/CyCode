@@ -72,6 +72,34 @@ def manifest(home):
     return record, hashlib.sha256(data).hexdigest()
 
 
+def portable_paths(root):
+    """Resolve an official portable receipt independently of cwd or registry."""
+    root = ordinary(root).resolve(strict=True)
+    engine = ordinary(root / '_cyinstall')
+    marker = engine / 'portable.json'
+    if not marker.exists():
+        return None
+    identity = json.loads(bounded(marker, 8192))
+    receipt = json.loads(bounded(engine / 'app-install.json', 65536))
+    if (identity.get('portable_format') != 1 or identity.get('app_id') != 'mrmybal.cycodecore'
+            or receipt.get('app_id') != identity['app_id'] or receipt.get('portable') is not True
+            or receipt.get('install_dir') != '.'):
+        raise ValueError('Invalid CyCodeCore portable registration')
+    paths = receipt.get('paths', {})
+    result = {}
+    for key in ('config', 'data', 'cache', 'logs'):
+        value = paths.get(key)
+        if (not isinstance(value, str) or not value or '\\' in value or ':' in value
+                or value.startswith('/') or any(p in ('', '.', '..') for p in value.split('/'))
+                or value.split('/')[0].casefold() == '_cyinstall'):
+            raise ValueError('Invalid portable storage path: ' + key)
+        path = ordinary(root / value).resolve()
+        if not path.is_relative_to(root) or path == root:
+            raise ValueError('Portable storage escaped its application folder')
+        result[key] = path
+    return result
+
+
 def installation_root(home):
     home = ordinary(home).resolve(strict=True)
     if home.parent.name.lower() == 'versions' and (home / 'core-distribution.json').is_file():

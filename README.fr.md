@@ -11,8 +11,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence du projet</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Paquet Core publié</sub><br><a href="https://github.com/MrMybal/CyCode/releases/tag/core-v0.1.6"><strong>0.1.6</strong></a><br><strong>PRÉVERSION DE DÉVELOPPEMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyCode/releases/download/core-v0.1.6/CyCodeCore-0.1.6-windows-x64-setup.exe"><strong>Installer CyCodeCore</strong></a><br><sub>Windows x64</sub><br><a href="https://github.com/MrMybal/CyCode/releases/download/core-v0.1.6/CyCodeCore-0.1.6-windows-x64.zip">ZIP portable</a></p>
+      <p><sub>Paquet Core publié</sub><br><a href="https://github.com/MrMybal/CyCode/releases/tag/v0.1.9"><strong>0.1.9</strong></a><br><strong>PRÉVERSION DE DÉVELOPPEMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-setup.exe"><strong>Installer CyCodeCore</strong></a><br><sub>Windows x64</sub><br><a href="https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-portable.zip">ZIP portable</a></p>
     </td>
   </tr>
 </table>
@@ -24,18 +24,20 @@ Un moteur de code natif C++20 pour les **agents IA, outils de développement et
 accessibles par bibliothèque C++, service en ligne de commande persistant ou
 registre CLI/MCP natif CyMCPSDK.
 
-> **PRÉVERSION DE DÉVELOPPEMENT · Paquet Core 0.1.6**
+> **PRÉVERSION DE DÉVELOPPEMENT · Paquet Core 0.1.9**
 >
 > L’installateur et le ZIP Windows publiés concernent le Core autonome.
-> La version 0.1.6 inclut CyMCPSDK 0.7.2, l’accès MCP local Free et quatre profils au choix, le catalogue de 257 opérations et les transactions natives communes.
-> Consulter les [notes de version et limites connues](https://github.com/MrMybal/CyCode/releases/tag/core-v0.1.6).
+> La version 0.1.9 inclut CyMCPSDK 0.7.5, l’accès MCP local Free et quatre profils au choix, le catalogue de 257 opérations et les transactions natives communes.
+> Consulter les [notes de version et limites connues](https://github.com/MrMybal/CyCode/releases/tag/v0.1.9).
 
 
 
 
-Les sources actuelles adoptent **CyInstaller** pour l’installation, les mises à jour signées et le retour arrière. Première migration dans un dossier vide : [guide](app/Docs/CyInstaller.md). Le téléchargement public 0.1.6 reste l’ancienne distribution Inno jusqu’à publication.
+**CyInstaller 0.1.0** gère installation, mises à jour et retour arrière en **mode GitHub** : dépôt configuré, HTTPS et SHA-256, sans clé de signature éditeur ni Windows Authenticode. [Guide de migration](https://mrmybal.github.io/CyCode/Documentation.html#/fr/cyinstaller).
 
-La distribution source Linux x64 est disponible pour validation locale : Core/MCP natif, installateur `.run` hors ligne et ZIP portable. Voir [l’installation Linux](app/Docs/CyInstaller.md#linux). Le Manager graphique reste réservé à Windows ; aucune nouvelle release publique n’est publiée.
+Téléchargements : [Setup Windows](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-setup.exe) · [Portable Windows](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-portable.zip) · [.run Ubuntu 24.04 x64](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-linux-x64-setup.run) · [.deb Linux](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-linux-x64.deb) · [Portable Linux](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-linux-x64-portable.zip).
+
+Chaque portable contient son propre moteur de mise à jour et conserve ses réglages dans son dossier après déplacement. Le Manager graphique reste réservé à Windows ; Linux fournit le Core/MCP natif et son lanceur. Une ancienne installation Ed25519/root exige une migration manuelle séparée, jamais une baisse automatique de confiance.
 
 ## Un Core, des applications distinctes
 
@@ -51,9 +53,9 @@ autonome à CyCodeReader. Les anciens téléchargements CyCode 0.2.x corresponde
 à l’application de bureau précédente. Les sources ajoutent `CyCode::PagedText`,
 lecture protégée par lignes/UTF-16, Enregistrer sous exclusif et récupération
 paginée explicite après crash. Le catalogue canonique expose 257 opérations
-publiques. Voir [les grands textes et projets](app/Docs/LargeProjects.md),
-[l’analyse persistante](app/Docs/AnalysisProgress.md) et
-[l’intégration native](app/Docs/CoreExtraction.md). Le paquet Windows 0.1.6 provient de ces sources natives maintenues.
+publiques. Voir [les grands textes et projets](https://mrmybal.github.io/CyCode/Documentation.html#/fr/large-projects),
+[l’analyse persistante](https://mrmybal.github.io/CyCode/Documentation.html#/fr/analysis-progress) et
+[l’intégration native](app/Docs/CoreExtraction.md). Le paquet Windows 0.1.9 provient de ces sources natives maintenues.
 Installer et reconnecter un client restent distincts de la mise à jour des sources.
 
 Le Core fonctionne sans CyUI, SDL, ImGui, OpenGL ni fenêtre d’IDE. Les applications
@@ -89,20 +91,19 @@ les grands projets est documenté séparément ; la campagne complète Unreal re
 
 ## Installation
 
-1. [Télécharger l’installateur CyCodeCore pour Windows x64](https://github.com/MrMybal/CyCode/releases/download/core-v0.1.6/CyCodeCore-0.1.6-windows-x64-setup.exe) et installer
+1. [Télécharger l’installateur CyCodeCore pour Windows x64](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-setup.exe) et installer
    pour l’utilisateur actuel. Aucun compte administrateur ni Python système n’est nécessaire.
 2. Ouvrir **CyCodeCore Manager** pour installer le skill, configurer les clients IA
    et gérer les mises à jour. Setup crée un nouveau moteur versionné et conserve les sessions actives.
    La vérification à l’ouverture de Windows reste une option distincte, décochée par défaut.
-3. Pour une installation portable, [extraire le ZIP complet](https://github.com/MrMybal/CyCode/releases/download/core-v0.1.6/CyCodeCore-0.1.6-windows-x64.zip).
+3. Pour une installation portable, [extraire le ZIP complet](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-portable.zip).
    Conserver le runtime, `app/`, les outils, notices et documentation à côté du moteur.
 
 Le paquet complet inclut le CLI natif, le runtime MSVC local, l’environnement
 CyMCPSDK natif, la bibliothèque standard CPython pour le Manager, ripgrep, le skill `cycode-core` pour les agents et
 le lecteur CyDoc hors ligne anglais/français. Les paquets ne sont pas signés.
-La distribution publiée cible Windows x64 ; le packaging Linux/macOS et les
-derniers changements demandent une validation séparée. Voir le
-[guide d’installation et de mise à jour](https://github.com/MrMybal/CyCode/blob/main/app/Docs/CoreInstallation.md).
+La distribution publiée cible Windows x64 ; les sources disposent aussi d’un périmètre natif Ubuntu 24.04 x64 validé localement. macOS et les autres distributions restent à valider. Voir le
+[guide d’installation et de mise à jour](https://mrmybal.github.io/CyCode/Documentation.html#/fr/core-installation/distribution).
 
 ### Connecter un agent IA
 
@@ -126,17 +127,32 @@ L’hôte choisit le projet et le profil d’accès. Free autorise les opératio
 les profils contrôlés gardent les droits d’édition, processus, VCS, plugins et paramètres.
 Arguments, révisions et fichiers restent validés. Les serveurs de langage et outils de compilation/débogage nécessaires
 doivent être installés. Aucun tchat n’est ajouté au Core.
-[Guide CLI/MCP natif](app/Docs/NativeAutomation.md).
+[Guide CLI/MCP natif](https://mrmybal.github.io/CyCode/Documentation.html#/fr/native-automation).
 
-Le [guide du gestionnaire](app/Docs/CoreManager.md) explique les profils, la
+Le [guide du gestionnaire](https://mrmybal.github.io/CyCode/Documentation.html#/fr/core-manager) explique les profils, la
 migration des configurations gérées et les mises à jour versionnées. Le
-[guide des agents](app/Docs/Agents.md) conserve la configuration stdio manuelle,
+[guide des agents](https://mrmybal.github.io/CyCode/Documentation.html#/fr/core-agents) conserve la configuration stdio manuelle,
 les permissions, les jobs et le service partagé de l’IDE. Le script historique
 `install_core_agents.py` reste disponible dans le moteur sélectionné pour Codex.
 
+## Documentation
+
+Le manuel utilise **CyDoc 0.2.0**, avec des éditions anglaise et française complètes.
+
+- [Présentation](https://mrmybal.github.io/CyCode/Documentation.html#/fr/overview) · [Première recherche indexée](https://mrmybal.github.io/CyCode/Documentation.html#/fr/quickstart/first-work).
+- [Installer et mettre à jour](https://mrmybal.github.io/CyCode/Documentation.html#/fr/core-installation/distribution) · [Connecter un client](https://mrmybal.github.io/CyCode/Documentation.html#/fr/core-agents/connect).
+- [Dépannage](https://mrmybal.github.io/CyCode/Documentation.html#/fr/troubleshooting/start) · [Référence publique des opérations](https://mrmybal.github.io/CyCode/Documentation.html#/fr/api-links/contract).
+
+Le paquet hors ligne ouvre directement `app/Documentation/Documentation.html`
+avec son `DocData/` complet, sans serveur ni Internet. Les contrôles du lecteur,
+schémas de composants et distinctions Core/applications hôtes y sont expliqués.
+Les consignes IA restent séparées dans `Documentation/DocAI.md`, sans page de
+navigation/recherche utilisateur. Régénération locale : `python -B app/scripts/build_documentation.py`.
+Cette mise à jour source ne déploie pas le lecteur public et ne remplace pas les binaires publiés.
+
 ## Sources, compilation et intégration
 
-Les sources intègrent **CyMCPSDK 0.7.5** et la découverte MCP locale publique ; le build demande les fichiers de développement libcurl avec TLS. Le paquet publié 0.1.6 précède cette évolution. Voir [l’automatisation native](app/Docs/NativeAutomation.md).
+Les sources intègrent **CyMCPSDK 0.7.5** et la découverte MCP locale publique ; le build demande les fichiers de développement libcurl avec TLS. Voir [l’automatisation native](https://mrmybal.github.io/CyCode/Documentation.html#/fr/native-automation).
 
 <details>
 <summary>Compiler le Core natif sans dépendances graphiques</summary>
@@ -154,7 +170,7 @@ cmake -S . -B runtime/core -DBUILD_TESTING=OFF
 cmake --build runtime/core --config Release --target cycode_cli
 ```
 
-Utiliser le tag `core-v0.1.6` pour reproduire les sources de la préversion publiée.
+Utiliser le tag `v0.1.9` pour reproduire les sources de la préversion publiée.
 Les builds ordinaires ne lancent ni tests natifs ni application. GitHub Actions
 reste désactivé. Le [guide d’intégration native](https://github.com/MrMybal/CyCode/blob/main/app/Docs/CoreExtraction.md)
 décrit les composants, l’intégration et le service persistant stdio/loopback.
@@ -167,7 +183,7 @@ L’API source ne constitue pas une ABI binaire C++ stable.
 Le [manuel HTML français](https://mrmybal.github.io/CyCode/Documentation.html#/fr/overview)
 conserve le lecteur CyDoc, la recherche, les images et le choix de langue. Le
 manuel des applications hébergé contient des éléments de l’ancien IDE ; utiliser
-les guides actuels d’[installation du Core](https://github.com/MrMybal/CyCode/blob/main/app/Docs/CoreInstallation.md),
+les guides actuels d’[installation du Core](https://mrmybal.github.io/CyCode/Documentation.html#/fr/core-installation/distribution),
 d’[intégration native](https://github.com/MrMybal/CyCode/blob/main/app/Docs/CoreExtraction.md) et le
 [catalogue des méthodes](https://github.com/MrMybal/CyCode/blob/main/app/MCPMethods.json) pour le moteur publié.
 Le lecteur du paquet complet s’ouvre aussi localement par `file://`, sans serveur.
@@ -207,7 +223,7 @@ composants et ne remplace pas les notices complètes.
 
 ## Références
 
-- [Version publiée du Core et empreintes](https://github.com/MrMybal/CyCode/releases/tag/core-v0.1.6) · [Toutes les versions](https://github.com/MrMybal/CyCode/releases).
+- [Version publiée du Core et empreintes](https://github.com/MrMybal/CyCode/releases/tag/v0.1.9) · [Toutes les versions](https://github.com/MrMybal/CyCode/releases).
 - [Sources du Core natif](https://github.com/MrMybal/CyCode/tree/main) · [Suivi des problèmes](https://github.com/MrMybal/CyCode/issues).
 - [CyCodeIDE](https://github.com/MrMybal/CyCodeIDE) · [CyCodeReader](https://github.com/MrMybal/CyCodeReader).
 - [Manuel français](https://mrmybal.github.io/CyCode/Documentation.html#/fr/overview) · [English manual](https://mrmybal.github.io/CyCode/Documentation.html#/en/overview).
@@ -216,8 +232,8 @@ composants et ne remplace pas les notices complètes.
 <summary><strong>AI Usage</strong></summary>
 
 - [Commencer ici : instructions du projet Core](https://github.com/MrMybal/CyCode/blob/main/app/AGENTS.md) — responsabilités et conventions du dépôt.
-- [Guide des agents](https://github.com/MrMybal/CyCode/blob/main/app/Docs/Agents.md) — démarrage persistant, contexte du compilateur, jobs MCP et changements protégés.
-- [Installer et mettre à jour](https://github.com/MrMybal/CyCode/blob/main/app/Docs/CoreInstallation.md) — paquets, skills et enregistrement des projets.
+- [Guide des agents](https://github.com/MrMybal/CyCode/blob/main/app/skills/cycode-core/SKILL.md) — démarrage persistant, contexte du compilateur, jobs MCP et changements protégés.
+- [Installer et mettre à jour](https://mrmybal.github.io/CyCode/Documentation.html#/fr/core-installation/distribution) — paquets, skills et enregistrement des projets.
 - [Intégrer la bibliothèque native](https://github.com/MrMybal/CyCode/blob/main/app/Docs/CoreExtraction.md) — composants, API source et périmètre des validations.
 - [Schémas des opérations](https://github.com/MrMybal/CyCode/blob/main/app/MCPMethods.json) — opérations prises en charge et leurs véritables contrats.
 
