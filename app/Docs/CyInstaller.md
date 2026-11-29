@@ -8,8 +8,9 @@ against GitHub asset digests and SHA256SUMS before execution. Their exact hashes
 are locked in app/cyinstaller-source.lock.json. Native API contract stays 0.2.3;
 app/distribution-version.json owns the delivery version printed by the CLI.
 
-Permanent ID: mrmybal.cycodecore. Existing installed default roots and AppData/XDG
-paths are preserved. Explicit signing.mode=github trusts configured MrMybal/CyCode,
+Permanent ID: mrmybal.cycodecore. Existing installation roots and AppData/XDG
+paths are preserved; new default folders use the real product name CyCodeCore.
+Explicit signing.mode=github trusts configured MrMybal/CyCode,
 HTTPS and SHA-256. No publisher key, --key, signature file or token is used.
 This is not Authenticode or a cryptographic publisher signature.
 
@@ -22,6 +23,32 @@ Ed25519/root refuses ordinary GitHub-mode updates. Do not replace old trust stat
 delete receipts or pass a signed previous manifest to downgrade it.
 Public core-v0.1.1 through core-v0.1.6 predate CyInstaller. Their Git tags remain
 historical after the owner-requested removal of obsolete release downloads.
+
+## Installation directory {#install-directory}
+
+The default final folder is CyCodeCore, without an installer suffix. Per-user
+defaults retain their parents: `%LOCALAPPDATA%/Programs/CyCodeCore` on Windows
+and `~/.local/opt/CyCodeCore` for Linux .run. Machine installs use the existing
+`{programfiles}` parent; the native Debian package retains its package-owned
+`/opt/mrmybal.cycodecore` location. `install.allow_custom_dir` stays explicitly
+true: Setup accepts another permitted location, without forcing Program Files.
+Shortcut and uninstall display names use CyCodeCore (or its Manager component).
+
+Already-managed installations keep their actual folder, including a previously
+suffixed one. Updating the manifest does not relocate them or reset their data,
+settings or GitHub trust. Keep using their own `_cyinstall` engine. Never rename
+an installed folder or edit receipts/registry paths to simulate a move.
+
+If the normal destination is occupied by an old installation, save work, close
+clients, back up its configuration/data outside both program roots and verify
+the backup. Run that installation's verified uninstaller before Setup. Preserve
+any remaining user files outside the target and confirm it is available; never
+delete unidentified files or invent a suffixed destination. Install in the normal
+folder or the user's explicitly chosen empty location, restore only application
+data/settings, and reconnect clients through the Manager's reviewed registration.
+Do not restore old `_cyinstall` metadata or stale executable paths. Keep the
+backup until real operations and settings have been checked. Relocation is
+optional for existing managed copies and is never performed by this correction.
 
 ## Update lifecycle {#updates}
 
@@ -63,6 +90,26 @@ payloads, engines, manifest/assets, update.json and sums must be available toget
 No benchmark/control reports, private fixtures, caches or signing keys are shipped.
 Use --previous only with a compatible GitHub-mode predecessor. The first public
 CyInstaller release has no managed predecessor.
+
+For a packaging/documentation-only correction, reuse the already verified release
+instead of rebuilding Core or Manager. Keep the application version, pin the
+clean packaging commit, and run this on each corresponding platform (existing
+WSL is suitable for Linux):
+
+```text
+python -B app/scripts/repackage_core.py --previous-release <verified-0.1.9-assets> --revision <packaging-SHA> --cyinstaller <verified-engine>/cyinstall.exe --output <new-Windows-output>
+python3 -B app/scripts/repackage_core.py --previous-release <verified-0.1.9-assets> --revision <packaging-SHA> --cyinstaller <verified-engine>/cyinstall --output <new-Linux-output>
+```
+
+The command checks the previous checksums, application inventory, identity,
+storage and trust. It reuses all executable/runtime bytes, updates the human
+guide/reader, records `binarySourceRevision` separately from the packaging SHA,
+and delegates all installed/portable artifacts to the official engine. Merge
+platform outputs and regenerate combined update metadata/checksums as above.
+Validate default, custom and existing destinations with the opt-in
+`verify_installer_directories.py --release <assets> --previous-release <original-assets> --work <new-private-directory>`.
+Replace all affected assets of v0.1.9 together after validation; retain only one
+public release and keep its original binary-source tag/history.
 
 ## Verification and remaining scope {#validation}
 

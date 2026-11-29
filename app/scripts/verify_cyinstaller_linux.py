@@ -25,7 +25,7 @@ def main():
     shutil.copytree(a.releases, repo)
     for file in repo.rglob('*.run'): file.chmod(0o755)
     sandbox = work / 'sandbox'; home = sandbox / 'home'
-    root = home / '.local/opt/CyCodeCore-CyInstaller'
+    root = home / '.local/opt/CyCodeCore'
     env = {**os.environ, 'CYI_SANDBOX':str(sandbox), 'CYI_RELEASES_DIR':str(work / 'releases'),
            'XDG_DATA_HOME':str(home / '.local/share'), 'XDG_CONFIG_HOME':str(home / '.config'),
            'PYTHONDONTWRITEBYTECODE':'1', 'LANG':'C.UTF-8'}
@@ -127,7 +127,7 @@ def main():
     # receipt/data or cached update from the first installation.
     for kind in (('wizard', 'online') if a.gui else ('online',)):
         fresh = work / (kind+'-sandbox'); fresh_home = fresh / 'home'
-        fresh_root = fresh_home / '.local/opt/CyCodeCore-CyInstaller'
+        fresh_root = fresh_home / '.local/opt/CyCodeCore'
         fresh_env = {**env, 'CYI_SANDBOX':str(fresh),
             'XDG_DATA_HOME':str(fresh_home / '.local/share'), 'XDG_CONFIG_HOME':str(fresh_home / '.config')}
         command = ([str(setup), '--dir',str(fresh_root)] if kind == 'wizard' else

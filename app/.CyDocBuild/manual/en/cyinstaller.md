@@ -4,7 +4,7 @@ title: Install and update with CyInstaller
 section: Installation and updates
 parent: core-installation
 order: 10
-revision: 6
+revision: 7
 description: Migrate safely, check verified updates and recover a managed installation.
 kind: guide
 previous: core-installation#distribution
@@ -36,9 +36,31 @@ GitHub-mode update**. Keep its trust state intact: use the separate manual
 installation above, then review/rebind connections and settings. Do not replace
 its receipt, delete its trust information or force an ordinary update.
 
-Default installed roots remain `%LOCALAPPDATA%/Programs/CyCodeCore-CyInstaller`
-and `~/.local/opt/CyCodeCore-CyInstaller`. Installed Manager state retains its
+New installed roots are `%LOCALAPPDATA%/Programs/CyCodeCore`
+and `~/.local/opt/CyCodeCore`. Installed Manager state retains its
 existing AppData/XDG location. Normal uninstall keeps data and configuration.
+
+## Choose an installation directory {#install-directory}
+
+The final folder is **CyCodeCore**. Its usual parent stays unchanged, and Setup
+lets you choose another permitted location: Program Files is not mandatory.
+Machine Windows installs propose `%PROGRAMFILES%/CyCodeCore`; the Debian package
+retains its package-owned `/opt/mrmybal.cycodecore` location.
+
+Already-managed copies keep their actual directory, including an older suffixed
+one. This correction does not move them, change their data or reset their trust.
+Continue updating with their own engine. Never rename an installed folder or
+edit receipts/registry paths to simulate relocation.
+
+If the normal destination is occupied, close clients, back up configuration and
+data outside both program folders, verify the backup, then run the old
+installation's verified uninstaller before Setup. Preserve remaining user files
+outside the target and confirm it is available; do not delete unidentified files
+or invent a suffixed destination. Install in the normal folder or an explicitly
+chosen empty location, restore only application data/settings, and re-register
+clients through the Manager's reviewed controls. Do not restore old `_cyinstall`
+metadata or stale executable paths. Keep the backup until real operations and
+settings have been checked. Existing managed copies do not need relocation.
 
 ## Check, download and apply {#updates}
 

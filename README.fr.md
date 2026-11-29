@@ -35,6 +35,13 @@ registre CLI/MCP natif CyMCPSDK.
 
 **CyInstaller 0.1.0** gère installation, mises à jour et retour arrière en **mode GitHub** : dépôt configuré, HTTPS et SHA-256, sans clé de signature éditeur ni Windows Authenticode. [Guide de migration](https://mrmybal.github.io/CyCode/Documentation.html#/fr/cyinstaller).
 
+Les nouvelles installations proposent un dossier nommé **CyCodeCore** et le Setup
+permet de choisir un autre emplacement. Les paquets **0.1.9** corrigés réutilisent
+les binaires validés ; les installations existantes gardent leur dossier, leurs
+réglages et leur confiance. Une destination héritée occupée exige une sauvegarde
+et une désinstallation/migration vérifiée avant le Setup ; aucun suffixe ajouté
+ne contourne ce contrôle.
+
 Téléchargements : [Setup Windows](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-setup.exe) · [Portable Windows](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-portable.zip) · [.run Ubuntu 24.04 x64](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-linux-x64-setup.run) · [.deb Linux](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-linux-x64.deb) · [Portable Linux](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-linux-x64-portable.zip).
 
 Chaque portable contient son propre moteur de mise à jour et conserve ses réglages dans son dossier après déplacement. Le Manager graphique reste réservé à Windows ; Linux fournit le Core/MCP natif et son lanceur. Une ancienne installation Ed25519/root exige une migration manuelle séparée, jamais une baisse automatique de confiance.

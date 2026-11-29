@@ -31,7 +31,7 @@ def main():
            'LOCALAPPDATA': str(sandbox / 'LocalAppData'), 'APPDATA': str(sandbox / 'AppData'),
            'PYTHONDONTWRITEBYTECODE': '1'}
     repo = releases / 'MrMybal/CyCode'
-    root = sandbox / 'LocalAppData/Programs/CyCodeCore-CyInstaller'
+    root = sandbox / 'LocalAppData/Programs/CyCodeCore'
     engine = args.engine.resolve()
     checks = []
 

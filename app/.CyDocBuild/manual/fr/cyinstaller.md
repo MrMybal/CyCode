@@ -4,7 +4,7 @@ title: Installer et mettre à jour avec CyInstaller
 section: Installation et mises à jour
 parent: core-installation
 order: 10
-sourceRevision: 6
+sourceRevision: 7
 description: Migrer, vérifier les mises à jour vérifiées et récupérer une installation gérée.
 kind: guide
 previous: core-installation#distribution
@@ -38,10 +38,36 @@ manuelle séparée ci-dessus, puis examinez le raccordement des clients et régl
 Ne remplacez pas son reçu, n’effacez pas sa confiance et ne forcez pas une
 mise à jour ordinaire.
 
-Les dossiers installés par défaut restent
-`%LOCALAPPDATA%/Programs/CyCodeCore-CyInstaller` et
-`~/.local/opt/CyCodeCore-CyInstaller`. Le Manager installé conserve son
+Les nouvelles installations proposent
+`%LOCALAPPDATA%/Programs/CyCodeCore` et
+`~/.local/opt/CyCodeCore`. Le Manager installé conserve son
 emplacement AppData/XDG. La désinstallation normale préserve données et réglages.
+
+## Choisir le dossier d'installation {#install-directory}
+
+Le dossier final s'appelle **CyCodeCore**. Son parent habituel reste inchangé et
+le Setup permet de choisir un autre emplacement autorisé : Program Files n'est
+pas imposé. L'installation Windows pour la machine propose
+`%PROGRAMFILES%/CyCodeCore` ; le paquet Debian conserve son emplacement géré
+par le paquet, `/opt/mrmybal.cycodecore`.
+
+Les copies déjà gérées gardent leur dossier actuel, même s'il portait un suffixe.
+Ce correctif ne les déplace pas, ne change pas leurs données et ne réinitialise
+pas leur confiance. Continuez avec leur propre moteur de mise à jour. Ne renommez
+jamais un dossier installé et ne modifiez pas reçus ou registre pour simuler un
+déplacement.
+
+Si la destination normale est occupée, fermez les clients, sauvegardez réglages
+et données hors des deux dossiers du programme, vérifiez cette sauvegarde, puis
+exécutez le désinstalleur vérifié de l'ancienne installation avant le Setup.
+Conservez les fichiers utilisateur restants hors de la cible et vérifiez qu'elle
+est disponible ; ne supprimez aucun fichier non identifié et n'inventez pas de
+suffixe. Installez dans le dossier normal ou un emplacement vide explicitement
+choisi, restaurez uniquement données/réglages applicatifs, puis réenregistrez les
+clients avec les contrôles examinés du Manager. Ne restaurez ni ancien dossier
+`_cyinstall` ni chemins d'exécutables périmés. Gardez la sauvegarde jusqu'à la
+vérification des opérations réelles et des réglages. Une copie gérée existante
+n'a pas besoin d'être déplacée.
 
 ## Vérifier, télécharger et appliquer {#updates}
 

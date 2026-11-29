@@ -699,7 +699,7 @@
       "kind": "user-workflow",
       "target": "cyinstaller#contract",
       "legacyId": "reference-app-docs-cyinstaller",
-      "sourceSha256": "6bf47ced4f6db220c7f52f76e740ad8ff5e61c5ffec59c115c932c3d23c206aa"
+      "sourceSha256": "c9faa02f19c0dc04b4b4465a1376784d04c4c30902eef8d38465d5a7b28d25d2"
     }
   ]
 }

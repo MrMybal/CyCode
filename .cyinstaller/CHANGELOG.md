@@ -4,6 +4,7 @@
 <!-- cyinstaller: severity=recommended -->
 
 - Publish current native Core and CyMCPSDK 0.7.5 on Windows and Ubuntu 24.04 x64.
+- Correct new installation folders and startup labels to CyCodeCore, retain custom locations and all existing installed paths; repackage 0.1.9 without recompiling application binaries.
 - Use explicit GitHub HTTPS/SHA-256 verification, without a publisher signing key.
 - Add autonomous managed portables, Linux .run and local .deb installers.
 - Keep portable settings, dependencies and updater state within each movable copy.

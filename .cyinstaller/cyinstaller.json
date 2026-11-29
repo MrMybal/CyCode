@@ -35,8 +35,8 @@
     ],
     "default_scope": "user",
     "default_dir": {
-      "user": "{programs}/CyCodeCore-CyInstaller",
-      "machine": "{programfiles}/CyCodeCore-CyInstaller"
+      "user": "{programs}/{app.name}",
+      "machine": "{programfiles}/{app.name}"
     },
     "allow_custom_dir": true,
     "launch_after_install": true
@@ -162,7 +162,7 @@
       },
       {
         "location": "startup",
-        "name": "CyCodeCore-CyInstaller",
+        "name": "CyCodeCore",
         "target": "{install_dir}/tools/python/pythonw.exe",
         "args": "-B \"{install_dir}/apps/CyCodeManager/main.py\" --background",
         "option": "start_with_windows",
