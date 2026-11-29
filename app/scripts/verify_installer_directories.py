@@ -69,7 +69,7 @@ def main():
         engine(root, env, 'startup')
         assert run([root / ('cycode_cli' + suffix), '--version'], env).stdout.startswith('CyCode ' + version)
         if windows:
-            result = run([root / 'tools/python/python.exe', '-B', root / 'app/manager_backend.py',
+            result = run([root / 'tools/python/python.exe', '-B', '-X', 'utf8', root / 'app/manager_backend.py',
                           '--home', root, '--request', json.dumps({'action': 'snapshot'})], env)
             assert Path(json.loads(result.stdout.splitlines()[-1])['value']['root']) == root
         else:
