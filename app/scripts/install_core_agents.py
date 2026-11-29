@@ -155,6 +155,11 @@ def install_skill(home, destination):
 
 
 def configure(home, workspace, interpreter, skill_home, access=None, enabled=False, state_dir=None, config_path=None, access_profile=None):
+    import sys
+    application = str(Path(__file__).resolve().parents[1])
+    if application not in sys.path:
+        sys.path.insert(0, application)
+    from core_installation import native_data_directory
     home = ordinary(home).resolve(strict=True)
     workspace = ordinary(workspace).resolve(strict=True)
     if not workspace.is_dir():
@@ -167,12 +172,13 @@ def configure(home, workspace, interpreter, skill_home, access=None, enabled=Fal
         raise ValueError('Missing private interpreter')
     config = ordinary(config_path or workspace / '.codex/config.toml')
     key = digest((str(workspace) + '\n' + str(config)).encode('utf-8'))[:20]
-    state = ordinary(state_dir or home / 'agent-state') / key
+    default_state = native_data_directory(home).parent / 'agent-state'
+    state = ordinary(state_dir or default_state) / key
     receipt_file = state / 'connection.json'
     previous = json.loads(bounded(receipt_file)) if receipt_file.exists() else {}
     before = bounded(config) if config.exists() else None
     # Versioned payloads must not start a second SDK runtime in the live old data root.
-    current_state = ordinary(home / 'agent-state') / key
+    current_state = ordinary(default_state) / key
     current_receipt = current_state / 'connection.json'
     current_before = bounded(current_receipt) if current_receipt.exists() else None
     if current_receipt != receipt_file and current_before is not None:

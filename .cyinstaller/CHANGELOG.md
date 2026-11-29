@@ -7,6 +7,7 @@
 - Use explicit GitHub HTTPS/SHA-256 verification, without a publisher signing key.
 - Add autonomous managed portables, Linux .run and local .deb installers.
 - Keep portable settings, dependencies and updater state within each movable copy.
+- Keep machine-install SDK jobs, settings, agent receipts and private dependencies in per-user data directories; no writes to the immutable program directory.
 - Update the complete offline English/French manual to CyDoc 0.2.0.
 - Existing Ed25519/root installations require a separate manual migration; trust is never downgraded by an update.
 

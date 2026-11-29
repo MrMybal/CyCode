@@ -10,7 +10,7 @@ import shutil
 import stat
 import tempfile
 import zipfile
-from core_installation import installation_root, management_lock
+from core_installation import installation_root, management_lock, native_data_directory
 from scripts.install_core_agents import ordinary, bounded, atomic
 
 MAX_EXPANDED = 512 * 1024 * 1024
@@ -41,7 +41,15 @@ def catalogue():
 
 
 def selection(root):
-    folder = ordinary(root / 'dependencies/clangd')
+    primary = ordinary(native_data_directory(root).parent / 'dependencies/clangd')
+    previous = ordinary(root / 'dependencies/clangd')
+    for folder in dict.fromkeys((primary, previous)):
+        selected = selection_in(folder)
+        if selected is not None: return selected
+    return None
+
+
+def selection_in(folder):
     pointer = folder / 'current.json'
     if not pointer.is_file():
         return None
@@ -73,7 +81,7 @@ def inspect(home, *, root=None):
         if p and Path(p).is_absolute() and Path(p).is_file()), None)
     tools = [{'id': 'clangd', 'requiredFor': 'C/C++ semantic analysis', 'state': 'installed' if found else 'missing',
               'selection': found, 'managed': managed, 'issue': issue, 'download': catalogue(),
-              'installationDirectory': str(root / 'dependencies/clangd'), 'automaticInstall': os.name == 'nt' and host_architecture().lower() in ('amd64', 'x86_64')}]
+              'installationDirectory': str(native_data_directory(root).parent / 'dependencies/clangd'), 'automaticInstall': os.name == 'nt' and host_architecture().lower() in ('amd64', 'x86_64')}]
     for name, use, page, bundled in [
         ('rg', 'Project text search', 'https://github.com/BurntSushi/ripgrep/releases', home / 'tools/rg.exe'),
         ('git', 'Git repositories', 'https://git-scm.com/downloads', None),
@@ -156,7 +164,7 @@ def install(home, *, root=None, accepted=False, cancelled=lambda: False, progres
     lock = catalogue()
     if cancelled(): raise RuntimeError('clangd installation cancelled')
     root = ordinary(root or installation_root(home))
-    folder = ordinary(root / 'dependencies/clangd')
+    folder = ordinary(native_data_directory(root).parent / 'dependencies/clangd')
     with management_lock(folder):
         destination = ordinary(folder / lock['version'])
         if not destination.exists():

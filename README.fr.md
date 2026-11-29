@@ -94,15 +94,15 @@ les grands projets est documenté séparément ; la campagne complète Unreal re
 1. [Télécharger l’installateur CyCodeCore pour Windows x64](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-setup.exe) et installer
    pour l’utilisateur actuel. Aucun compte administrateur ni Python système n’est nécessaire.
 2. Ouvrir **CyCodeCore Manager** pour installer le skill, configurer les clients IA
-   et gérer les mises à jour. Setup crée un nouveau moteur versionné et conserve les sessions actives.
+   et gérer les mises à jour. Setup utilise CyInstaller ; enregistrez le travail et fermez normalement les clients avant remplacement.
    La vérification à l’ouverture de Windows reste une option distincte, décochée par défaut.
 3. Pour une installation portable, [extraire le ZIP complet](https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-portable.zip).
    Conserver le runtime, `app/`, les outils, notices et documentation à côté du moteur.
 
 Le paquet complet inclut le CLI natif, le runtime MSVC local, l’environnement
 CyMCPSDK natif, la bibliothèque standard CPython pour le Manager, ripgrep, le skill `cycode-core` pour les agents et
-le lecteur CyDoc hors ligne anglais/français. Les paquets ne sont pas signés.
-La distribution publiée cible Windows x64 ; les sources disposent aussi d’un périmètre natif Ubuntu 24.04 x64 validé localement. macOS et les autres distributions restent à valider. Voir le
+le lecteur CyDoc hors ligne anglais/français. La vérification utilise GitHub, HTTPS et SHA-256, sans signature Authenticode.
+La distribution cible Windows x64 et Ubuntu 24.04 x64. macOS et les autres distributions restent à valider. Voir le
 [guide d’installation et de mise à jour](https://mrmybal.github.io/CyCode/Documentation.html#/fr/core-installation/distribution).
 
 ### Connecter un agent IA

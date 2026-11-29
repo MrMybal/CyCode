@@ -1,4 +1,5 @@
 #include "cycode/Tools.h"
+#include "cycode/DataPaths.h"
 #include "cycode/Process.h"
 #include <algorithm>
 #include <cctype>
@@ -126,6 +127,33 @@ std::filesystem::path installationRoot() {
     }
     return {};
 }
+fs::path coreDataDirectory(const fs::path& installation) {
+    const auto metadata = installation / "_cyinstall/app-install.json";
+    std::error_code ec;
+    if (!fs::is_regular_file(metadata, ec)) return installation / "data";
+    const auto size = fs::file_size(metadata, ec);
+    if (ec || size > 65536) throw std::runtime_error("Invalid Core installation metadata; repair with Setup");
+    std::ifstream stream(metadata, std::ios::binary);
+    const auto registration = nlohmann::json::parse(stream);
+    if (registration.value("app_id", "") != "mrmybal.cycodecore" ||
+        registration.value("scope", "") != "machine" || registration.value("portable", false))
+        return installation / "data";
+#ifdef _WIN32
+    auto base = environment("LOCALAPPDATA");
+    if (!base.is_absolute()) {
+        const auto home = environment("USERPROFILE");
+        if (home.is_absolute()) base = home / "AppData/Local";
+    }
+#else
+    auto base = environment("XDG_DATA_HOME");
+    if (!base.is_absolute()) {
+        const auto home = environment("HOME");
+        if (home.is_absolute()) base = home / ".local/share";
+    }
+#endif
+    if (!base.is_absolute()) throw std::runtime_error("A machine Core requires an absolute per-user data directory");
+    return base / "CyCodeCore/native/data";
+}
 std::string toolPath(const std::string &name) {
     auto input = utf8Path(name);
     if (input.is_absolute()) return name;
@@ -141,7 +169,11 @@ std::string toolPath(const std::string &name) {
         for (auto owned : {environment("CYCODE_CORE_HOME"), root}) {
             if (!owned.is_absolute()) continue;
             if (owned.parent_path().filename() == "versions") owned = owned.parent_path().parent_path();
-            const auto folder = owned / "dependencies/clangd";
+            auto dataOwner = coreDataDirectory(owned).parent_path();
+            std::vector<fs::path> owners{dataOwner};
+            if (dataOwner != owned) owners.push_back(owned);
+            for (const auto& dependencyOwner : owners) {
+            const auto folder = dependencyOwner / "dependencies/clangd";
             const auto pointer = folder / "current.json";
             std::error_code ec;
             const auto bytes = fs::file_size(pointer, ec);
@@ -156,6 +188,7 @@ std::string toolPath(const std::string &name) {
                 if (selected.value("format", "") == "cycode-clangd/1" && safe)
                     candidates.push_back(folder / version / "bin" / filename);
             } catch (const std::exception &) { /* A broken selection never becomes a guessed path. */ }
+            }
         }
     }
     // Release archives keep their explicitly packaged tools outside the private

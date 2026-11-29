@@ -13,7 +13,7 @@ import tomllib
 import uuid
 
 from agent_config import Document
-from core_installation import current_payload, installation_root, verify_payload, management_lock, manifest, portable_paths
+from core_installation import current_payload, installation_root, verify_payload, management_lock, manifest, portable_paths, native_data_directory
 from scripts import install_core_agents as shared
 
 
@@ -139,7 +139,7 @@ class Manager:
         if versions.is_dir():
             homes += [shared.ordinary(p) for p in sorted(versions.iterdir()) if p.is_dir() and not p.is_symlink()][:128]
         for home in homes:
-            folder = shared.ordinary(home / 'agent-state')
+            folder = shared.ordinary(native_data_directory(home).parent / 'agent-state')
             if not folder.is_dir():
                 continue
             paths = sorted(folder.glob('*/connection.json'))
@@ -340,13 +340,13 @@ class Manager:
             before = shared.bounded(previous) if previous.exists() else None
             migrated.update(json.loads(before) if before else {})
             plan.put(previous, (json.dumps(migrated, indent=2) + '\n').encode(), before)
-        settings = old.root / 'data/settings'
+        settings = native_data_directory(old.root) / 'settings'
         if settings.is_dir():
             files = sorted(settings.rglob('*.json'))
             if len(files) > 128: raise ValueError('Too many legacy settings files; review manually')
             for source in files:
                 source = shared.ordinary(source)
-                destination = shared.ordinary(self.root / 'data/settings' / source.relative_to(settings))
+                destination = shared.ordinary(native_data_directory(self.root) / 'settings' / source.relative_to(settings))
                 if destination.exists():
                     plan.skipped.append('Existing destination setting kept: ' + str(destination))
                     continue

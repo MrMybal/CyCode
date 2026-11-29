@@ -72,6 +72,24 @@ def manifest(home):
     return record, hashlib.sha256(data).hexdigest()
 
 
+def native_data_directory(root):
+    """Match native coreDataDirectory; never write state inside a machine install."""
+    root = ordinary(root).resolve(strict=True)
+    path = root / '_cyinstall/app-install.json'
+    if path.is_file():
+        record = json.loads(bounded(path, 65536))
+        if not isinstance(record, dict):
+            raise ValueError('Invalid Core installation metadata')
+        if (record.get('app_id') == 'mrmybal.cycodecore' and record.get('scope') == 'machine'
+                and not record.get('portable', False)):
+            variable = 'LOCALAPPDATA' if os.name == 'nt' else 'XDG_DATA_HOME'
+            fallback = Path.home() / ('AppData/Local' if os.name == 'nt' else '.local/share')
+            base = Path(os.environ.get(variable, ''))
+            if not base.is_absolute(): base = fallback
+            return ordinary(base / 'CyCodeCore/native/data')
+    return ordinary(root / 'data')
+
+
 def portable_paths(root):
     """Resolve an official portable receipt independently of cwd or registry."""
     root = ordinary(root).resolve(strict=True)

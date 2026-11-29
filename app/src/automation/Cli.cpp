@@ -1,6 +1,7 @@
 #include "Internal.h"
 #include <cycode/Bridge.h>
 #include <cycode/Tools.h>
+#include <cycode/DataPaths.h>
 #include <cycode/Updates.h>
 #include <cymcp/http.hpp>
 #include <cymcp/process.hpp>
@@ -76,7 +77,8 @@ struct NativeOwner {
                     const auto root = installationRoot();
                     defaultEnvironment("CYCODE_INDEX_AT_START", "1");
                     if (!root.empty()) installationLease = updates::installationUse(root);
-                    engine = std::make_unique<Engine>(workspace, root / "data/settings/language-servers", root / "data/settings/snippets");
+                    const auto data = coreDataDirectory(root);
+                    engine = std::make_unique<Engine>(workspace, data / "settings/language-servers", data / "settings/snippets");
                     if (!disablePlugins && !root.empty()) engine->plugins().loadInstalled(root);
                     const auto path = state / ("native-" + cymcp::random_token(16) + ".json");
                     bridge = std::make_unique<Bridge>(*engine, path);
@@ -225,7 +227,7 @@ int runCli(const std::vector<std::string>& arguments) {
             defaultEnvironment("CYCODE_INDEX_DIR", pathUtf8(connectionState / "index"));
             options.state = connectionState / "sessions" / cymcp::random_token(16);
         }
-        if (options.state.empty()) options.state = installationRoot() / "data/jobs";
+        if (options.state.empty()) options.state = coreDataDirectory(installationRoot()) / "jobs";
         options.state = std::filesystem::absolute(options.state);
         const auto profilePath = options.state / "local-access.json";
         if (localProfile.empty() && explicitPermissions)

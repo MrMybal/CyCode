@@ -4,6 +4,7 @@
 #endif
 #include "cycode/NativeTrace.h"
 #include "cycode/Tools.h"
+#include "cycode/DataPaths.h"
 #include "cycode/Updates.h"
 #include <iostream>
 #include <limits>
@@ -88,8 +89,9 @@ int main(int argc, char **argv) {
 #endif
         const auto installation=cycode::installationRoot();
         const auto installationLease=installation.empty() ? nullptr : cycode::updates::installationUse(installation);
-        cycode::Engine engine(cycode::utf8Path(arguments[1]), installation.empty() ? std::filesystem::path{} : installation / "data/settings/language-servers",
-            installation.empty() ? std::filesystem::path{} : installation / "data/settings/snippets");
+        const auto data = cycode::coreDataDirectory(installation);
+        cycode::Engine engine(cycode::utf8Path(arguments[1]), installation.empty() ? std::filesystem::path{} : data / "settings/language-servers",
+            installation.empty() ? std::filesystem::path{} : data / "settings/snippets");
         if(!disablePlugins&&!installation.empty())engine.plugins().loadInstalled(installation);
         if (arguments[2] == "--stdio") {
             // One Engine and its backend workers survive every request until

@@ -4,7 +4,7 @@ title: Installer et mettre à jour avec CyInstaller
 section: Installation et mises à jour
 parent: core-installation
 order: 10
-sourceRevision: 5
+sourceRevision: 6
 description: Migrer, vérifier les mises à jour vérifiées et récupérer une installation gérée.
 kind: guide
 previous: core-installation#distribution
@@ -76,6 +76,20 @@ garantie antivirus.
 Exécutez la version installée, vérifiez l’inventaire avec son propre moteur,
 puis essayez l’opération réelle. Un téléchargement ou une fenêtre ouverte ne
 prouve pas l’installation. Voir [le dépannage](doc:troubleshooting#updates).
+
+## Données des installations machine {#machine-data}
+
+Un `.deb` ou une installation Windows pour la machine conserve jobs natifs,
+réglages de langage et état d'enregistrement des agents dans les données de
+l'utilisateur, sans écrire dans le dossier du programme. Sous Linux :
+`$XDG_DATA_HOME/CyCodeCore/native/` (par défaut `~/.local/share/CyCodeCore/native/`) ;
+sous Windows : `%LOCALAPPDATA%/CyCodeCore/native/`. Les dépendances privées utilisent
+son sous-dossier `dependencies/`. Les préférences du Manager gardent leur emplacement
+actuel par installation. Les chemins explicites des jobs restent inchangés.
+
+Les installations utilisateur et les portables officiels conservent leurs dossiers
+locaux `data/`, `agent-state/` et `dependencies/`. La désinstallation normale préserve
+les données utilisateur.
 
 ## Linux x64 {#linux}
 

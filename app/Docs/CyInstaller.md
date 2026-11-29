@@ -74,6 +74,15 @@ actually completed; no claim of Authenticode reputation or exhaustive GUI QA.
 
 ## Linux x64 delivery {#linux}
 
+Machine installations keep native mutable state in the invoking user's
+`XDG_DATA_HOME/CyCodeCore/native/` (default `~/.local/share/CyCodeCore/native/`)
+or `%LOCALAPPDATA%/CyCodeCore/native/`. Native jobs/settings use `data/`, legacy
+agent receipts use `agent-state/`, private tools use `dependencies/` there.
+The executable/resource root stays immutable and explicit job-state overrides win.
+Existing per-user and portable layouts remain unchanged. Manager preferences
+retain their original per-installation location. No user needs to run Core as
+administrator merely to create its default SDK state after a machine install.
+
 Ubuntu 24.04 x64 build: Python >=3.11 for lifecycle/agent helpers, libcurl,
 libstdc++ >=13 and glibc >=2.38. Native CLI/MCP is independent of Python and GUI.
 Windows Manager is not ported. .run defaults per-user; .deb installs machine-wide

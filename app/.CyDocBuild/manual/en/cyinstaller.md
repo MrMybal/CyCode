@@ -4,7 +4,7 @@ title: Install and update with CyInstaller
 section: Installation and updates
 parent: core-installation
 order: 10
-revision: 5
+revision: 6
 description: Migrate safely, check verified updates and recover a managed installation.
 kind: guide
 previous: core-installation#distribution
@@ -71,6 +71,19 @@ signature or an antivirus guarantee.
 Run the installed version, verify the inventory through its own engine, then try
 the required real operation. A download or open window does not prove installation.
 See [update troubleshooting](doc:troubleshooting#updates).
+
+## Machine installation data {#machine-data}
+
+A `.deb` or machine-wide Windows installation keeps native jobs, language settings
+and agent registration state in the invoking user's data area, rather than writing
+inside the program directory. On Linux, this is
+`$XDG_DATA_HOME/CyCodeCore/native/` (default `~/.local/share/CyCodeCore/native/`);
+on Windows, `%LOCALAPPDATA%/CyCodeCore/native/`. Private dependencies use its
+`dependencies/` folder. Manager preferences keep their existing per-installation
+location. Explicit job-state paths remain unchanged.
+
+Per-user installations and official portables keep their existing local `data/`,
+`agent-state/` and `dependencies/` directories. Normal uninstall preserves user data.
 
 ## Linux x64 {#linux}
 
