@@ -10,7 +10,7 @@
       <img src="icons/CyCode.png" alt="CyCode Core" width="128">
     </td>
     <td width="300" align="right" valign="top">
-      <p><sub>Licence du projet</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
+      <p><sub>Licence du projet</sub><br><a href="LICENSE"><strong>MIT</strong></a></p>
       <p><sub>Paquet Core publié</sub><br><a href="https://github.com/MrMybal/CyCode/releases/tag/v0.1.9"><strong>0.1.9</strong></a><br><strong>PRÉVERSION DE DÉVELOPPEMENT</strong></p>
       <p><a href="https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-setup.exe"><strong>Installer CyCodeCore</strong></a><br><sub>Windows x64</sub><br><a href="https://github.com/MrMybal/CyCode/releases/download/v0.1.9/CyCodeCore-0.1.9-win-x64-portable.zip">ZIP portable</a></p>
     </td>
@@ -200,7 +200,7 @@ Le lecteur du paquet complet s’ouvre aussi localement par `file://`, sans serv
 ## Licence
 
 **Les sources originales, la documentation et les exemples de CyCode utilisent
-la [GNU GPL v3 uniquement](LICENSE) (`GPL-3.0-only`).** Voir [COPYRIGHT](COPYRIGHT).
+la [MIT](LICENSE) (`MIT`).** Voir [COPYRIGHT](COPYRIGHT).
 Les dépendances conservent leurs propres conditions.
 
 ### Core natif et SDK/runtime optionnels

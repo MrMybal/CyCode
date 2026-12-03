@@ -7,4 +7,4 @@ The `cycode` namespace, headers and `cycode_files` / `cycode_snippets` targets
 remain compatible. This directory needs only C++20 and the locked nlohmann/json
 headers. Add it once with `CYCODE_COMMON_DEPS` set before `add_subdirectory`.
 It does not configure Engine, SDL, ImGui, CyUI, Tree-sitter, plugins or tests.
-GPL-3.0-only; see the repository LICENSE and COPYRIGHT.
+MIT; see the repository LICENSE and COPYRIGHT.

@@ -95,7 +95,7 @@ pending; see [Diagnostics](Docs/DiagnosticNavigation.md) and
 Native C++20 IDE foundation using CyUI and Dear ImGui, with SDL3 windowing/rendering,
 a syntax-aware text editor, cancellable ripgrep search, Git, native plugins, clangd
 completion/diagnostics, definition/reference navigation and a native CyMCPSDK MCP
-companion. Project license: [GNU GPL v3 only](../LICENSE), SPDX `GPL-3.0-only`.
+companion. Project license: [MIT](../LICENSE), SPDX `MIT`.
 Copyright (c) 2026 Cyberalien; see [COPYRIGHT](../COPYRIGHT).
 
 Project tasks now have live output/status shared by GUI/MCP/plugins, readable

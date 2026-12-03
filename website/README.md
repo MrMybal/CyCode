@@ -52,7 +52,7 @@ future releases without hardcoding an old package. Demo source files are supplie
 for future captures; no compilation or test execution is required for this site.
 
 The site's source, existing logo and application screenshots retain CyCode's
-GPL-3.0-only licence. The copied manual includes its existing dependency notices.
+MIT licence. The copied manual includes its existing dependency notices.
 
 Local verification (2026-11-07, Chromium on Windows): generated with the complete
 CyDoc build; verified all local references, bilingual content and asset hashes;

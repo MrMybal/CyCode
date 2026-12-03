@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — MIT licensing (2026-12-03)
+
+- License original CyCodeCore source, shared components, documentation and examples under MIT, including the original CyCode components reused by CyCodeReader and CyCodeIDE. Third-party notices and previously granted permissions remain unchanged.
+
+- Passer les sources originales, composants partagés, documentation et exemples de CyCodeCore sous MIT, y compris les composants originaux réutilisés par CyCodeReader et CyCodeIDE. Conserver les notices tierces et les autorisations déjà accordées.
+
+
 ## Core 0.1.9 — 2026-11-28
 
 - Windows and Ubuntu 24.04 x64 production packages, autonomous managed portables,

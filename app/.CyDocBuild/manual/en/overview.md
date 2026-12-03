@@ -4,7 +4,7 @@ title: CyCodeCore
 description: Understand the native Core, install it and choose a first task.
 section: Start here
 order: 0
-revision: 5
+revision: 6
 kind: guide
 previous:
 next: core-installation#distribution
@@ -35,7 +35,7 @@ can work before compiler analysis is ready. See [capabilities and limits](doc:li
 
 ## Licence {#licensing}
 
-CyCodeCore is GPL-3.0-only. Included libraries keep their own licences; see
+CyCodeCore is MIT. Included libraries keep their own licences; see
 [licences](doc:licences#licence). A local unsigned executable and a signed update
 manifest describe different properties of a distribution.
 

@@ -4,7 +4,7 @@ title: CyCodeCore
 description: Comprendre le Core natif, l’installer et choisir une première tâche.
 section: Premiers pas
 order: 0
-sourceRevision: 5
+sourceRevision: 6
 kind: guide
 previous:
 next: core-installation#distribution
@@ -37,7 +37,7 @@ que l’analyse sémantique soit prête. Voir [capacités et limites](doc:limits
 
 ## Licence {#licensing}
 
-CyCodeCore est sous GPL-3.0-only. Les bibliothèques incluses gardent leurs licences ;
+CyCodeCore est sous MIT. Les bibliothèques incluses gardent leurs licences ;
 voir [les licences](doc:licences#licence). Un exécutable local non signé et un
 manifeste de mise à jour signé désignent deux propriétés différentes d’une distribution.
 

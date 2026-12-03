@@ -11,7 +11,7 @@
   "introDetail": {"en":"Built around C++ and Unreal Engine. Open a solution, explore your code and bring your development workflow together.", "fr":"Pensé autour de C++ et d’Unreal Engine. Ouvrez une solution, explorez votre code et rassemblez vos outils de développement."},
   "downloadWindows": {"en": "Windows installer (.exe)", "fr": "Installateur Windows (.exe)"},
   "readGuide": {"en":"Read the guide", "fr":"Lire le guide"},
-  "status": {"en":"Alpha · Windows x64 · GPL-3.0-only", "fr":"Version alpha · Windows x64 · GPL-3.0-only"},
+  "status": {"en":"Alpha · Windows x64 · MIT", "fr":"Version alpha · Windows x64 · MIT"},
   "workspaceCaption": {"en":"CyCode · C++ editor, project tree and the integrated MCP panel", "fr":"CyCode · Éditeur C++, arborescence et panneau MCP intégré"},
   "captureNote": {"en":"Real development-build captures using sample projects. The interface and available tools vary with the version, project and installed services.", "fr":"Captures réelles de versions de développement sur des projets d’exemple. L’interface et les outils disponibles varient selon la version, le projet et les services installés."},
   "editNav": {"en":"Editing", "fr":"Édition"},

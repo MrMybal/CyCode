@@ -1,7 +1,7 @@
 # Third-party notices
 
-CyCode's original source is licensed under [GNU GPL v3 only](../LICENSE)
-(`GPL-3.0-only`), Copyright (c) 2026 Cyberalien. See [COPYRIGHT](../COPYRIGHT).
+CyCode's original source is licensed under [MIT](../LICENSE)
+(`MIT`), Copyright (c) 2026 Cyberalien. See [COPYRIGHT](../COPYRIGHT).
 Dependencies retain their original licenses. Copies are in licenses/ or the
 corresponding runtime package, as detailed below.
 
@@ -72,7 +72,7 @@ revision. Upstream notices are not replaced by CyCode's project license.
 
 CyUI's repository is currently private; its GitHub license link requires repository
 access. The MIT license is also included locally so reading it does not require
-GitHub access. CyUI retains its MIT license within the GPL-licensed application.
+GitHub access. CyUI retains its MIT license within the MIT-licensed application.
 
 The Windows 0.2.0 archive contains the IDE/CLI, documentation, notices and the
 locked ripgrep executable under tools/, with its three upstream notices. It does
@@ -133,7 +133,7 @@ Only image/gallery runtime modules are distributed; no Three.js runtime is inclu
 
 Windows packages include app-local Microsoft Visual C++ runtime DLLs from the
 Visual Studio toolchain. These Microsoft redistributables retain their separate
-Microsoft terms and are not covered by CyCode’s GPL license. The update helper
+Microsoft terms and are not covered by CyCode’s MIT license. The update helper
 stages verified copies of the same runtime.
 
 ## Portable interface resources

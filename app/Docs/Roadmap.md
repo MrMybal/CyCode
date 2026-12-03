@@ -573,9 +573,9 @@ are executed. See [MSBuild](MSBuild.md) for the supported scope.
 
 ## Public distribution
 
-- Project license selected: GPL-3.0-only. Provide recipients access to the exact
-  corresponding source, including pinned CyUI/shared-editor dependencies and build
-  scripts, alongside binary distributions. Dependency licenses remain applicable.
+- Project license selected: MIT. Retain the copyright and permission notices
+  with distributions. Keep pinned sources and build scripts for reproducible
+  builds; dependency licenses remain applicable.
 - Run actual Windows/Linux/macOS build and runtime matrices, including Unicode/IME,
   filesystem differences, DPI and portable icon/font coverage.
 - Windows portable release-based updates and ordinary-failure rollback are implemented; Windows per-user Setup and edition-aware application updates are implemented and packaging CI passes; actual installer/update acceptance remains pending. Unattended/legacy recovery, automatic Linux/macOS updates, clean-machine validation, signing and contribution docs remain.

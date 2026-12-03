@@ -1,18 +1,13 @@
-CyCode
+CyCodeCore
 Copyright (c) 2026 Cyberalien
-SPDX-License-Identifier: GPL-3.0-only
+SPDX-License-Identifier: MIT
 
-This program is free software: you can redistribute it and/or modify it under
-the terms of the GNU General Public License as published by the Free Software
-Foundation, version 3 of the License.
+The original source, documentation and examples are licensed under the MIT
+License; see LICENSE for the full permission notice and warranty disclaimer.
+This grant also covers Cyberalien's original shared CyCodeCore, CyCodeReader
+and CyCodeIDE components at the source revisions reused by these applications,
+including the shared editor/ library. Third-party code is not relicensed.
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY
-WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
-A PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License along with
-this program. If not, see <https://www.gnu.org/licenses/>.
-
-This notice applies to the original CyCode source, documentation and examples.
-Third-party components retain their own copyright notices and licenses; see
-app/THIRD_PARTY_NOTICES.md and app/licenses/.
+Previously distributed copies retain the permissions already granted under
+their original licenses. Dependencies retain their own copyright notices and
+licenses; see app/THIRD_PARTY_NOTICES.md and app/licenses/.

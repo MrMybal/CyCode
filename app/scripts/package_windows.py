@@ -128,14 +128,14 @@ Linux/macOS binaries are not provided by this release.
 Source commit: {revision}
 CyUI: https://github.com/MrMybal/CyUI
 CyUI MIT license: app/licenses/CyUI.txt; official link in app/THIRD_PARTY_NOTICES.md.
-CyCode project license: GPL-3.0-only. See LICENSE, COPYRIGHT and app/THIRD_PARTY_NOTICES.md.
+CyCode project license: MIT. See LICENSE, COPYRIGHT and app/THIRD_PARTY_NOTICES.md.
 Corresponding source: https://github.com/MrMybal/CyCode/tree/{revision}
 Pinned dependency sources are identified in manifest.json and the app/*source.lock.json
 files. Binary recipients must also have access to those sources and build scripts.
 '''.encode('utf-8')
     entries.update(system_runtime(args.build.resolve(), args.configuration, args.output.resolve()))
     entries = payload(entries, version, {
-        'license': 'GPL-3.0-only', 'sourceCommit': revision,
+        'license': 'MIT', 'sourceCommit': revision,
         'cyui': json.loads((ROOT / 'app/cyui-source.lock.json').read_text(encoding='utf-8')),
         'sharedEditor': json.loads((ROOT / 'app/editor-source.lock.json').read_text(encoding='utf-8'))})
     args.output.mkdir(parents=True, exist_ok=True)
