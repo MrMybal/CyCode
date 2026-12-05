@@ -153,7 +153,7 @@ def write_archive(destination, entries, version, timestamp, *, update, product=D
             archive.writestr(info, data, compresslevel=None if update else 9)
 
 
-def pe_machine(stream):
+def pe_machine(stream, *, dll=False):
     """Read a PE/COFF executable header from a seekable stream, without loading it."""
     stream.seek(0)
     header = stream.read(64)
@@ -167,8 +167,8 @@ def pe_machine(stream):
     if len(pe) != 26 or pe[:4] != b'PE\x00\x00':
         raise ValueError('Invalid executable PE header')
     machine, optional_size, flags, magic = (struct.unpack_from('<H', pe, at)[0] for at in (4, 20, 22, 24))
-    if optional_size < 2 or not flags & 2 or flags & 0x2000 or magic != 0x20b:
-        raise ValueError('Expected a PE32+ executable')
+    if optional_size < 2 or not flags & 2 or bool(flags & 0x2000) != dll or magic != 0x20b:
+        raise ValueError('Expected a PE32+ ' + ('DLL' if dll else 'executable'))
     return machine
 
 

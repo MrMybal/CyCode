@@ -92,7 +92,7 @@ def collect(root, bundle, *, agents_only=False, executable=None, build=None, out
                for line in cache.splitlines()):
             runtime = executable.with_name('CyInsightLib.dll')
             with runtime.open('rb') as stream:
-                if pe_machine(stream) != 0x8664:
+                if pe_machine(stream, dll=True) != 0x8664:
                     raise ValueError('The instrumented Core requires its matching x64 shared CyInsightLib runtime')
             entries['CyInsightLib.dll'] = read_file(runtime)
         tools = tools_root or root / 'runtime/tools'
