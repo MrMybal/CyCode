@@ -65,7 +65,7 @@ def main():
             async with AsyncExitStack() as stack:
                 async def client(name, rights='', profile='compact', extra=()):
                     params=StdioServerParameters(command=str(exe),args=['--sdk','--native-descriptor',str(descriptor),
-                        '--data-dir',str(fixture/name),'--permissions',rights,'--mcp-profile',profile,*extra,'mcp'],env=environment)
+                        '--data-dir',str(fixture/name),'--permissions',rights,'--mcp-profile',profile,'--no-mcp-code-mode',*extra,'mcp'],env=environment)
                     read,write=await stack.enter_async_context(stdio_client(params))
                     session=await stack.enter_async_context(ClientSession(read,write))
                     await session.initialize()
@@ -99,7 +99,7 @@ def main():
                         text=''.join(chunks)
                     return json.loads(text)
                 discovered=await tool(reader,'cy_tools_search',{'query':'index_symbols'})
-                assert any(row['name']=='index_symbols' for row in discovered['tools'])
+                assert any(row['name']=='index.symbols' for row in discovered['tools'])
                 await tool(reader,'cy_tools_describe',{'name':'index_symbols'})
                 status=await domain(reader,'service_status')
                 assert Path(status['engine']['workspace']).resolve()==workspace.resolve()
@@ -178,10 +178,15 @@ def main():
                     'execute_process(COMMAND "${CMAKE_COMMAND}" -E sleep 30)\n',encoding='utf-8')
                 builder=await client('builder','process.execute')
                 issued=await domain(builder,'core_job_submit',{'operationId':'build_configure',
-                    'parameters':{'buildDirectory':'cancel-build','timeoutSeconds':60}})
-                deadline=time.monotonic()+20
+                    'parameters':{'buildDirectory':'cancel-build','timeoutSeconds':90}})
+                # Cold Visual Studio generator discovery can exceed 20 s under
+                # parallel builds. Start the cancellation clock only once CMake
+                # has entered our fixture; termination must still finish in 15 s.
+                deadline=time.monotonic()+60
                 while not (workspace/'entered-configure').exists():
-                    assert time.monotonic()<deadline, await domain(builder,'core_job_get',{'jobId':issued['jobId']})
+                    state=await domain(builder,'core_job_get',{'jobId':issued['jobId']})
+                    assert state['state'] not in ('Completed','Failed','Cancelled'), state
+                    assert time.monotonic()<deadline, state
                     await asyncio.sleep(.1)
                 await domain(builder,'core_job_cancel',{'jobId':issued['jobId']})
                 deadline=time.monotonic()+15

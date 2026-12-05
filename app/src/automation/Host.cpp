@@ -1,5 +1,6 @@
 #include "Internal.h"
 #include <cycode/Tools.h>
+#include <cymcp/insight.hpp>
 #include <iostream>
 #include <thread>
 
@@ -37,12 +38,23 @@ struct Host::Impl {
     std::shared_ptr<cymcp::ChangeFeed> changes;
     std::unique_ptr<Jobs> jobs;
     std::unique_ptr<cymcp::ToolGateway> gateway;
+#ifdef CYMCP_HAS_CODE_MODE
+    std::unique_ptr<cymcp::CodeModeGateway> codeGateway;
+#endif
+    std::unique_ptr<DiscoveryView> discovery;
+    std::shared_ptr<const cymcp::Registry> exposedTools;
     std::map<std::string, std::string> legacySessions;
     std::string stdioPrincipal;
     std::jthread eventReader;
     std::mutex sessionMutex;
 
     Impl(NativeCall callback, Options configured) : native(std::move(callback)), options(std::move(configured)) {
+        if (options.codeMode && options.profile != "compact")
+            throw cymcp::Error("InvalidArguments", "Embedded Code Mode requires the compact MCP profile");
+#ifndef CYMCP_HAS_CODE_MODE
+        if (options.codeMode)
+            throw cymcp::Error("Unsupported", "Embedded Code Mode is not compiled; build with CYMCP_BUILD_CODE_MODE=ON");
+#endif
         original = readJson(options.catalogue);
         const auto publicMetadata = options.catalogue.parent_path() / "CyTool.json";
         if (std::filesystem::exists(publicMetadata)) {
@@ -77,6 +89,7 @@ struct Host::Impl {
         if (!options.spoolDirectory.empty()) storage.disk_directory = options.spoolDirectory;
         resourceView = std::make_shared<cymcp::ResourceRegistry>(cymcp::Policy::allow_all(), storage);
         if (changes) resourceView->set_change_feed(changes);
+        registerDocumentation(options, resourceView);
         for (const auto& [id, op] : operations) {
             auto input = sdkSchema(op.at("inputSchema"));
             input["$comment"] = "Exact canonical contract: cycode://contracts/" + id + "; additional constraints are enforced by the host.";
@@ -154,8 +167,21 @@ struct Host::Impl {
         // The historical name is op_core_invoke with two nested parameter envelopes.
         invoke.name = "op_core_invoke";
         legacyView->add(std::move(invoke));
-        if (options.profile == "compact")
-            gateway = std::make_unique<cymcp::ToolGateway>(canonical, options.gateway, resourceView);
+        if (options.profile == "compact") {
+            discovery = std::make_unique<DiscoveryView>(canonical);
+#ifdef CYMCP_HAS_CODE_MODE
+            if (options.codeMode) {
+                auto configuredCode = options.codeModeOptions;
+                configuredCode.gateway = options.gateway;
+                codeGateway = std::make_unique<cymcp::CodeModeGateway>(discovery->tools(), configuredCode, resourceView);
+                exposedTools = discovery->compatible(codeGateway->tools());
+            } else
+#endif
+            {
+                gateway = std::make_unique<cymcp::ToolGateway>(discovery->tools(), options.gateway, resourceView);
+                exposedTools = discovery->compatible(gateway->tools());
+            }
+        }
         if (changes) eventReader = std::jthread([this](std::stop_token stop) {
             std::string epoch;
             std::uint64_t sequence = 0;
@@ -203,6 +229,7 @@ struct Host::Impl {
     }
     Json contract(std::string name) const {
         if (name.starts_with("op_")) name.erase(0, 3);
+        name = canonicalToolName(name);
         const auto found = operations.find(name);
         if (found == operations.end()) throw cymcp::Error("UnknownOperation", "Unknown canonical operation");
         return found->second;
@@ -217,6 +244,7 @@ struct Host::Impl {
         if (name == "cy_import_file" && !hasRight(context.principal, "files.import")) return false;
         if (name == "cy_export_job" && !hasRight(context.principal, "files.export")) return false;
         if (name.starts_with("op_")) name.erase(0, 3);
+        name = canonicalToolName(name);
         const auto op = operations.find(name);
         if (op == operations.end()) return true; // controls enforce ownership/target policy themselves
         std::lock_guard lock(principalMutex);
@@ -263,6 +291,7 @@ struct Host::Impl {
         legacyView->add(std::move(control));
     }
     Json legacyCall(const std::string& method, Json p, cymcp::CallContext context) {
+        CYMCP_INSIGHT_SCOPE("CyCode.Automation/LegacyCall");
         context = resolved(context);
         if ((method == "ExportJob" && !hasRight(context.principal, "files.export")) ||
             (method == "ImportFile" && !hasRight(context.principal, "files.import")))
@@ -270,6 +299,12 @@ struct Host::Impl {
         if (method == "DescribeTool") {
             auto result = original;
             result["sdk"] = {{"name", "CyMCPSDK"}, {"version", cymcp::version}, {"revision", CYCODE_CYMCP_REVISION}};
+#ifdef CYMCP_HAS_CODE_MODE
+            result["sdk"]["codeModeCompiled"] = true;
+#else
+            result["sdk"]["codeModeCompiled"] = false;
+#endif
+            result["sdk"]["codeModeEnabled"] = options.codeMode;
             return result;
         }
         if (method == "ListOperations") return original.at("operations");
@@ -284,6 +319,7 @@ struct Host::Impl {
         if (method == "WaitJob") return jobs->wait(p.at("jobId"), context);
         if (method == "SubmitJob" || method == "CanRun" || method == "EstimateResources" || method == "Invoke") {
             auto id = p.at("operationId").get<std::string>();
+            id = canonicalToolName(id);
             auto parameters = p.value("parameters", Json::object());
             if (id == "core_invoke") { id = parameters.at("operationId"); parameters = parameters.at("parameters"); }
             if (!allowed(id, context)) throw cymcp::Error("AccessDenied", "Actual operation permission is not granted");
@@ -315,7 +351,17 @@ std::shared_ptr<cymcp::ResourceRegistry> Host::resources() const { return impl_-
 Json Host::manifest() const { return impl_->original; }
 Json Host::describe(const std::string& name) const { return impl_->contract(name); }
 Json Host::invoke(const std::string& name, const Json& parameters, const cymcp::CallContext& context) {
-    return impl_->canonical->invoke(name, parameters, context);
+    CYMCP_INSIGHT_SCOPE("CyCode.Automation/Invoke");
+    // Embedders may register their own dotted operations on the original registry.
+    if (name.find('.') != std::string::npos) {
+        try { (void)impl_->canonical->describe(name); }
+        catch (const cymcp::Error& error) {
+            if (error.code != "UnknownOperation") throw;
+            return impl_->canonical->invoke(canonicalToolName(name), parameters, context);
+        }
+        return impl_->canonical->invoke(name, parameters, context);
+    }
+    return impl_->canonical->invoke(canonicalToolName(name), parameters, context);
 }
 Json Host::legacy(const std::string& name, const Json& parameters, const cymcp::CallContext& context) {
     return impl_->legacyCall(name, parameters, context);
@@ -326,7 +372,7 @@ void Host::addPrincipal(std::string name, std::set<std::string> permissions) {
 }
 void Host::bindStdioPrincipal(std::string principal) { impl_->stdioPrincipal = std::move(principal); }
 std::unique_ptr<cymcp::McpServer> Host::mcpServer(const std::string& serverName) const {
-    const auto tools = impl_->gateway ? impl_->gateway->tools() :
+    const auto tools = impl_->exposedTools ? impl_->exposedTools :
         impl_->options.profile == "direct-full" ? impl_->canonical : impl_->legacyView;
     cymcp::McpServerOptions options;
     options.resources = impl_->resourceView; options.cache_ttl = impl_->options.cacheTtl;

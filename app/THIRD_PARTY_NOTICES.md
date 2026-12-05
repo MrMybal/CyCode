@@ -38,7 +38,7 @@ a bundled compiler toolchain nor an implicit global LLVM installation.
 | Eclipse JDT LS | EPL-2.0 and included component terms | https://github.com/eclipse-jdtls/eclipse.jdt.ls |
 | SDL3 | zlib | https://github.com/libsdl-org/SDL |
 | nlohmann/json | MIT | https://github.com/nlohmann/json |
-| CyMCPSDK 0.7.5 | MIT | https://github.com/MrMybal/CyMCPSDK ; revision in cymcp-source.lock.json |
+| CyMCPSDK 0.8.0 | MIT | https://github.com/MrMybal/CyMCPSDK ; revision in cymcp-source.lock.json |
 | libcurl | curl license | https://curl.se/ ; native SDK HTTP(S) dependency; app/licenses/curl.txt |
 | cpp-httplib (CyMCPSDK HTTP) | MIT | app/licenses/cpp-httplib.txt |
 | PicoSHA2 (CyMCPSDK hashing) | MIT | app/licenses/PicoSHA2.txt |
@@ -151,7 +151,7 @@ does not redistribute Microsoft's Windows Segoe fonts. CyUI itself is unchanged.
 
 ## Native automation and Manager runtime
 
-CyMCPSDK 0.7.5 is compiled from the exact clean source revision recorded in
+CyMCPSDK 0.8.0 is compiled from the exact clean source revision recorded in
 app/cymcp-source.lock.json. Only Core, Platform, Http and MCP are linked. MIT
 notices for the SDK, cpp-httplib, PicoSHA2 and nlohmann JSON accompany the package.
 No CyMCPSDK AI, Local, ChatUI, ChatApp or graphical/provider components are included.
@@ -173,3 +173,7 @@ Historical releases before this migration used a different Python SDK runtime.
 
 Installation/update engine, MIT; see [CyInstaller.txt](licenses/CyInstaller.txt).
 The engine distribution retains its own dependency notices.
+
+## Optional embedded orchestration and tracing
+
+QuickJS-NG 0.18.0 is statically linked only with `CYMCP_BUILD_CODE_MODE=ON`. Its upstream MIT notice is retained in [QuickJS-NG.txt](licenses/QuickJS-NG.txt); no qjs, Node.js or JavaScript runtime DLL is distributed. CyInsightLib 0.1.1 uses its original [MIT notice](licenses/CyInsightLib.txt) and one shared runtime when `CYMCP_ENABLE_INSIGHT=ON`. The SDK pins both sources; disabled builds do not need those runtimes.

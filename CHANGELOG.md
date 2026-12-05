@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — MIT licensing (2026-12-03)
+## Core 0.1.10 — 2026-12-05
+
+- Update the exact native SDK source pin to 721df76, with categorized discovery, result grep and optional lazy documentation. Preserve original operation IDs, permissions and durable jobs.
+- Enable in-process Code Mode and the lazy installed-documentation index by default; retain explicit opt-outs and optional shared CyInsight tracing; no chat, Node.js or JavaScript helper process. Add explicit production-CLI acceptance for parallel calls, access profiles, retained results and embedded chains.
+
+
+### MIT licensing
 
 - License original CyCodeCore source, shared components, documentation and examples under MIT, including the original CyCode components reused by CyCodeReader and CyCodeIDE. Third-party notices and previously granted permissions remain unchanged.
 

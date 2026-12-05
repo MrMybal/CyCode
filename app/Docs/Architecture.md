@@ -1,6 +1,6 @@
 # Native Core architecture
 
-> Current source integration: [native CyMCPSDK CLI/MCP](NativeAutomation.md). The default is the five-tool compact gateway; Core has no chat or Python MCP runtime. Release-specific procedures below are retained for compatibility/history.
+> Current source integration: [native CyMCPSDK CLI/MCP](NativeAutomation.md). The published compact gateway includes six tools with embedded Code Mode; Core has no chat or Python MCP runtime. Release-specific procedures below are retained for compatibility/history.
 
 The progressive-capacity stage adds [paged native text and storage](LargeProjects.md):
 streamed compiler databases, incremental checkpoint pages and disk-backed native

@@ -10,7 +10,7 @@ stdlib. Published packages predating this migration may still use the old SDK.
 cycode_cli --sdk --workspace <project> --connection-state <private-state> --disable-plugins mcp
 ```
 
-This advertises five compact gateway tools by default. Current source builds default
+Version 0.1.10 advertises six compact gateway tools by default, including embedded Code Mode. The installed AI guide and EN/FR CyDoc links are indexed lazily; discover them with `cy_tools_search` and `view:"documentation"`. `--no-mcp-code-mode` returns to five tools and `--no-mcp-documentation` disables the index. Current source builds default
 to Free (`CYCODE_MCP_ACCESS_PROFILE=free`): an HTTP client connects by address alone
 and may call every registered operation. Controlled profiles retain host permissions
 (`CYCODE_PERMISSIONS`); explicit legacy read/edit choices are preserved. For an existing live

@@ -1,7 +1,8 @@
 {
   "repository": "https://github.com/MrMybal/CyMCPSDK.git",
-  "revision": "35d2d4fd85982d3d0ba278594e85fa37f325b4f2",
-  "version": "0.7.5",
+  "revision": "721df76c33e49d7d7b05bb55dc388e2b2207184b",
+  "version": "0.8.0",
   "modules": ["Core", "Platform", "Http", "MCP"],
+  "optionalModules": ["CodeMode", "Insight"],
   "chat": false
 }

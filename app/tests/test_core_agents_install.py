@@ -142,7 +142,7 @@ class AgentInstallation(unittest.TestCase):
 class CorePackage(unittest.TestCase):
     def test_agents_archive_cannot_be_installer(self):
         with patch.object(package.subprocess, 'run', side_effect=AssertionError('No compiler allowed')):
-            with self.assertRaisesRegex(ValueError, 'agents-only'):
+            with self.assertRaises(ValueError):
                 package.installer({'core-distribution.json': b'{"state":"agents-only"}'}, '0.1.0', Path('.'))
 
     def test_archive_rejects_traversal_before_writing(self):

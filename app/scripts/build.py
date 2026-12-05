@@ -49,6 +49,10 @@ def build_commands(args, cmake, ninja, editor):
     name = 'tests-core-build' if args.core_only else 'tests-build'
     if not args.build_tests:
         name = 'core-build' if args.core_only else 'build'
+    if getattr(args, 'code_mode', False):
+        name += '-code-mode'
+    if getattr(args, 'insight', False):
+        name += '-insight'
     build = ROOT / 'runtime' / (name + ('-vs' if sys.platform == 'win32' else ''))
     generator = ['-G', 'Visual Studio 17 2022', '-A', 'x64'] if sys.platform == 'win32' else [
         '-G', 'Ninja', f'-DCMAKE_MAKE_PROGRAM={ninja or "ninja"}']
@@ -57,6 +61,10 @@ def build_commands(args, cmake, ninja, editor):
 
                  '-DCYCODE_BUILD_GUI=OFF',
                  '-DCYCODE_BUILD_AUTOMATION=ON',
+                 f'-DCYMCP_BUILD_CODE_MODE={"ON" if getattr(args, "code_mode", False) else "OFF"}',
+                 f'-DCYMCP_ENABLE_INSIGHT={"ON" if getattr(args, "insight", False) else "OFF"}',
+                 *(['-DCYMCP_QUICKJS_SOURCE_DIR=' + str(args.quickjs_source)] if getattr(args, 'quickjs_source', None) else []),
+                 *(['-DFETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB=' + str(args.insight_source)] if getattr(args, 'insight_source', None) else []),
                  *(['-DCYCODE_CYMCP_SOURCE=' + str(args.cymcp_source)] if getattr(args, 'cymcp_source', None) else []),
                  *(['-DCURL_ROOT=' + str(args.curl_root)] if getattr(args, 'curl_root', None) else []),
                  f'-DBUILD_TESTING={"ON" if args.build_tests else "OFF"}']
@@ -88,6 +96,10 @@ def main():
     parser.add_argument('--configuration', default='Release')
     parser.add_argument('--cymcp-source', type=Path, help='Clean CyMCPSDK source at app/cymcp-source.lock.json; local sources preferred')
     parser.add_argument('--curl-root', type=Path, help='libcurl development installation with a TLS backend (or use CURL_ROOT/CMAKE_PREFIX_PATH)')
+    parser.add_argument('--code-mode', action=argparse.BooleanOptionalAction, default=True, help='Compile embedded QuickJS-NG Code Mode (default on; --no-code-mode omits it)')
+    parser.add_argument('--quickjs-source', type=Path, help='Optional local QuickJS-NG sources instead of the SDK pinned download')
+    parser.add_argument('--insight', action='store_true', help='Compile SDK/application tracing with one shared CyInsightLib runtime')
+    parser.add_argument('--insight-source', type=Path, help='Optional local shared CyInsightLib source checkout')
     parser.add_argument('--cyui', type=Path, help='Clean checkout at app/cyui-source.lock.json (default: pinned cache)')
     parser.add_argument('--editor-root', type=Path, help='Deprecated and ignored: Core does not depend on Reader')
     parser.add_argument('--distribution', action='store_true', help='Build packaged GUI/CLI without downloading optional language/debug toolchains')

@@ -5,14 +5,14 @@ description: CyMCPSDK, recherche indexée, tâches durables et ressources privé
 section: API et extensions
 parent: native-core
 order: 10
-sourceRevision: 5
+sourceRevision: 6
 ---
 
 ## Connexion native {#connect}
 
-Les sources actuelles utilisent **CyMCPSDK 0.7.5**, révision
-`35d2d4fd85982d3d0ba278594e85fa37f325b4f2`. Seuls Core, Platform, Http et MCP sont
-compilés. AI, Local et ChatUI sont désactivés. Le Core reste sans interface,
+Les sources actuelles utilisent **CyMCPSDK 0.8.0**, révision
+`721df76c33e49d7d7b05bb55dc388e2b2207184b`. Seuls Core, Platform, Http et MCP sont
+compilés. CodeMode et l’instrumentation CyInsight sont optionnels. AI, Local et ChatUI sont désactivés. Le Core reste sans interface,
 sans tchat et sans serveur MCP Python. La distribution autonome 0.1.6 inclut les quatre profils d’accès et choisit Free par défaut.
 
 ```text
@@ -30,8 +30,9 @@ lancent directement le binaire natif.
 
 ## Découverte et droits {#operations}
 
-Le profil compact annonce cinq outils : `cy_tools_search`, `cy_tools_describe`,
-`cy_tools_call`, `cy_resources_read`, `cy_resources_grep`. Conservez les schémas
+Le profil compact distribué annonce six outils : `cy_tools_search`, `cy_tools_describe`,
+`cy_tools_call`, `cy_resources_read`, `cy_resources_grep` et `cy_tools_execute`.
+`--no-mcp-code-mode` conserve le mode à cinq outils. Conservez les schémas
 chargés et appelez une opération réelle ainsi :
 
 ```json
@@ -75,14 +76,13 @@ la sonde officielle du SDK avec un délai total borné, sans charger les outils
 ni appeler d’opération métier. Le Core ne scanne pas les ports : CyMCPHub gère
 leur inventaire. Un hôte choisit son nom avec `Host::mcpServer("CyCodeIDE")` ;
 le défaut reste `CyCodeCore`. La version annoncée correspond à serverInfo
-du serveur MCP (SDK 0.7.5).
+du serveur MCP (SDK 0.8.0).
 
 Compiler avec la révision SDK propre et les fichiers de développement libcurl
 avec TLS. Passer `--curl-root <prefixe>` au script de build ou utiliser
 `CURL_ROOT`/`CMAKE_PREFIX_PATH` pour une installation particulière. La validation
 Windows utilise libcurl statique 8.23.0/Schannel ; les builds partagés demandent
-leurs bibliothèques et notices. Le Core publié 0.1.6 précède cette évolution
-des sources et l’annonce de découverte.
+leurs bibliothèques et notices. Le Core publié 0.1.9 précède cette mise à jour des sources vers le SDK 0.8.0.
 
 ## Résultats et optimisations {#results}
 
@@ -115,3 +115,7 @@ Compilez les sources propres et épinglées avec
 bibliothèque standard pour le Manager et la compatibilité, sans roue SDK ni
 site-packages. Le Core/MCP n’a pas besoin de Python. Les notices MIT du SDK et
 des composants liés sont distribuées. Windows x64 et le périmètre natif Ubuntu 24.04 x64 disposent de vérifications locales. Le Manager reste réservé à Windows ; macOS et les autres distributions restent à valider.
+
+## Capacités du SDK 0.8.0 {#sdk080}
+
+Consultez [les outils à la demande et Code Mode](doc:sdk080) pour les catégories, le grep natif des résultats, JavaScript embarqué optionnel, la documentation différée et les traces privées partagées. Code Mode est optionnel à la compilation et à l’exécution ; la connexion compacte à cinq outils reste disponible sans ce module.

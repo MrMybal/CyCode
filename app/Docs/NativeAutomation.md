@@ -1,7 +1,7 @@
 # Native automation with CyMCPSDK
 
-Current sources use **CyMCPSDK 0.7.5**, revision
-`35d2d4fd85982d3d0ba278594e85fa37f325b4f2` (see `app/cymcp-source.lock.json`).
+Current sources use **CyMCPSDK 0.8.0**, revision
+`721df76c33e49d7d7b05bb55dc388e2b2207184b` (see `app/cymcp-source.lock.json`).
 Standalone distribution 0.1.6 includes the four local access profiles and defaults to Free. Version 0.1.5 introduced the native integration. The package version is independent of the historical engine contract version 0.2.3.
 Core remains headless. There is no chat, Conversation, AI provider or ChatUI.
 
@@ -13,7 +13,7 @@ python app/scripts/build.py --core-only --no-install --cymcp-source <clean-CyMCP
 ```
 
 The build reads the exact clean SDK source pin and compiles Core, Platform, Http
-and MCP only. AI, Local, ChatUI, ChatApp, examples and SDK/native tests are disabled.
+and MCP, plus CodeMode by default. AI, Local, ChatUI, ChatApp, examples and SDK/native tests are disabled.
 `prepare_cymcp.py` prefers the supplied/sibling local checkout; Git is a fallback
 only when local sources are absent. It never resets a local checkout.
 SDK HTTP(S) now requires TLS-enabled libcurl development files. Use
@@ -24,7 +24,7 @@ automatically collect external DLLs from a shared/custom libcurl build.
 Embedders can keep `CYCODE_BUILD_AUTOMATION=OFF`: `CyCode::Core` has no SDK or UI
 dependency. Opt into `CyCode::Automation` to use the same registry as the CLI/MCP.
 One Engine owns documents, index, services, validation, transactions and Undo/Redo.
-The adapter routes all 257 canonical contracts to that Engine. Every registered business operation is discoverable through the five-tool gateway; project scope, permissions and installed backends still apply. It adds no Python
+The adapter routes all 257 canonical contracts to that Engine. Every registered business operation is discoverable through the compact gateway; project scope, permissions and installed backends still apply. It adds no Python
 editor model and does not substitute SDK ripgrep for Core indexed search.
 
 ## CLI and stdio MCP {#connect}
@@ -115,7 +115,7 @@ credentials when independent actors need isolation. Never publish descriptors.
 While `serve` is running, its existing loopback listeners publish
 `GET /.well-known/cymcp` using the SDK's `LocalMcpEndpoint`. The only fields are
 `protocol: "mcp"`, `path: "/mcp"`, `name: "CyCodeCore"`, `version` and
-`requiresToken`. The version matches the actual MCP serverInfo (SDK 0.7.5);
+`requiresToken`. The version matches the actual MCP serverInfo (SDK 0.8.0);
 the native engine contract version remains separate. The announcement is readable
 without a token even in Protected mode, and contains no tool catalogue, arguments,
 workspace path or credential. SDK Host/Origin checks and no-store caching apply.
@@ -222,3 +222,117 @@ and transitive notices ship with them. clangd remains a reviewed optional privat
 installation; the native SDK HTTPS helper verifies pinned size/SHA-256 and resumes
 complete bounded ranges. No GitHub Actions, publication or antivirus changes are
 part of this migration.
+
+## SDK 0.8.0 integration {#sdk080}
+
+The exact clean source pin is `721df76c33e49d7d7b05bb55dc388e2b2207184b`.
+The SDK is compiled from source; Core/Platform/Http/MCP remain the required
+modules. AI, Local, ChatUI, examples and SDK test binaries remain disabled.
+CodeMode is compiled and active by default in the compact CLI. Shared CyInsight instrumentation remains optional.
+
+### Discovery and native result grep
+
+Compact discovery defaults to six SDK tools, including embedded Code Mode. `--no-mcp-code-mode` retains the five-tool mode. The
+application metadata view uses dotted names: `documents.read`,
+`workspace.files`, `index.symbols`, `jobs.get`, `runtime.describe`. Native
+underscore IDs, contracts and durable job records do not change. Existing
+underscore `cy_tools_call`/`cy_tools_describe` inputs remain accepted without
+adding duplicate discovery rows. The metadata view refreshes at gateway request
+boundaries when the original registry revision changes; forwarding always invokes
+the original registry's current handler, schema validation and policy.
+
+`cy_tools_search({view:"categories"})` returns function counts and filtered totals.
+Use `category`, `query` and `nextCursor` consistently. Load only selected schemas.
+SDK result grep accepts `grep:{text,ignore_case,limit,context_lines}` on
+`cy_tools_call`. It retains the full result once; continue with `cy_resources_grep`
+and its URI/cursor, never by replaying the source action. The filter uses SDK
+native code, not an external grep tool. Retained resources keep their principal,
+TTL, quotas, cancellation and ownership rules. Core index/semantic search remain
+separate native operations.
+
+### Optional embedded execution
+
+Code Mode is built by default. Keep `-DCYMCP_BUILD_CODE_MODE=ON` or use `--code-mode`; opt out with `-DCYMCP_BUILD_CODE_MODE=OFF` / `--no-code-mode`.
+The exact QuickJS-NG source is pinned by the SDK. `CYMCP_QUICKJS_SOURCE_DIR` or
+`--quickjs-source` supplies an explicit local source override. The compact CLI activates it automatically when compiled; `--mcp-code-mode` or `CYCODE_MCP_CODE_MODE=true` also selects it explicitly. `--no-mcp-code-mode` or `CYCODE_MCP_CODE_MODE=false` disables it. Historical profiles remain unchanged unless JS is explicitly requested.
+An unavailable module raises Unsupported. The old `--mcp-profile code` is still
+legacy job presentation; embedded JavaScript requires the compact profile.
+
+`cy_tools_execute` runs an async function body with `input`. Use `tools.search`,
+`tools.describe`, `await tools.call` and `resources.read/grep`, returning only
+selected useful values. See `app/examples/mcp-code-mode.js`. JS runs in-process;
+there is no Node.js, shell, helper process or implicit file/network capability.
+Permissions and complete native contracts still apply. Mutations keep their durable
+owner and revision guards; errors do not undo or replay completed actions.
+`--mcp-code-mode-workers` explicitly selects 1..32 workers (default 1), and
+`--mcp-code-mode-cpu-ms` selects 1..60000 ms active time (default 5000).
+Other VM limits are available through `Options::codeModeOptions`.
+
+Core supplies native MCP, not an AI conversation/provider adapter. Configure the
+external CLI's actual supported MCP connection; dynamic tools are not fabricated
+for adapters that do not support them. The existing native CLI and compatibility
+Python launchers remain available; Python is not a Code Mode runtime.
+
+### Optional documentation index
+
+The CLI indexes the installed CyDoc links/AI guide by default, without loading document bodies. `--no-mcp-documentation` disables that index. Use `--mcp-documentation-defaults` to select the built-in index explicitly, or
+`--mcp-documentation FILE` / `CYCODE_MCP_DOCUMENTATION` for a
+`cycode-documentation-index/1` configuration. C++ embedders retain explicit control over their own index. Custom indexes replace the default metadata. The SDK supports CyDoc, Markdown, HTML, PDF, OpenAPI and custom format labels.
+`cy_tools_search({view:"documentation",kind:"ai"})` returns links and metadata,
+without loading documents or placing their contents/URLs in the bootstrap.
+
+An optional `file` explicitly selects a host-owned UTF-8 text resource; relative
+paths resolve beside the configuration, not the workspace. Its default maximum is
+4 MiB, configurable up to 32 MiB with `maximumBytes`. Only metadata is examined
+at registration. First read loads an immutable snapshot, checking source changes;
+subsequent chunks read that snapshot. A bare reader/web/PDF link does not become
+a resource automatically. C++ hosts may add other authorized resources through
+`Host::resources()`. See `app/examples/mcp-documentation.json`.
+
+### Shared CyInsight session
+
+`CYMCP_ENABLE_INSIGHT=ON` (`--insight` in the build script) links one shared
+CyInsightLib runtime. `FETCHCONTENT_SOURCE_DIR_CYINSIGHTLIB` / `--insight-source`
+selects local sources; otherwise the SDK retains its exact upstream pin. The CLI
+owns a single session only when `--mcp-trace FILE` or `CYCODE_TRACE_FILE` is set.
+It outlives native owners, transports, jobs and VM workers. Embedders own their
+session; Host and the SDK libraries never start another one. Scope names are
+static, and traces exclude arguments, JS, links, contents, results and secrets.
+Disabled builds need no runtime and do not evaluate macro arguments.
+
+Instrumented Windows packages must include the matching `CyInsightLib.dll`;
+the Core packager collects it and its unchanged MIT notice. QuickJS is static;
+its notice is redistributed without qjs or another JS executable. Linux/macOS
+hosts must retain the shared runtime and loader paths when instrumentation is
+selected; no such dependency is required with tracing disabled. The new gateway
+uses portable C++; full Core Android support is not established by SDK Android
+module support alone.
+
+### Explicit production validation
+
+```text
+python app/scripts/build.py --core-only --no-install --cymcp-source <locked-SDK> --code-mode --insight
+python app/scripts/build.py --core-only --no-install --cymcp-source <locked-SDK> --no-code-mode
+python app/scripts/verify_sdk080.py --executable <code-mode-build>/cycode_cli --without-code-mode <plain-build>/cycode_cli --fixture <new-private-directory> --trace
+```
+
+The Python harness is dev-only, uses the official MCP client and runs production
+CLI instances. It never compiles a native test executable. It checks discovery,
+categories/counts/pagination, native grep/context/retention, documentation laziness,
+real reads/guarded edits, Code Mode chains/parallel calls/limits, controlled denials,
+public discovery, all four access profiles, private ownership and concurrent
+HTTP/stdio requests. `--trace` requires an instrumented primary executable.
+No workflow, release, installer or user workspace is changed by those commands.
+
+Local verification on 2026-12-05 passed on Windows x64 (Release, Code Mode and
+CyInsight compiled both on and off) and Ubuntu 24.04 x86_64 through WSL (Release,
+Code Mode compiled on, CyInsight off; JavaScript enabled and disabled at runtime).
+The acceptance suites exercised all 257 native operation descriptors, retained
+grep pages without action replay, documentation resources, real guarded edits,
+all four HTTP access profiles, 24 concurrent stdio requests per suite and 40 HTTP
+requests per profile with eight client workers. Modern stateless requests sharing
+an ID across channels and cancellation of an active VM also passed. The existing
+production acceptance suite passed on Windows, including native indexed search,
+paged edits, Undo/Redo, durable job restart/ownership, resource expiry, CMake child
+cancellation and metadata-only telemetry. Gitleaks reported no findings.
+Android and macOS application builds were not executed in this validation.

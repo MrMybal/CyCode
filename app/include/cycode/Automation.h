@@ -1,6 +1,7 @@
 #pragma once
 #include <cymcp/core.hpp>
 #include <cymcp/resources.hpp>
+#include <cymcp/code_mode.hpp>
 #include <cymcp/mcp.hpp>
 #include <cymcp/http.hpp>
 #include <filesystem>
@@ -11,6 +12,11 @@
 namespace cycode::automation {
 using Json = cymcp::Json;
 using NativeCall = std::function<Json(const std::string&, const Json&, const cymcp::CallContext&)>;
+struct DocumentationSource {
+    cymcp::DocumentationLink link;
+    std::filesystem::path file;
+    std::size_t maximumBytes = 4 * 1024 * 1024;
+};
 struct Options {
     std::filesystem::path state, catalogue, spoolDirectory, telemetryFile, importRoot, exportRoot;
     std::string profile = "compact", principal = "local";
@@ -22,6 +28,11 @@ struct Options {
     std::size_t jobRamBytes = 512ULL * 1024 * 1024;
     std::chrono::milliseconds cacheTtl{30000};
     cymcp::ToolGatewayOptions gateway;
+    // Compilation and activation are independent; compact discovery also works without JS.
+    bool codeMode = false;
+    cymcp::CodeModeOptions codeModeOptions;
+    // Explicit, host-owned text files only. Metadata is indexed without loading bodies.
+    std::vector<DocumentationSource> documentationSources;
 };
 class Host {
     struct Impl;
@@ -49,4 +60,6 @@ NativeCall nativeEndpoint(const std::filesystem::path& descriptor);
 int runCli(const std::vector<std::string>&);
 void printHelp();
 Json downloadArtifact(const Json&);
+void configureDocumentation(Options&, const std::filesystem::path& index);
+void configureDefaultDocumentation(Options&, const std::filesystem::path& documentation);
 } // namespace cycode::automation

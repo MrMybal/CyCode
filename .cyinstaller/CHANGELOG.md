@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.10] - 2026-12-05
+<!-- cyinstaller: severity=recommended -->
+
+- Update CyMCPSDK to 0.8.0 with categorized on-demand discovery and native retained result grep.
+- Enable embedded Code Mode and lazy AI/manual documentation discovery by default; keep explicit opt-outs and historical access profiles.
+- Publish locally built Windows/Linux x64 packages and complete offline EN/FR documentation, without GitHub Actions.
+- License original CyCodeCore source, documentation and examples under MIT; retain all third-party notices.
+
 ## [0.1.9] - 2026-11-28
 <!-- cyinstaller: severity=recommended -->
 

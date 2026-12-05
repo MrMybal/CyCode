@@ -1,6 +1,6 @@
 # Standalone Core and AI agents
 
-> Current source integration: [native CyMCPSDK CLI/MCP](NativeAutomation.md). The default is the five-tool compact gateway; Core has no chat or Python MCP runtime. Release-specific procedures below are retained for compatibility/history.
+> Current source integration: [native CyMCPSDK CLI/MCP](NativeAutomation.md). The published compact gateway includes six tools with embedded Code Mode; Core has no chat or Python MCP runtime. Release-specific procedures below are retained for compatibility/history.
 
 ## Distribution {#distribution}
 

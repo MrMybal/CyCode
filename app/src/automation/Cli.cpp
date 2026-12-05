@@ -5,6 +5,10 @@
 #include <cycode/Updates.h>
 #include <cymcp/http.hpp>
 #include <cymcp/process.hpp>
+#include <cymcp/insight.hpp>
+#if CYMCP_INSIGHT_ENABLED
+#include <CyInsightLib/CyInsight.hpp>
+#endif
 #include <algorithm>
 #include <csignal>
 #include <cmath>
@@ -20,6 +24,40 @@ std::string environment(const char* name, std::string fallback = {}) {
     const auto* value = std::getenv(name);
     return value ? value : fallback;
 }
+bool enabledEnvironment(const char* name) {
+    const auto value = environment(name);
+    if (value.empty() || value == "0" || value == "false") return false;
+    if (value == "1" || value == "true") return true;
+    throw cymcp::Error("InvalidArguments", "Boolean environment options accept true, false, 1 or 0");
+}
+// The executable, not Host or the SDK libraries, owns the single shared capture.
+class ApplicationTrace {
+#if CYMCP_INSIGHT_ENABLED
+    std::unique_ptr<cyi::Session> session_;
+#endif
+  public:
+    explicit ApplicationTrace(const std::string& file) noexcept {
+        if (file.empty()) return;
+#if CYMCP_INSIGHT_ENABLED
+        try {
+            auto session = std::make_unique<cyi::Session>();
+            cyi::Config config;
+            config.file = file; config.live = false;
+            config.max_threads = 128; config.events_per_thread = 4096;
+            std::string error;
+            if (session->Start(config, error)) session_ = std::move(session);
+            else std::cerr << "CyInsight capture could not start\n";
+        } catch (...) { std::cerr << "CyInsight capture could not start\n"; }
+#else
+        std::cerr << "CyInsight capture is unavailable; build with CYMCP_ENABLE_INSIGHT=ON\n";
+#endif
+    }
+    ~ApplicationTrace() {
+#if CYMCP_INSIGHT_ENABLED
+        if (session_) session_->Stop();
+#endif
+    }
+};
 void defaultEnvironment(const char* name, const std::string& value) {
     if (std::getenv(name)) return;
 #ifdef _WIN32
@@ -126,6 +164,12 @@ void printHelp() {
         "  Independent options: --mcp-cache-ttl-ms N, --mcp-spool DIR, --mcp-telemetry FILE,\n"
         "       --mcp-notifications, --mcp-inline-bytes N, --mcp-result-ttl-seconds N,\n"
         "       --mcp-result-memory-bytes N, --mcp-result-disk-bytes N\n"
+        "  Embedded JS (default on when compiled, compact only): --no-mcp-code-mode,\n"
+        "       --mcp-code-mode, --mcp-code-mode-workers N,\n"
+        "       --mcp-code-mode-cpu-ms N; no Node.js, shell or auxiliary process\n"
+        "  Documentation (lazy index on): --mcp-documentation INDEX.json | --mcp-documentation-defaults\n"
+        "       --no-mcp-documentation disables the index\n"
+        "  Shared application trace: --mcp-trace FILE (CYMCP_ENABLE_INSIGHT=ON)\n"
         "  Agent connections: --connection-state ROOT (private session; shared project index)\n"
         "  Artifact controls: --import-root DIR --export-root DIR with files.import/files.export\n"
         "  Durable jobs: --job-disk-bytes N, --job-ram-bytes N; no automatic replay\n"
@@ -136,12 +180,20 @@ int runCli(const std::vector<std::string>& arguments) {
     try {
         Options options;
         options.profile = environment("CYCODE_MCP_PROFILE", "compact");
+        bool explicitCodeMode = !environment("CYCODE_MCP_CODE_MODE").empty();
+#ifdef CYMCP_HAS_CODE_MODE
+        options.codeMode = true;
+#endif
+        if (explicitCodeMode) options.codeMode = enabledEnvironment("CYCODE_MCP_CODE_MODE");
         options.permissions = permissions(environment("CYCODE_PERMISSIONS"));
         std::string localProfile = environment("CYCODE_MCP_ACCESS_PROFILE");
         bool explicitPermissions = std::getenv("CYCODE_PERMISSIONS") != nullptr;
         std::filesystem::path workspace, nativeDescriptor, serviceDescriptor, bridgeConfig, connectionState;
         std::string access = "read", connect, token = environment("CYMCP_TOKEN", environment("CYTOOLS_TOKEN"));
         std::string command, jsonText = "{}", inputFile, backendId, modelId;
+        std::string documentationIndex = environment("CYCODE_MCP_DOCUMENTATION");
+        std::string traceFile = environment("CYCODE_TRACE_FILE");
+        bool defaultDocumentation = documentationIndex.empty(), explicitDefaultDocumentation = false;
         std::vector<std::string> positionals;
         bool disablePlugins = false, wireOwner = false, legacyCli = false, explicitState = false;
         double timeout = 0;
@@ -173,6 +225,18 @@ int runCli(const std::vector<std::string>& arguments) {
             else if (argument == "--service-descriptor") serviceDescriptor = utf8Path(value());
             else if (argument == "--bridge-config") bridgeConfig = utf8Path(value());
             else if (argument == "--mcp-profile") options.profile = value();
+            else if (argument == "--mcp-code-mode") { options.codeMode = true; explicitCodeMode = true; }
+            else if (argument == "--no-mcp-code-mode") { options.codeMode = false; explicitCodeMode = true; }
+            else if (argument == "--mcp-code-mode-workers") options.codeModeOptions.workers = std::stoull(value());
+            else if (argument == "--mcp-code-mode-cpu-ms") options.codeModeOptions.cpu_budget = std::chrono::milliseconds(std::stoll(value()));
+            else if (argument == "--mcp-documentation") {
+                documentationIndex = value(); defaultDocumentation = explicitDefaultDocumentation;
+            }
+            else if (argument == "--mcp-documentation-defaults") { defaultDocumentation = true; explicitDefaultDocumentation = true; }
+            else if (argument == "--no-mcp-documentation") {
+                defaultDocumentation = false; explicitDefaultDocumentation = false; documentationIndex.clear();
+            }
+            else if (argument == "--mcp-trace") traceFile = value();
             else if (argument == "--local-access-profile") localProfile = value();
             else if (argument == "--permissions") { options.permissions = permissions(value()); explicitPermissions = true; }
             else if (argument == "--access") { access = value(); explicitPermissions = true; }
@@ -205,6 +269,11 @@ int runCli(const std::vector<std::string>& arguments) {
         }
         if (!std::isfinite(timeout) || timeout < 0 || timeout > 86400)
             throw cymcp::Error("InvalidArguments", "Timeout must be between zero and 86400 seconds");
+        // Historical profiles retain their contract unless JS was explicitly requested.
+        if (!explicitCodeMode && options.profile != "compact") options.codeMode = false;
+        ApplicationTrace trace(traceFile); // Outlives the native owner, Host, transports and workers below.
+        CYMCP_INSIGHT_THREAD_NAME("CyCode.Automation/Main");
+        CYMCP_INSIGHT_SCOPE("CyCode.Automation/Run");
         if (command == "probe-local-mcp") {
             if (positionals.size() != 1)
                 throw cymcp::Error("InvalidArguments", "Choose exactly one loopback MCP URL");
@@ -240,6 +309,13 @@ int runCli(const std::vector<std::string>& arguments) {
         }
         options.localAccessProfile = accessProfile(localProfile.empty() ? "free" : localProfile);
         if (options.catalogue.empty()) options.catalogue = cataloguePath(arguments.front());
+        if (defaultDocumentation && !documentationIndex.empty())
+            throw cymcp::Error("InvalidArguments", "Choose a documentation index or the default documentation, not both");
+        if (defaultDocumentation) configureDefaultDocumentation(options, options.catalogue.parent_path() / "Documentation");
+        if (!documentationIndex.empty()) configureDocumentation(options, utf8Path(documentationIndex));
+        if (!options.codeModeOptions.workers || options.codeModeOptions.workers > 32 ||
+            options.codeModeOptions.cpu_budget.count() <= 0 || options.codeModeOptions.cpu_budget.count() > 60000)
+            throw cymcp::Error("InvalidArguments", "Code Mode workers must be 1..32 and active time budget 1..60000 ms");
         if (options.profile != "compact" && options.profile != "direct-full" && options.profile != "code" && options.profile != "full")
             throw cymcp::Error("InvalidArguments", "Unknown MCP presentation profile");
         if (timeout < 0 || options.cacheTtl.count() < 0 || options.gateway.resources.result_ttl.count() <= 0)

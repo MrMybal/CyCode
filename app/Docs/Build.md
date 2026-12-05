@@ -1,8 +1,8 @@
 # C/C++ toolchains and CMake
 
-> Current source integration: [native CyMCPSDK CLI/MCP](NativeAutomation.md). The default is the five-tool compact gateway; Core has no chat or Python MCP runtime. Release-specific procedures below are retained for compatibility/history.
+> Current source integration: [native CyMCPSDK CLI/MCP](NativeAutomation.md). The published compact gateway includes six tools with embedded Code Mode; Core has no chat or Python MCP runtime. Release-specific procedures below are retained for compatibility/history.
 
-Current source automation requires CyMCPSDK 0.7.5 at the exact lock revision and
+Current source automation requires CyMCPSDK 0.8.0 at the exact lock revision and
 TLS-enabled libcurl development files. `build.py --curl-root <prefix>` forwards
 an optional custom libcurl location to CMake; `CURL_ROOT`/`CMAKE_PREFIX_PATH` and
 ordinary system package discovery remain available. No machine path is committed.

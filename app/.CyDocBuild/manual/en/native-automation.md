@@ -5,14 +5,14 @@ description: CyMCPSDK, indexed search, durable jobs and private resources.
 section: API and extensions
 parent: native-core
 order: 10
-revision: 5
+revision: 6
 ---
 
 ## Native connection {#connect}
 
-Current sources use **CyMCPSDK 0.7.5**, revision
-`35d2d4fd85982d3d0ba278594e85fa37f325b4f2`. Core, Platform, Http and MCP are compiled;
-AI, Local and ChatUI are off. Core remains headless, with no chat or Python MCP server.
+Current sources use **CyMCPSDK 0.8.0**, revision
+`721df76c33e49d7d7b05bb55dc388e2b2207184b`. Core, Platform, Http and MCP are compiled;
+CodeMode and CyInsight instrumentation are optional. AI, Local and ChatUI are off. Core remains headless, with no chat or Python MCP server.
 Standalone distribution 0.1.6 includes all four access profiles and defaults to Free.
 
 ```text
@@ -29,8 +29,9 @@ commands remain compatible. New Manager configurations launch the native CLI dir
 
 ## Discovery and permissions {#operations}
 
-Default compact discovery exposes five SDK tools: `cy_tools_search`,
-`cy_tools_describe`, `cy_tools_call`, `cy_resources_read`, `cy_resources_grep`.
+Published compact discovery exposes six SDK tools: `cy_tools_search`,
+`cy_tools_describe`, `cy_tools_call`, `cy_resources_read`, `cy_resources_grep`,
+and `cy_tools_execute`. `--no-mcp-code-mode` retains the five-tool mode.
 Retain discovered schemas and call one real operation with:
 
 ```json
@@ -71,13 +72,13 @@ existing profile rights. Stdio does not open an HTTP listener.
 official SDK probe, with a bounded total timeout, without listing tools or calling
 business operations. Core does not scan ports: CyMCPHub owns enumeration. Hosts
 can select their application name with `Host::mcpServer("CyCodeIDE")`; the default
-is `CyCodeCore`. The announced version matches MCP serverInfo (SDK 0.7.5).
+is `CyCodeCore`. The announced version matches MCP serverInfo (SDK 0.8.0).
 
 Build with the clean SDK pin and TLS-enabled libcurl development files. Pass
 `--curl-root <prefix>` to the build script or set `CURL_ROOT`/`CMAKE_PREFIX_PATH`
 for a custom installation. Windows validation uses static libcurl 8.23.0/Schannel;
 custom shared builds need their own runtime libraries and notices. Published
-Core 0.1.6 predates this source/discovery update.
+Core 0.1.9 predates this SDK 0.8.0 source update.
 
 ## Results and optimizations {#results}
 
@@ -108,3 +109,7 @@ Build from a clean pinned SDK source with
 stdlib for Manager/compatibility, without SDK wheels or site-packages. Core/MCP
 itself requires no Python. Native SDK/transitive MIT notices ship in the package.
 Windows x64 and scoped Ubuntu 24.04 x64 native delivery have local evidence. Manager remains Windows-only; macOS and other Linux distributions require separate validation.
+
+## SDK 0.8.0 capabilities {#sdk080}
+
+See [on-demand tools and Code Mode](doc:sdk080) for category navigation, native result grep, optional embedded JavaScript, lazy documentation and shared private tracing. Code Mode is optional at compilation and execution; the five-tool compact connection remains available without it.

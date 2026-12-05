@@ -13,7 +13,7 @@
       "kind": "developer-reference",
       "target": "core-agents#connect",
       "legacyId": "reference-app-docs-agents",
-      "sourceSha256": "3d8941b9e2eefa37995157c1f6cf0157a5a337ed088c6ff9efad9677c3212bcc"
+      "sourceSha256": "d3e1e0c1306060ba47a2edc2aefb977570b1b480e51ee5e8a4a55254520599f3"
     },
     {
       "source": "Docs/AnalysisProgress.md",
@@ -27,7 +27,7 @@
       "kind": "developer-reference",
       "target": "native-core#ownership",
       "legacyId": "reference-app-docs-architecture",
-      "sourceSha256": "8d532a32d33b2899d58043df65c9856104b51fa9931b24a39b042a6d635e5cd3"
+      "sourceSha256": "4fb508b48e787891de988b476dc0362ceef2466be5caf9b2d541687ccfd7d056"
     },
     {
       "source": "Docs/Branding.md",
@@ -41,7 +41,7 @@
       "kind": "user-workflow",
       "target": "build#configure",
       "legacyId": "reference-app-docs-build",
-      "sourceSha256": "03b792c2bbc3ccc4829b5c743676119720c71bad8444ec8a0ba4285c4bc18029"
+      "sourceSha256": "c2af5d00e2246b52fc5b4c4c617ae850a48000a6634e244f41890d84e58720ec"
     },
     {
       "source": "Docs/BuildCancellation.md",
@@ -111,21 +111,21 @@
       "kind": "developer-reference",
       "target": "native-core#ownership",
       "legacyId": "reference-app-docs-coreextraction",
-      "sourceSha256": "59ab10d5e2c82f18ce0d000c8afc5a0bbba291102a30d2e21605a273697941dc"
+      "sourceSha256": "0480c5a9eda6620c4d31914c5b76e06ab22e6790f1d37005cfba8a273861daa7"
     },
     {
       "source": "Docs/CoreInstallation.md",
       "kind": "developer-reference",
       "target": "core-installation#distribution",
       "legacyId": "reference-app-docs-coreinstallation",
-      "sourceSha256": "1ac76b2c8b3ff3f67b311bb81833671cbaef509a8b170fbe6b879bdfb0f32c46"
+      "sourceSha256": "8dca2cc71cbd98383fd46e3ac04c9f0747fe18533fd36d64724102bcba437439"
     },
     {
       "source": "Docs/CoreManager.md",
       "kind": "user-workflow",
       "target": "core-manager#agents",
       "legacyId": "reference-app-docs-coremanager",
-      "sourceSha256": "d6371a101f2956a5b3475416d21ec13396224816ad3bc8901e84a02962b8a9e3"
+      "sourceSha256": "18865807eeece0c3163e4c170f3f1e9c37d9f12205d0c4c72a83ad13063c724b"
     },
     {
       "source": "Docs/CoreQuality.md",
@@ -692,7 +692,7 @@
       "kind": "developer-reference",
       "target": "native-automation#connect",
       "legacyId": "reference-app-docs-nativeautomation",
-      "sourceSha256": "0d603341f29a51789eafd6c244de3167ef007bcf68993b08a7739f405ef3ca5c"
+      "sourceSha256": "1d1ef15c0bca04bacff634ecee7a67fc45ff8e44f4966040a55f96dede6c0a76"
     },
     {
       "source": "Docs/CyInstaller.md",

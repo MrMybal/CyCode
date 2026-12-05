@@ -12,7 +12,7 @@ def main(argv=None):
     parser.add_argument('--state', type=Path, required=True)
     args = parser.parse_args(argv)
     environment = dict(os.environ)
-    environment.setdefault('CYCODE_MCP_PROFILE', 'code')  # Existing configurations.
+    environment.setdefault('CYCODE_MCP_PROFILE', 'compact')  # Preserve explicit existing choices.
     return subprocess.run([str(find_core()), '--sdk', '--workspace', str(args.workspace),
         '--connection-state', str(args.state), '--disable-plugins', 'mcp'], env=environment).returncode
 

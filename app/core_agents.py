@@ -187,7 +187,7 @@ class Manager:
                      '--disable-plugins', 'mcp']
         environment = {'CYCODE_CORE_HOME': str(self.home),
                        'CYCODE_PERMISSIONS': 'workspace.write,process.execute' if record['access'] == 'edit' else '',
-                       'CYCODE_MCP_PROFILE': record.get('mcpProfile', 'code'),
+                       'CYCODE_MCP_PROFILE': record.get('mcpProfile', 'compact'),
                        'CYCODE_MCP_ACCESS_PROFILE': shared.local_access_profile(record), 'GIT_OPTIONAL_LOCKS': '0'}
         expected = record.get('managedHash')
         if record['client'] == 'codex':

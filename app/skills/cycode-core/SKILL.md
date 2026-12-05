@@ -12,33 +12,41 @@ useful for unsupported formats, configuration and a disconnected Core.
 
 ## Connect and discover
 
-Find the configured `cycode_core` server (the client may prefix its tool names).
-If its tools are unavailable, read `references/connection.md`; do not invent
-calls, launch a replacement host implicitly or report the service as connected.
+Find the configured Core server; client prefixes may differ. If it is unavailable,
+read `references/connection.md`. Never invent calls or launch another host implicitly.
 
-In native compact mode, use `cy_tools_search` to discover a capability,
-`cy_tools_describe` for its one schema and `cy_tools_call` with
-`{"name":"<canonical-id>","arguments":{...}}`. Retain discovered schemas; avoid
-repeated full catalogue reads. Direct-full exposes those canonical names.
-Legacy code/full expose `op_<id>(parameters={...})` and asynchronous jobs; inspect
-the connected presentation rather than guessing wrappers. `op_core_invoke` is
-only the legacy fallback gateway.
+With the compact gateway, first use the actual `cy_tools_search` schema. Discover
+`view:"categories"`, then an exact category/query; load only selected schemas with
+`cy_tools_describe`. Prefer categorized names such as `service.status`,
+`language.status`, `index.symbols` and `documents.read`. The original underscore
+IDs remain compatible and identify canonical contracts/durable job records.
+Arguments to `cy_tools_call` go directly inside `arguments`; inspect its actual
+result before deciding whether a job or resource needs continuation.
 
-Start with the needed indexed operation; query service/language status when its
-availability or coverage is uncertain. Core indexed text/symbol search does not
-require clangd. Compiler navigation does; readiness is not semantic coverage.
-For lazy backends inspect executablePresent/requiresInstallation before declaring
-a configured server unavailable. Do not replace index lookups with shell rg loops.
+Keep useful descriptions without repeatedly loading the entire catalogue. Native
+index/compiler services, not workspace grep, answer indexed/semantic questions.
+Read actual service/language status; an announced tool does not prove a compiler
+is installed or that the project index is complete.
 
-Compact/direct calls return actual results. Large results return a private
-`resource.uri`: read its manifest and follow firstUri/nextUri through
-`cy_resources_read`. Resource grep searches registered snapshots, not the project.
-An expired handle never replays an action. Mutations and explicitly submitted
-jobs persist in the native host; discover `core_job_get/list/cancel` for recovery.
-Legacy job calls return a jobId: poll only while queued/running, then inspect its
-outputs/error. Never replay an uncertain mutation; reconcile its job/change
-receipt. Reuse actual IDs/revisions. Workspace sources are persistent documents,
-not temporary SDK input artifacts.
+For large results, pass native `grep:{text,ignore_case,limit,context_lines}` to the
+first `cy_tools_call`. Continue through the returned private resource and
+`cy_resources_grep` with the same options/cursor, not by invoking the command again.
+Use `cy_resources_read` only for needed chunks. Errors never authorize a replay.
+
+If `cy_tools_execute` is advertised, optional embedded Code Mode can chain selected
+native calls and return only useful values. It has no Node.js, shell or implicit
+filesystem/network. Native policies, schemas, revisions and cancellation still
+apply. Completed actions are not undone/retried after a script error.
+
+Optional `view:"documentation"` discovers AI/manual links without fetching them.
+Only registered authorized resources advertised `readable` can be loaded by
+`cy_resources_read`; a CyDoc URL alone does not expose the manual body to MCP.
+
+For an explicitly selected legacy profile, inspect the real `cy_describe`,
+`cy_list_operations`, `cy_describe_operation` and `cy_can_run` contracts. Legacy
+`op_*` operations accept nested `parameters` and return an issued `jobId`; poll
+`cy_get_job`, inspect outputs/errors and cancel only your own job. Do not mix this
+envelope with compact direct calls or use SDK temporary artifacts as workspace files.
 
 ## Investigate efficiently
 

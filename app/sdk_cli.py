@@ -26,8 +26,8 @@ def main(argv=None):
         from scripts.migrate_legacy_jobs import migrate
         migrate(data)
     environment = dict(os.environ)
-    # Retain the old helper's asynchronous MCP surface unless explicitly upgraded.
-    environment.setdefault('CYCODE_MCP_PROFILE', 'code')
+    # Default to compact discovery; preserve explicitly configured legacy profiles.
+    environment.setdefault('CYCODE_MCP_PROFILE', 'compact')
     command = [str(find_core(selected)), '--sdk', '--legacy-cli', *arguments]
     return subprocess.run(command, env=environment, check=False).returncode
 

@@ -246,10 +246,18 @@ if(CYCODE_BUILD_CLI)
   if(CYCODE_BUILD_AUTOMATION)
     target_link_libraries(cycode_cli PRIVATE CyCode::Automation)
     target_compile_definitions(cycode_cli PRIVATE CYCODE_HAS_AUTOMATION=1)
+    # One shared tracing runtime for the application and all SDK modules.
+    cymcp_insight_application(cycode_cli)
     add_custom_command(TARGET cycode_cli POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:cycode_cli>/app"
       COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/MCPMethods.json" "$<TARGET_FILE_DIR:cycode_cli>/app/MCPMethods.json"
       COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/CyTool.json" "$<TARGET_FILE_DIR:cycode_cli>/app/CyTool.json")
+    # Keep the optional, generated offline manual beside the copied catalogue so
+    # the default lazy index also works from the ordinary production build tree.
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Documentation/Documentation.html")
+      add_custom_command(TARGET cycode_cli POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/Documentation" "$<TARGET_FILE_DIR:cycode_cli>/app/Documentation")
+    endif()
   endif()
   if(WIN32)
     target_link_libraries(cycode_cli PRIVATE shell32)

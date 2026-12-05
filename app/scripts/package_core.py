@@ -30,6 +30,7 @@ def runtime_entries(root):
     names = ['app/distribution-version.json', 'LICENSE', 'COPYRIGHT', 'icons/CyCode.ico', 'icons/CyCode.png',
              'app/core_entry.py', 'app/tool.py', 'app/core_host.py', 'app/core_updates.py', 'app/cyinstaller.py', 'app/cyinstaller-source.lock.json', 'app/contracts.py', 'app/CyTool.json',
              'app/MCPMethods.json', 'app/requirements.txt', 'app/cymcp-source.lock.json',
+             'app/examples/mcp-documentation.json', 'app/examples/mcp-code-mode.js',
              'app/native_sdk.py', 'app/native_client.py', 'app/sdk_cli.py', 'app/scripts/migrate_legacy_jobs.py',
              'app/agent_config.py', 'app/agent_host.py', 'app/core_agents.py',
              'app/core_installation.py', 'app/manager_window.py', 'app/manager_backend.py',
@@ -48,7 +49,7 @@ def runtime_entries(root):
         if source.is_file():
             entries['app/skills/cycode-core/' + source.relative_to(skills).as_posix()] = read_file(source)
     for name in ('CyInstaller.txt', 'CyMCPSDK.txt', 'curl.txt', 'cpp-httplib.txt', 'PicoSHA2.txt', 'Monocypher.txt', 'nlohmann-json.txt',
-                 'PCRE2.txt', 'utf8proc.txt', 'libvterm.txt', 'TinyXML2.txt'):
+                 'PCRE2.txt', 'utf8proc.txt', 'libvterm.txt', 'TinyXML2.txt', 'QuickJS-NG.txt', 'CyInsightLib.txt'):
         entries['app/licenses/' + name] = read_file(root / 'app/licenses' / name)
     for notice in sorted((root / 'app/licenses/cyinstaller').glob('*.txt')):
         entries['app/licenses/cyinstaller/' + notice.name] = read_file(notice)
@@ -86,6 +87,14 @@ def collect(root, bundle, *, agents_only=False, executable=None, build=None, out
         if build is None:
             raise ValueError('The production build directory is required for its MSVC runtime')
         entries.update(system_runtime(build, 'Release', output))
+        cache = read_file(build / 'CMakeCache.txt').decode('utf-8-sig')
+        if any(line.startswith('CYMCP_ENABLE_INSIGHT:') and line.rsplit('=', 1)[-1] in {'ON', 'TRUE', '1'}
+               for line in cache.splitlines()):
+            runtime = executable.with_name('CyInsightLib.dll')
+            with runtime.open('rb') as stream:
+                if pe_machine(stream) != 0x8664:
+                    raise ValueError('The instrumented Core requires its matching x64 shared CyInsightLib runtime')
+            entries['CyInsightLib.dll'] = read_file(runtime)
         tools = tools_root or root / 'runtime/tools'
         stamp = json.loads(read_file(tools / 'ripgrep.json'))
         locked = json.loads(read_file(root / 'app/runtime-tools.lock.json'))['ripgrep']['platforms']['windows-x64']

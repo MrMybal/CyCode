@@ -17,6 +17,17 @@ double timestamp();
 bool terminal(const std::string&);
 Json sdkSchema(const Json&);
 void validateContract(const Json&, const Json&);
+// Metadata aliases forward to the original registry; policies, handlers and contracts stay there.
+class DiscoveryView {
+    struct Impl;
+    std::shared_ptr<Impl> impl_;
+  public:
+    explicit DiscoveryView(std::shared_ptr<cymcp::Registry>);
+    std::shared_ptr<cymcp::Registry> tools() const;
+    std::shared_ptr<const cymcp::Registry> compatible(std::shared_ptr<const cymcp::Registry>) const;
+};
+std::string canonicalToolName(const std::string&);
+void registerDocumentation(const Options&, const std::shared_ptr<cymcp::ResourceRegistry>&);
 struct OperationError : cymcp::Error {
     Json details, native;
     explicit OperationError(const Json& e)
