@@ -15,7 +15,10 @@ def system_runtime(build, configuration, output):
     output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='msvc-',dir=output) as folder:
         stage=Path(folder)
-        subprocess.run([cmake_for(build),'--install',str(build),'--config',configuration,'--prefix',str(stage)],check=True)
+        # Collect only redistributable runtime DLLs, not optional SDK development
+        # libraries that need not be built by a production-only CLI target.
+        subprocess.run([cmake_for(build),'--install',str(build),'--config',configuration,
+                        '--component','CyCodeRuntime','--prefix',str(stage)],check=True)
         result={p.name:p.read_bytes() for p in stage.glob('*.dll')}
         if not {'msvcp140.dll','vcruntime140.dll'} <= result.keys(): raise RuntimeError('Standalone MSVC runtime is missing')
         if not all(package_path(name) for name in result): raise RuntimeError('Unexpected system runtime file')
